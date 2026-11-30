@@ -20,14 +20,30 @@ function go(to, dir = 'next') {
   const old = slides[cur];
   const nxt = slides[to];
 
+  if (old && old.id === 's2') {
+    const isoIframe = document.getElementById('isoEmbedIframe');
+    if (isoIframe && isoIframe.contentWindow) {
+      try { isoIframe.contentWindow.postMessage({ type: 'SLIDE_INACTIVE' }, '*'); } catch (e) {}
+    }
+  }
+
+  cur = to;
+  updateUI();
+  if (history.replaceState && slides[cur]) {
+    history.replaceState(null, '', '#' + slides[cur].id);
+  }
+
+  // Trigger target slide animations immediately as the slide enters (prevents 580ms post-entry flash/reset)
+  onEnter(to);
+
   old.classList.remove('active');
   old.classList.add('exit-l');
 
-  nxt.style.transform = dir === 'next' ? 'translateX(80px) scale(0.98)' : 'translateX(-80px) scale(0.98)';
+  nxt.style.transform = dir === 'next' ? 'translateX(60px) scale(0.985)' : 'translateX(-60px) scale(0.985)';
   nxt.style.opacity = '0';
   void nxt.offsetWidth; // force reflow
 
-  nxt.style.transition = 'opacity .55s cubic-bezier(0.16, 1, 0.3, 1), transform .55s cubic-bezier(0.16, 1, 0.3, 1)';
+  nxt.style.transition = 'opacity .48s cubic-bezier(0.16, 1, 0.3, 1), transform .48s cubic-bezier(0.16, 1, 0.3, 1)';
   nxt.style.transform = 'none';
   nxt.style.opacity = '1';
   nxt.classList.add('active');
@@ -37,14 +53,7 @@ function go(to, dir = 'next') {
     old.style.transform = old.style.opacity = '';
     nxt.style.transition = nxt.style.transform = nxt.style.opacity = '';
     busy = false;
-    onEnter(to);
-  }, 580);
-
-  cur = to;
-  updateUI();
-  if (history.replaceState && slides[cur]) {
-    history.replaceState(null, '', '#' + slides[cur].id);
-  }
+  }, 500);
 }
 
 const next = () => go(cur + 1, 'next');
@@ -230,8 +239,13 @@ function animateHeroLayout() {
   if (frame) {
     frame.classList.remove('hero-entered');
     void frame.offsetWidth;
-    setTimeout(() => frame.classList.add('hero-entered'), 60);
+    requestAnimationFrame(() => frame.classList.add('hero-entered'));
   }
+  const cards = document.querySelectorAll('#twinCardsCol .glass-info-card');
+  cards.forEach(c => c.classList.remove('card-visible'));
+  cards.forEach((c, i) => {
+    setTimeout(() => c.classList.add('card-visible'), 60 + i * 90);
+  });
 }
 
 /* ─── COCKPIT SLIDE ANIMATION (S6) ───────────────────── */
@@ -240,13 +254,13 @@ function animateCockpitSlide() {
   if (frame) {
     frame.classList.remove('hero-entered');
     void frame.offsetWidth;
-    setTimeout(() => frame.classList.add('hero-entered'), 60);
+    requestAnimationFrame(() => frame.classList.add('hero-entered'));
   }
 
   const cards = document.querySelectorAll('#cockpitCardsCol .glass-info-card');
   cards.forEach(c => c.classList.remove('card-visible'));
   cards.forEach((c, i) => {
-    setTimeout(() => c.classList.add('card-visible'), 160 + i * 120);
+    setTimeout(() => c.classList.add('card-visible'), 60 + i * 90);
   });
 }
 
@@ -261,8 +275,8 @@ function animateClosingSlide() {
   cards.forEach((c, i) => {
     setTimeout(() => {
       c.classList.add('animated');
-      c.querySelectorAll('.countup').forEach(el => countUp(el, +el.dataset.target, 1500));
-    }, 140 + i * 110);
+      c.querySelectorAll('.countup').forEach(el => countUp(el, +el.dataset.target, 1200));
+    }, 50 + i * 85);
   });
 }
 

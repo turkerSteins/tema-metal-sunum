@@ -1,6 +1,6 @@
 # Tema Metal — Dijital Dönüşüm & CodeMaster MES Sunumu
 
-**MCS Group × Tema Metal** iş birliğiyle hayata geçirilen uçtan uca Üretim Yürütme (MES), 3D Fabrika Dijital İkizi ve 360° Enerji Yönetimi (ISO 50001) projesinin interaktif sunumu ve LinkedIn medya kiti.
+**MCS Group × Tema Metal** iş birliğiyle hayata geçirilen uçtan uca Üretim Yürütme (MES), 3D Fabrika Dijital İkizi ve Enerji İzleme projesinin interaktif sunumu ve LinkedIn medya kiti.
 
 ## 🔗 Canlı Sunum Linkleri
 - **İnteraktif Sunum (MCS Kurumsal):** https://mcsotomasyon.github.io/tema-metal-sunum/

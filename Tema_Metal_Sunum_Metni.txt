@@ -9,7 +9,7 @@ Proje: Tema Metal Uçtan Uca Üretim Yürütme (MES), İzlenebilirlik, Bakım ve
 Lokasyon: Tema Metal Genel Merkez / Yönetim Toplantı Salonu
 Hedef Kitle: Yönetim Kurulu Başkanı, Fabrika Müdürü, Üretim, Kalite, Bakım, Mali İşler ve IT Liderleri
 Sunum Süresi: ~20-25 Dakika Sunum + Soru-Cevap Oturumu
-Önemli Not: Ekranda ayrı bir "Kalite" veya "Enerji" sayfası bulunmamaktadır. Kalite güvencesi (Giriş Kalite IQC & Çıkış Kalite) Altyapı ve İzometrik Akış slaytlarına; Anlık Bakım & WhatsApp entegrasyonu Dijital İkiz slaytına; 360° Enerji ve GES altyapısı ise Stratejik Yönetim Kokpiti slaytına doğal olarak yedirilmiştir.
+Önemli Not: Ekranda ayrı bir "Kalite" veya "Enerji" sayfası bulunmamaktadır. Kalite güvencesi (Giriş Kalite IQC & Çıkış Kalite) Altyapı ve İzometrik Akış slaytlarına; Anlık Bakım & WhatsApp entegrasyonu Dijital İkiz slaytına; Enerji ve GES altyapısı ise Stratejik Yönetim Kokpiti slaytına doğal olarak yedirilmiştir.
 
 
 ================================================================================
@@ -141,7 +141,7 @@ Ayrıca sistem arkada tüm duruşları kaydettiği için, yönetim olarak hangi 
 
 
 ================================================================================
-SLAYT 5 (S6): STRATEJİK YÖNETİM KOKPİTİ (CANLI OEE, VARDİYA KARNESİ VE 360° ENERJİ ANALİTİĞİ)
+SLAYT 5 (S6): STRATEJİK YÖNETİM KOKPİTİ (CANLI OEE, VARDİYA KARNESİ VE ENERJİ ANALİTİĞİ)
 ================================================================================
 [Ekranda Görünüm: 05 · Yönetim Kokpiti başlığı, Gerçek Zamanlı Yönetim Ekranı, Canlı OEE %84.6, Üretim & Tartım Kartı, BEDAŞ API 312.4 kW, 56 Analizör, Hava Hatları ve 6 Inverterlı GES 185 kW]
 [Ses Tonu: Stratejik, finansal ve üst yönetim düzeyinde sonuç odaklı]
@@ -158,7 +158,7 @@ Ekranda gördüğünüz gibi genel tesis OEE'miz anlık %84.6 seviyesindedir. Ku
 2. SÜTUN · ÇIKTI VE TARTIM DOĞRULAMASI:
 C Blok'taki 25 terazimizden gelen net koli tartımları, hedef vs. gerçekleşen tonajlar ve hat hızları canlı olarak takip edilir.
 
-3. SÜTUN · 360° BÜTÜNLEŞİK ENERJİ YÖNETİMİ:
+3. SÜTUN · ENERJİ VE TÜKETİM TAKİBİ:
 Ve geldik projemizin doğrudan nakit akışımıza ve kârlılığımıza dokunan en kritik ayağına: Enerji Yönetimi.
 Biz enerjiyi sadece ay sonunda gelen faturadan ibaret görmüyoruz. Bu ekranda 4 katmanlı entegre bir enerji mimarisi çalışıyor:
 

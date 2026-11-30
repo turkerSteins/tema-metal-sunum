@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tema Metal — Dijital Dönüşüm Projesi</title>
-  <meta name="description" content="Tema Metal Uçtan Uca MES, 3D Dijital İkiz ve 360° Enerji Yönetim Sistemi — MCS × CodeMaster" />
+  <meta name="description" content="Tema Metal Uçtan Uca MES, 3D Dijital İkiz ve Enerji İzleme Sistemi — MCS × CodeMaster" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Tema Metal — Uçtan Uca Dijital Fabrika &amp; MES Projesi" />
   <meta property="og:description" content="56 PLC hattı, 25 terazi &amp; barkod istasyonu, 3D Dijital İkiz ve 6 inverterli GES entegrasyonuyla uçtan uca dijital dönüşüm." />
@@ -17,10 +17,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700;800&family=Orbitron:wght@400;600;700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (location.search.indexOf('export=') !== -1) return;
+      d.classList.add('fonts-loading');
+      var done = function () { d.classList.remove('fonts-loading'); };
+      var timer = setTimeout(done, 300);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { clearTimeout(timer); done(); });
+      } else {
+        done();
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -43,7 +55,7 @@
   <button class="arr arr-next" id="nextBtn" aria-label="Sonraki Slayt">&#8250;</button>
 
   <!-- ── COUNTER ── -->
-  <div class="counter" id="counter">1 / 8</div>
+  <div class="counter" id="counter">1 / 6</div>
 
   <!-- ══════════════════════════════════════════════════════
      SLIDES DECK
@@ -51,11 +63,12 @@
   <div class="deck" id="deck">
 
     <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-     S0 — KAPAK (KULLANICININ ORİJİNAL DÜZENİ KORUNDU)
+     S0 — KAPAK
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
     <section class="slide s-cover active" id="s0">
       <canvas class="cover-canvas" id="coverCanvas"></canvas>
       <div class="cover-grid-lines"></div>
+      <div class="cover-aurora"></div>
 
       <div class="cover-inner">
         <!-- Logolar -->
@@ -63,30 +76,45 @@
           <div class="clogo-wrap">
             <img src="images/mcs_logo.png" alt="MCS Group" class="clogo clogo-mcs" />
           </div>
-          <div class="clogo-divider"></div>
+          <div class="clogo-sep">
+            <span class="clogo-sep-line"></span>
+            <span class="clogo-sep-pill">DİJİTAL FABRİKA MİMARİSİ</span>
+            <span class="clogo-sep-line"></span>
+          </div>
           <div class="clogo-wrap">
             <img src="images/tema_logo.png" alt="Tema Metal" class="clogo clogo-tema" />
           </div>
         </div>
 
         <!-- Ana Başlık -->
-        <h1 class="cover-title">
-          <span class="ct-line1" id="ctLine1">TEMA METAL</span>
-          <span class="ct-line2">Dijital Dönüşüm Projesi</span>
-        </h1>
-
-        <!-- Alt Başlık -->
-        <p class="cover-sub">Dijital Üretim ve Enerji Yönetimi</p>
+        <div class="cover-hero-block">
+          <h1 class="cover-title">
+            <span class="ct-line1" id="ctLine1">TEMA METAL</span>
+            <span class="ct-line2">Uçtan Uca Dijital Dönüşüm Projesi</span>
+          </h1>
+        </div>
 
         <!-- Özet -->
         <div class="cover-summary">
-          <span class="cs-icon">⚡</span>
-          <p>Hammadde girişinden mamul çıkışına, kalite kontrolden enerji takibine kadar
+          <div class="cs-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <p>Hammadde girişinden sevkiyat tırına, proses içi tartım ve kalite kilitlerinden canlı enerji takibine kadar
             fabrikanın <strong>tam entegre dijital ikizi.</strong></p>
         </div>
 
+        <!-- Hızlı Kapsam Metrik Şeridi -->
+        <div class="cover-kpi-strip">
+          <div class="ckpi-pill"><strong>56</strong><span>Endüstriyel PLC Hattı</span></div>
+          <div class="ckpi-pill"><strong>A · C · D</strong><span>3 Stratejik Üretim Bloğu</span></div>
+          <div class="ckpi-pill"><strong>25 + 25</strong><span>Terazi &amp; Barkod İstasyonu</span></div>
+          <div class="ckpi-pill"><strong>6 İnverter</strong><span>Çatı GES &amp; BEDAŞ API</span></div>
+        </div>
+
         <!-- CTA -->
-        <button class="cover-cta" id="coverCta">Sunuma Geç <span>→</span></button>
+        <button class="cover-cta" id="coverCta">Sunuma Başla <span>→</span></button>
       </div>
     </section>
 
@@ -108,8 +136,7 @@
             <span>3 ÜRETİM BLOĞU · CANLI VERİ AĞI</span>
           </div>
         </div>
-        <p class="sdesc">A, C ve D üretim bloklarında sıfırdan kurulan endüstriyel haberleşme, tartım ve kontrol
-          altyapısı</p>
+        <p class="sdesc">A, C ve D üretim bloklarında sıfırdan kurulan endüstriyel haberleşme, hassas tartım ve hata önleyici kontrol omurgası</p>
       </header>
 
       <!-- 4 Mega Metrik Kartı -->
@@ -119,21 +146,24 @@
         <div class="mc" data-delay="0">
           <div class="mc-glow"></div>
           <div class="mc-header-row">
-            <div class="mc-icon">🤖</div>
+            <div class="mc-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+              </svg>
+            </div>
             <span class="mc-top-badge">MAKİNE AĞI</span>
           </div>
           <div class="mc-num"><span class="countup" data-target="56">56</span><small>Hat</small></div>
           <div class="mc-unit">Endüstriyel PLC Entegrasyonu</div>
           <div class="mc-label">A · C · D Üretim Blokları</div>
-          <p class="mc-desc">Dilme, pres ve boy kesim hatlarından anlık veri
-            toplama.</p>
+          <p class="mc-desc">Dilme, pres, boy kesim, toroid sarım ve unicore hatlarından kesintisiz canlı veri toplama.</p>
 
           <div class="mc-super-list">
-            <div class="msl-item"><span class="mchk">✓</span> <strong>OPC-UA - Endüstriyel Protokol</strong></div>
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Anlık &amp; Kilogram Takibi</strong>
-            </div>
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Otomatik Duruş &amp; Hata Kodu Algılama</strong>
-            </div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>OPC-UA Endüstriyel Haberleşme</strong></div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>Anlık Çevrim, Vuruş &amp; Tonaj Takibi</strong></div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>Otomatik Duruş &amp; Arıza Kodu Algılama</strong></div>
           </div>
 
           <div class="mc-bar">
@@ -145,7 +175,11 @@
         <div class="mc" data-delay="1">
           <div class="mc-glow"></div>
           <div class="mc-header-row">
-            <div class="mc-icon">⚖️</div>
+            <div class="mc-icon-box icon-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18M5 8l7-5 7 5M3 14l3-6 3 6a3 3 0 0 1-6 0zM15 14l3-6 3 6a3 3 0 0 1-6 0z"></path>
+              </svg>
+            </div>
             <span class="mc-top-badge badge-cyan">TAM OTOMATİK</span>
           </div>
           <div class="mc-num">
@@ -154,13 +188,12 @@
           </div>
           <div class="mc-unit">Terazi &amp; Barkod İstasyonu</div>
           <div class="mc-label">C Blok Pres &amp; Tartım Hattı</div>
-          <p class="mc-desc">25 hassas endüstriyel terazi ve barkod okuyucu ile tolerans kontrollü koli/rulo tartımı.
-          </p>
+          <p class="mc-desc">25 hassas endüstriyel terazi ve barkod okuyucu ile gramaj ve adet doğrulamalı kolileme.</p>
 
           <div class="mc-super-list">
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Otomatik Koli/Rulo Ağırlık Eşleme</strong></div>
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Otomatik 2D Karekod &amp; Seri No Basımı</strong>
-            </div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>Birim Ağırlık &amp; Tolerans Doğrulama</strong></div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>Otomatik 2D Karekod &amp; Lot Basımı</strong></div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>Koli Onayında Anlık ERP Stok Kaydı</strong></div>
           </div>
 
           <div class="mc-bar">
@@ -172,20 +205,25 @@
         <div class="mc mc-featured" data-delay="2">
           <div class="mc-glow"></div>
           <div class="mc-header-row">
-            <div class="mc-icon">🔗</div>
+            <div class="mc-icon-box icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 2.1l4 4-4 4"></path>
+                <path d="M3 12.2v-2a4 4 0 0 1 4-4h14"></path>
+                <path d="M7 21.9l-4-4 4-4"></path>
+                <path d="M21 11.8v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </div>
             <span class="mc-top-badge badge-blue">CANLI KÖPRÜ</span>
           </div>
-          <div class="mc-num" style="font-size: clamp(1.8rem, 2.1vw, 2.4rem);">ERP ⟷ MES</div>
+          <div class="mc-num mc-num-text">ERP ⟷ MES</div>
           <div class="mc-unit">Çift Yönlü Canlı Senkron</div>
-          <div class="mc-label">Sipariş · Stok · Operasyon</div>
-          <p class="mc-desc">İş emri ve reçetelerin anlık akışı; tamamlanan üretim ve sarfiyatın ERP'ye canlı teyidi.
-          </p>
+          <div class="mc-label">Sipariş · Kalite · Stok · İrsaliye</div>
+          <p class="mc-desc">Giriş kalite (IQC) onayından setup reçete kilidine ve sevkiyata kadar tam kapalı çevrim.</p>
 
           <div class="mc-super-list">
-            <div class="msl-item"><span class="mchk">✓</span> <strong>İş Emri &amp; Reçete Canlı Senkronu</strong></div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>IQC Onaysız Rulo Bloke &amp; Setup Kilidi</strong></div>
             <div class="msl-item"><span class="mchk">✓</span> <strong>Backflush Otomatik Hammadde Düşüşü</strong></div>
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Sıfır Manuel Giriş &amp; Tam Bütünlük</strong>
-            </div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>Sıfır Kâğıt &amp; Sıfır Manuel Veri Girişi</strong></div>
           </div>
 
           <div class="mc-bar">
@@ -193,25 +231,30 @@
           </div>
         </div>
 
-        <!-- Kart 4: 360 Enerji -->
-        <div class="mc" data-delay="3">
+        <!-- Kart 4: Enerji & Kaynak Takibi -->
+        <div class="mc mc-gold" data-delay="3">
           <div class="mc-glow"></div>
           <div class="mc-header-row">
-            <div class="mc-icon">⚡</div>
-            <span class="mc-top-badge badge-gold">ISO 50001</span>
+            <div class="mc-icon-box icon-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <span class="mc-top-badge badge-gold">CANLI İZLEME</span>
           </div>
-          <div class="mc-num" style="font-size: clamp(1.6rem, 1.8vw, 2.1rem); letter-spacing: 0;">Elektrik · Hava · GES
-          </div>
-          <div class="mc-unit">360° Enerji Yönetimi (EMS)</div>
-          <div class="mc-label">Fabrika Geneli Kaynak Takibi</div>
-          <p class="mc-desc">BEDAŞ API ana tüketimi, 6 GES invertörü üretimi ve blok bazlı hava debimetreleri.</p>
+          <div class="mc-num mc-num-gold">EMS<small>Canlı</small></div>
+          <div class="mc-unit">Enerji &amp; Kaynak Takibi</div>
+          <div class="mc-label">Elektrik · Basınçlı Hava · Çatı GES</div>
+          <p class="mc-desc">BEDAŞ API canlı şebeke verisi, 56 makine analizörü, hava sayaçları ve 6 inverterli GES takibi.</p>
 
           <div class="mc-super-list">
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Spesifik Enerji Tüketimi (kWh/Ton)</strong></div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>BEDAŞ API &amp; 56 Bağımsız Analizör</strong></div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>6 İnverterli Çatı GES Anlık Mahsup</strong></div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>Ürün Bazlı kWh/Ton &amp; Hava Kaçak Analizi</strong></div>
           </div>
 
           <div class="mc-bar">
-            <div class="mc-bar-fill" style="--bar-w:100%"></div>
+            <div class="mc-bar-fill mc-bar-gold" style="--bar-w:100%"></div>
           </div>
         </div>
       </div>
@@ -221,28 +264,28 @@
         <div class="bms-card bms-a">
           <div class="bms-head">
             <span class="bms-badge">A BLOK</span>
-            <h4>Dilme Hatları</h4>
+            <h4>Dilme &amp; Unicore Hatları</h4>
           </div>
-          <p>Hammadde rulo kabulü, hassas dilme operasyonları, yarı mamul rulo etiketleme ve WIP stok yönetimi.</p>
-          <div class="bms-stats"><strong>18</strong> Hat Entegre · <strong>%100</strong> Rulo Doğrulama</div>
+          <p>Hammadde IQC kabulü, çift setup kilitli dilme operasyonları, Unicore nüve dizimi ve yarı mamul parti takibi.</p>
+          <div class="bms-stats"><strong>18</strong> Hat Entegre · <strong>%100</strong> Reçete &amp; Rulo Doğrulama</div>
         </div>
         <div class="bms-sep-line"></div>
         <div class="bms-card bms-c">
           <div class="bms-head">
             <span class="bms-badge badge-cyan">C BLOK</span>
-            <h4>Pres &amp; Tartım Hatları</h4>
+            <h4>Pres, Tartım &amp; Toroid Sarım</h4>
           </div>
-          <p>25 pres istasyonu, terazi entegrasyonlu koli bazlı tartım, hatalı işlem önleyici ve operatör ekranları.</p>
-          <div class="bms-stats"><strong>25</strong> Terazi/Barkod · <strong>Otomatik Tolerans</strong> Kontrollü</div>
+          <p>25 pres istasyonu ve Toroid sarım hatlarında terazi entegrasyonlu kolileme, tolerans kilidi ve operatör panelleri.</p>
+          <div class="bms-stats"><strong>25</strong> Terazi &amp; Barkod · <strong>Anlık</strong> ERP Üretim Teyidi</div>
         </div>
         <div class="bms-sep-line"></div>
         <div class="bms-card bms-d">
           <div class="bms-head">
             <span class="bms-badge badge-emerald">D BLOK</span>
-            <h4>Boy Kesim &amp; Dizim</h4>
+            <h4>Boy Kesim, Dizim &amp; Sevkiyat</h4>
           </div>
-          <p>Boy kesim, özel dizim operasyonları, kalite kontrol geçitleri ve nihai paletleme/sevkiyat hazırlığı.</p>
-          <div class="bms-stats"><strong>13</strong> İstasyon · <strong>Nihai</strong> Parti Numarası Teyidi</div>
+          <p>Boy kesim ve çemberli paketleme operasyonları, palet konsolidasyonu, çıkış kalite (OQC) ve otomatik irsaliye.</p>
+          <div class="bms-stats"><strong>13</strong> İstasyon · <strong>Ortak</strong> Nihai Parti İzlenebilirliği</div>
         </div>
       </div>
 
@@ -253,8 +296,7 @@
           <span class="bfj-icon">⬡</span>
           <span class="bfj-content">
             <span class="bfj-title">Canlı İzometrik Üretim &amp; İzlenebilirlik Akışına Geç</span>
-            <span class="bfj-sub">Dilme (4 Rulo) ➔ 2 Pres &amp; 2 Kesim İstasyonu ➔ Koli Paletleme &amp; Ortak Parti No
-              ➔ Tıra Sevkiyat</span>
+            <span class="bfj-sub">ERP İş Emri ➔ Ana Rulo Barkod Teyidi ➔ Dilme &amp; Dilim Barkodlama ➔ 4 Hatta İş Emri Teyitli Üretim ➔ Sevkiyat</span>
           </span>
           <span class="bfj-arr">➔</span>
         </button>
@@ -271,11 +313,11 @@
       <div class="slide-bg-orb orb-bl"></div>
       <div class="flow-scan-beam"></div>
 
-      <header class="sh sh-compact" style="margin-bottom:6px; padding-bottom:0;">
+      <header class="sh sh-compact">
         <div class="sh-row">
           <div>
             <span class="stag">03 · Uçtan Uca Akış</span>
-            <h2 class="stitle stitle-sm" style="font-size:clamp(16px, 1.8vw, 24px);">Uçtan Uca Üretim, 4 Kollu Ayrım &amp; Sevkiyat Akışı</h2>
+            <h2 class="stitle stitle-sm">Uçtan Uca Üretim, 4 Kollu Ayrım &amp; Sevkiyat Akışı</h2>
           </div>
           <div class="flow-header-right" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <button id="fullscreenToggleBtn" class="flow-iso-launch-btn" style="cursor:pointer;" title="Tam Ekran Modunu Aç/Kapat (F10 / F11)">
@@ -296,8 +338,8 @@
       </header>
 
       <!-- ═══ CANLI İZOMETRİK FABRİKA SÜREÇ SİMÜLASYONU (4 KOLLU AKIŞ & TIRA SEVKİYAT) ═══ -->
-      <div class="iso-slide-container" style="flex:1; width:100%; height:calc(100vh - 115px); min-height:0; border-radius:14px; border:1px solid rgba(56, 189, 248, 0.28); background:rgba(6, 13, 25, 0.7); overflow:hidden !important; position:relative; box-shadow:0 12px 36px rgba(0,0,0,0.5);">
-        <iframe id="isoEmbedIframe" src="izometrik_akis.html?embed=1" scrolling="no" style="width:100%; height:100%; border:none; display:block; background:transparent; overflow:hidden !important;" title="Tema Metal Uçtan Uca İzometrik Üretim ve Sevkiyat Akışı" allow="fullscreen"></iframe>
+      <div class="iso-slide-container">
+        <iframe id="isoEmbedIframe" src="izometrik_akis.html?embed=1" scrolling="no" title="Tema Metal Uçtan Uca İzometrik Üretim ve Sevkiyat Akışı" allow="fullscreen"></iframe>
       </div>
 
 
@@ -499,7 +541,7 @@
         <div class="sh-row">
           <div>
             <span class="stag">05 · Enerji Yönetimi</span>
-            <h2 class="stitle">360° Enerji Takibi &amp; ISO 50001 Verimlilik Mimarisi</h2>
+            <h2 class="stitle">Canlı Enerji Takibi &amp; Verimlilik Mimarisi</h2>
           </div>
           <div class="header-pill-badge badge-gold">
             <span class="f-pulse-dot dot-gold"></span>
@@ -773,66 +815,123 @@
             <span>56 PLC ÇEVRİMİÇİ · CANLI VERİ</span>
           </div>
         </div>
-        <p class="sdesc">A, C ve D Bloklarındaki tüm pres ve dilme hatlarının tek ekrandan 360° anlık izlenmesi</p>
+        <p class="sdesc">A, C ve D bloklarındaki 56 üretim hattının canlı yerleşim haritası ve el terminalinden WhatsApp bakım eskalasyonu</p>
       </header>
 
-      <!-- Canlı Fabrika Telemetri HUD Şeridi -->
+      <!-- Canlı Fabrika Telemetri HUD Şeridi (5 Sütun Dengeli) -->
       <div class="hero-hud-strip">
-        <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>56 / 56 Hat:</strong> %100 Çevrimiçi PLC
-        </div>
-        <div class="hhs-card"><span class="hhs-dot dot-cyan"></span> <strong>BEDAŞ Şebeke:</strong> 312.4 kW Yük</div>
-        <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>6 Inverter GES:</strong> 185 kW Güneş
-        </div>
-        <div class="hhs-card"><span class="hhs-dot dot-gold"></span> <strong>WhatsApp Bakım:</strong> Anlık Bildirim
-          Aktif</div>
-        <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>Genel OEE:</strong> %84.6 Canlı Performans
-        </div>
+        <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>56 / 56 Hat:</strong> %100 Çevrimiçi PLC</div>
+        <div class="hhs-card"><span class="hhs-dot dot-cyan"></span> <strong>BEDAŞ Şebeke:</strong> 312,4 kW Yük</div>
+        <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>6 İnverter GES:</strong> 185 kW Güneş</div>
+        <div class="hhs-card"><span class="hhs-dot dot-gold"></span> <strong>WhatsApp Bakım:</strong> 0,4 sn Bildirim</div>
+        <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>Genel OEE:</strong> %84,6 Performans</div>
       </div>
 
-      <div class="hero-layout-wrapper">
-        <!-- Hero Screen Frame with Neon Blue Glow -->
-        <div class="hero-frame neon-glow-blue" id="heroLayoutFrame">
-          <div class="hf-chrome">
-            <div class="hf-dots"><span></span><span></span><span></span></div>
-            <div class="hf-title">CodeMaster® MES · Tema Metal Fabrika Dijital İkizi · A / C / D Blokları Canlı Saha
-              Haritası</div>
-            <div class="hf-status">
-              <span class="hfs-dot"></span>
-              <span>56 PLC ÇEVRİMİÇİ · CANLI VERİ AKIŞI</span>
+      <div class="twin-grid-container">
+        <!-- Sol: Saha Haritası + Renk Lejantı (Sıfır Siyah Kenar Boşluğu) -->
+        <div class="twin-screen-column">
+          <div class="hero-frame neon-glow-blue" id="heroLayoutFrame">
+            <div class="hf-chrome">
+              <div class="hf-dots"><span></span><span></span><span></span></div>
+              <div class="hf-title">CodeMaster® MES · Tema Metal A / C / D Blokları Canlı Saha Haritası</div>
+              <div class="hf-status">
+                <span class="hfs-dot"></span>
+                <span>CANLI TELEMETRİ</span>
+              </div>
+            </div>
+            <div class="hf-image-container">
+              <img src="images/Tema_Dashboard.png" alt="Fabrika Dijital İkizi ve Layout" class="hero-screen-img" />
+              <div class="hero-scan-overlay"></div>
             </div>
           </div>
-          <div class="hf-image-container">
-            <img src="images/Tema_Dashboard.png" alt="Fabrika Dijital İkizi ve Layout" class="hero-screen-img" />
-            <div class="hero-scan-overlay"></div>
+
+          <div class="hero-pill-bar">
+            <div class="hpill">
+              <span class="hpill-dot dot-green"></span>
+              <span><strong>Üretimde</strong> (Aktif Hat)</span>
+            </div>
+            <div class="hpill">
+              <span class="hpill-dot dot-yellow"></span>
+              <span><strong>Setup / Kalıp</strong> (Hazırlık)</span>
+            </div>
+            <div class="hpill">
+              <span class="hpill-dot dot-red"></span>
+              <span><strong>Duruş / Arıza</strong> (Müdahale)</span>
+            </div>
+            <div class="hpill hpill-accent">
+              <span><strong>A · C · D Blokları:</strong> 56 Tezgâh Haritalandı</span>
+            </div>
           </div>
         </div>
 
-        <!-- Glassmorphism Live Status Bar -->
-        <div class="hero-pill-bar">
-          <div class="hpill">
-            <span class="hpill-icon">🏢</span>
-            <span><strong>A, C, D Blokları:</strong> 56 Hat Haritalandı</span>
+        <!-- Sağ: Canlı Telemetri & WhatsApp Çevik Bakım Kartları -->
+        <div class="cockpit-cards-column" id="twinCardsCol">
+
+          <div class="glass-info-card card-visible">
+            <div class="gic-glow"></div>
+            <div class="gic-header">
+              <div class="gic-icon-wrap gic-icon-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <div class="gic-title-group">
+                <span class="gic-tag">DİJİTAL İKİZ · SAHA GÖRÜNÜRLÜĞÜ</span>
+                <h4 class="gic-title">Gerçek Zamanlı Hat &amp; Tezgâh Haritası</h4>
+              </div>
+              <div class="gic-main-stat">56 PLC</div>
+            </div>
+            <p class="gic-desc">Fabrika yerleşim planı üzerinde her tezgâhın çalışma, setup ve duruş statüsü saniye bazında güncellenir.</p>
+            <ul class="gic-list">
+              <li><span class="gchk">✓</span> <strong>Aktif iş emri, operatör ve vuruş hızı</strong> tek tıkla ekranda</li>
+              <li><span class="gchk">✓</span> <strong>A, C ve D blokları</strong> arasında tam görsel izlenebilirlik</li>
+            </ul>
           </div>
-          <div class="hpill">
-            <span class="hpill-dot dot-green"></span>
-            <span><strong>Çalışıyor</strong> (Yeşil)</span>
+
+          <div class="glass-info-card gic-whatsapp card-visible">
+            <div class="gic-glow"></div>
+            <div class="gic-header">
+              <div class="gic-icon-wrap gic-icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </div>
+              <div class="gic-title-group">
+                <span class="gic-tag" style="color:#34d399;">ÇEVİK BAKIM · OTOMATİK ESKALASYON</span>
+                <h4 class="gic-title">El Terminalinden WhatsApp Arıza Grubu</h4>
+              </div>
+              <div class="gic-main-stat" style="color:#34d399;text-shadow:0 0 14px rgba(52,211,153,0.45);">0,4 sn</div>
+            </div>
+            <p class="gic-desc">Operatör el terminalinden arıza tipini seçtiği anda bildirim doğrudan bakım ekibinin WhatsApp grubuna düşer:</p>
+            <div class="wa-mini-preview">
+              <span class="wa-badge">CANLI MESAJ</span>
+              <span><strong>C Blok · Pres No 14</strong> · Kalıp Arızası · Op: M. Yılmaz · 14:02</span>
+            </div>
           </div>
-          <div class="hpill">
-            <span class="hpill-dot dot-red"></span>
-            <span><strong>Duruş / Arıza</strong> (Kırmızı)</span>
+
+          <div class="glass-info-card gic-energy card-visible">
+            <div class="gic-glow"></div>
+            <div class="gic-header">
+              <div class="gic-icon-wrap gic-icon-gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="M7 16l4-4 4 4 6-6"></path>
+                </svg>
+              </div>
+              <div class="gic-title-group">
+                <span class="gic-tag" style="color:#fbbf24;">KÖK NEDEN · PARETO ANALİTİĞİ</span>
+                <h4 class="gic-title">Kronik Arıza &amp; Kalıp Performans Takibi</h4>
+              </div>
+              <div class="gic-main-stat">-%40</div>
+            </div>
+            <p class="gic-desc">Sahada bakımcı arama kaybı ortadan kalkar; tüm duruşlar Pareto grafikleriyle kök nedenine göre raporlanır.</p>
+            <ul class="gic-list">
+              <li><span class="gchk">✓</span> <strong>MTTR / MTBF</strong> ve kalıp bazlı kronik duruş analizi</li>
+            </ul>
           </div>
-          <div class="hpill">
-            <span class="hpill-dot dot-yellow"></span>
-            <span><strong>Setup / Rulo</strong> (Sarı)</span>
-          </div>
-          <div class="hpill hpill-accent">
-            <span class="hpill-icon">💬</span>
-            <span><strong>WhatsApp Arıza Bildirimi</strong></span>
-          </div>
-          <div class="hpill hpill-accent">
-            <span class="hpill-icon">⚡</span>
-            <span><strong>56 Analizör &amp; 6 Inverter GES</strong></span>
-          </div>
+
         </div>
       </div>
     </section>
@@ -847,7 +946,7 @@
       <header class="sh sh-compact">
         <div class="sh-row">
           <div>
-            <span class="stag">07 · Yönetim Kokpiti</span>
+            <span class="stag">05 · Yönetim Kokpiti</span>
             <h2 class="stitle">Karar Destek ve Stratejik Yönetim Kokpiti</h2>
           </div>
           <div class="hero-live-badge badge-cyan">
@@ -855,15 +954,14 @@
             <span>STRATEJİK YÖNETİM MERKEZİ</span>
           </div>
         </div>
-        <p class="sdesc">Gerçek zamanlı OEE, üretim çıktıları ve enerji analizleriyle donatılmış üst yönetim karar
-          destek platformu</p>
+        <p class="sdesc">Canlı OEE, terazi doğrulamalı üretim çıktıları ve şebeke, GES, analizör ve hava tüketim verilerini tek ekranda birleştiren üst yönetim platformu</p>
       </header>
 
       <div class="cockpit-grid-container">
 
-        <!-- Sol: Büyük Dashboard Görseli -->
+        <!-- Sol: Dashboard Görseli + 4 Katmanlı Enerji Matrisi -->
         <div class="cockpit-screen-column">
-          <div class="hero-frame neon-glow-cyan" id="heroCockpitFrame">
+          <div class="hero-frame neon-glow-cyan cockpit-tight-frame" id="heroCockpitFrame">
             <div class="hf-chrome">
               <div class="hf-dots"><span></span><span></span><span></span></div>
               <div class="hf-title">CodeMaster® MES · Cockpit Dashboard · C Blok Pres Hattı — Anlık Performans</div>
@@ -875,6 +973,38 @@
             <div class="hf-image-container">
               <img src="images/Cokcpit_Dashboard.png" alt="Yönetim Kokpiti Dashboard" class="cockpit-screen-img" />
               <div class="hero-scan-overlay"></div>
+            </div>
+          </div>
+
+          <!-- 4 Katmanlı Enerji & Şebeke Kartları -->
+          <div class="cockpit-ems-strip">
+            <div class="cems-tile">
+              <div class="cems-top">
+                <span class="cems-lbl">BEDAŞ API ŞEBEKE</span>
+                <span class="cems-val">312,4 <small>kW</small></span>
+              </div>
+              <p>Canlı trafo yükü, pik tarife ve reaktif sınır izleme</p>
+            </div>
+            <div class="cems-tile cems-green">
+              <div class="cems-top">
+                <span class="cems-lbl">6 İNVERTER ÇATI GES</span>
+                <span class="cems-val">185,0 <small>kW</small></span>
+              </div>
+              <p>Güneş üretimi ile pres tüketiminin anlık mahsuplaşması</p>
+            </div>
+            <div class="cems-tile cems-purple">
+              <div class="cems-top">
+                <span class="cems-lbl">ENERJİ ANALİZÖRÜ</span>
+                <span class="cems-val">56 <small>Makine</small></span>
+              </div>
+              <p>Tezgâh ve ton başına kuruşu kuruşuna kWh maliyet</p>
+            </div>
+            <div class="cems-tile cems-gold">
+              <div class="cems-top">
+                <span class="cems-lbl">BASINÇLI HAVA AĞI</span>
+                <span class="cems-val">A · C · D <small>Blok</small></span>
+              </div>
+              <p>Debimetre ile basınç düşüşü ve mesai dışı kaçak tespiti</p>
             </div>
           </div>
         </div>
@@ -894,20 +1024,15 @@
               </div>
               <div class="gic-title-group">
                 <span class="gic-tag">KPI · GENEL EKİPMAN VERİMLİLİĞİ</span>
-                <h4 class="gic-title">Canlı OEE &amp; Yapay Zeka Analitiği</h4>
+                <h4 class="gic-title">Canlı OEE &amp; Yapay Zekâ Analitiği</h4>
               </div>
               <div class="gic-main-stat">%72,4</div>
             </div>
-            <p class="gic-desc">Kullanılabilirlik, Performans ve Kalite bileşenlerinin anlık otomatik hesaplanması</p>
+            <p class="gic-desc">Kullanılabilirlik, Performans ve Kalite bileşenlerinin PLC vuruşlarından anlık hesaplanması</p>
             <ul class="gic-list">
-              <li><span class="gchk">✓</span> <strong>Mikroduruşlar</strong> ve planlı/plansız arıza kök neden
-                analitiği
-              </li>
-              <li><span class="gchk">✓</span> <strong>Operatör, kalıp ve vardiya</strong> bazlı verimlilik
-                kıyaslamaları
-              </li>
-              <li><span class="gchk">✓</span> <strong>Yapay zeka destekli</strong> darboğaz ve kapasite kaybı tespiti
-              </li>
+              <li><span class="gchk">✓</span> <strong>Mikroduruşlar</strong> ve planlı/plansız arıza kök neden analitiği</li>
+              <li><span class="gchk">✓</span> <strong>Operatör, kalıp ve vardiya</strong> bazlı verimlilik kıyaslamaları</li>
+              <li><span class="gchk">✓</span> <strong>Yapay zekâ destekli</strong> darboğaz ve kapasite kaybı tespiti</li>
             </ul>
           </div>
 
@@ -929,14 +1054,11 @@
               </div>
               <div class="gic-main-stat">12 CPR</div>
             </div>
-            <p class="gic-desc">Aktif iş emirlerinin parça ve tonaj bazlı ilerleme durumlarının canlı takibi</p>
+            <p class="gic-desc">Aktif iş emirlerinin parça, koli ve tonaj bazlı ilerleme durumlarının canlı takibi</p>
             <ul class="gic-list">
-              <li><span class="gchk">✓</span> <strong>Hassas terazi entegrasyonu</strong> ile koli ve rulo bazlı net
-                tartım</li>
-              <li><span class="gchk">✓</span> <strong>Hedeflenen vs gerçekleşen</strong> üretim sapma ve gecikme
-                alarmları</li>
-              <li><span class="gchk">✓</span> <strong>Sıfır kağıt</strong> vardiya devir raporları (Shift Handover)
-              </li>
+              <li><span class="gchk">✓</span> <strong>25 hassas terazi</strong> ile koli ve rulo bazlı net tartım onayı</li>
+              <li><span class="gchk">✓</span> <strong>Hedeflenen vs. gerçekleşen</strong> tonaj sapma ve gecikme alarmları</li>
+              <li><span class="gchk">✓</span> <strong>Sıfır kâğıt</strong> dijital vardiya devir karnesi (Shift Handover)</li>
             </ul>
           </div>
 
@@ -951,19 +1073,16 @@
                 </svg>
               </div>
               <div class="gic-title-group">
-                <span class="gic-tag">KAYNAK · SÜRDÜRÜLEBİLİRLİK</span>
+                <span class="gic-tag">KAYNAK · ENERJİ &amp; MALİYET TAKİBİ</span>
                 <h4 class="gic-title">Enerji &amp; Finansal Maliyet Analizi</h4>
               </div>
               <div class="gic-main-stat">312 kWh</div>
             </div>
-            <p class="gic-desc">Makine ve ürün başına harcanan elektrik ve hava tüketiminin anlık maliyetlendirilmesi
-            </p>
+            <p class="gic-desc">Makine ve ürün başına harcanan elektrik ve basınçlı havanın anlık maliyetlendirilmesi</p>
             <ul class="gic-list">
-              <li><span class="gchk">✓</span> <strong>BEDAŞ API + GES</strong> mahsuplaşması ile anlık kâr/zarar</li>
-              <li><span class="gchk">✓</span> <strong>Duruşların finansal kaybı:</strong> TL / $ anlık kayıp sayacı
-              </li>
-              <li><span class="gchk">✓</span> <strong>Hava kaçakları</strong> ve gereksiz rölanti israfının erken
-                tespiti</li>
+              <li><span class="gchk">✓</span> <strong>BEDAŞ API + 6 İnverter GES</strong> mahsuplaşması ile kârlılık</li>
+              <li><span class="gchk">✓</span> <strong>Duruşların finansal kaybı:</strong> TL / $ bazında canlı sayaç</li>
+              <li><span class="gchk">✓</span> <strong>Hava kaçakları</strong> ve rölanti israfının anında tespiti</li>
             </ul>
           </div>
 
@@ -971,18 +1090,24 @@
 
       </div>
 
-      <!-- Alt Yönetim Araçları Barı -->
+      <!-- Alt Yönetim Araçları Barı (SVG İkonlu) -->
       <div class="cockpit-bottom-bar">
-        <div class="cbb-item"><span class="cbb-icon">📈</span> <strong>Vardiya Raporları:</strong> Otomatik PDF ve ERP
-          Veri Aktarımı</div>
-        <div class="cbb-item"><span class="cbb-icon">🔔</span> <strong>Akıllı Alarmlar:</strong> Eşik Değer ve
-          Darboğaz
-          Erken Uyarısı</div>
-        <div class="cbb-item"><span class="cbb-icon">📱</span> <strong>Yönetici Mobil Paneli:</strong> WhatsApp ve
-          Telefondan 7/24 Canlı Özet</div>
-        <div class="cbb-item"><span class="cbb-icon">🎯</span> <strong>Kapasite Planlama:</strong> Gerçek Saha
-          Verisiyle
-          Gelecek Öngörüsü</div>
+        <div class="cbb-item">
+          <span class="cbb-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span>
+          <span><strong>Vardiya Karnesi:</strong> Otomatik PDF &amp; ERP Aktarımı</span>
+        </div>
+        <div class="cbb-item">
+          <span class="cbb-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg></span>
+          <span><strong>Akıllı Alarmlar:</strong> Eşik Değer &amp; Darboğaz Uyarısı</span>
+        </div>
+        <div class="cbb-item">
+          <span class="cbb-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></span>
+          <span><strong>Mobil Yönetim:</strong> Telefondan 7/24 Canlı İzleme</span>
+        </div>
+        <div class="cbb-item">
+          <span class="cbb-svg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>
+          <span><strong>Kapasite Planlama:</strong> Gerçek Saha Verisiyle Öngörü</span>
+        </div>
       </div>
     </section>
 
@@ -1030,7 +1155,7 @@
             <div class="croi-glow"></div>
             <span class="croi-num">-%<span class="countup" data-target="40">40</span></span>
             <span class="croi-lbl">Duruş &amp; Müdahale Süresi</span>
-            <span class="croi-sub">WhatsApp ile</span>
+            <span class="croi-sub">El terminali ve anlık WhatsApp eskalasyonu ile</span>
           </div>
           <div class="croi-card" data-delay="2">
             <div class="croi-glow"></div>
@@ -1042,7 +1167,7 @@
             <div class="croi-glow"></div>
             <span class="croi-num">-%<span class="countup" data-target="10">10</span></span>
             <span class="croi-lbl">Enerji Tasarrufu</span>
-            <span class="croi-sub">ISO 50001</span>
+            <span class="croi-sub">Anlık tüketim izleme, analizör ve GES mahsuplaşmasıyla</span>
           </div>
         </div>
 

@@ -7,134 +7,164 @@
   <meta name="theme-color" content="#050b16">
   <meta name="description" content="Tema Metal uçtan uca üretim akışı: ERP iş emri, dilme, 4 kollu üretim (Pres, Kesim, Sarım, Unicore), paletleme ve tıra sevkiyat.">
   <title>Tema Metal – Uçtan Uca Üretim &amp; Sevkiyat Akışı</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Rajdhani:wght@600;700;800&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%; height: 100%;
       overflow: hidden !important;
-      background: #050b16;
+      background: #040914;
       color: #fff;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
       user-select: none;
       display: flex; flex-direction: column;
     }
 
-    /* ── Embedded (inside slide) ── */
     body.is-embedded { background: transparent !important; }
     body.is-embedded .topbar { display: none !important; }
     body.is-embedded .stage { background: transparent !important; }
     body.is-video .topbar,
     body.is-video .stepper,
     body.is-video .narr,
-    body.is-video .dock { display: none !important; }
+    body.is-video .dock,
+    body.is-video .start-overlay { display: none !important; }
 
     /* ── Top bar ── */
     .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 10px 24px; flex-shrink: 0; z-index: 100;
-      background: rgba(6, 14, 27, .98);
-      border-bottom: 1px solid rgba(56, 189, 248, .25);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 9px 20px; flex-shrink: 0; z-index: 100;
+      background: rgba(6, 13, 26, .98);
+      border-bottom: 1px solid rgba(56, 189, 248, .22);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .logo {
-      width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
-      background: linear-gradient(135deg, #0284c7, #22d3ee); color: #04121f; font-weight: 900; font-size: 20px;
-      box-shadow: 0 0 18px rgba(34, 211, 238, .45);
+      width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #0284c7, #22d3ee); color: #04121f; font-weight: 900; font-size: 18px;
+      box-shadow: 0 0 16px rgba(34, 211, 238, .4);
     }
-    .brand h1 { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: .04em; }
-    .brand p { font-size: 12px; color: #94a3b8; }
-    .top-actions { display: flex; gap: 10px; }
+    .brand h1 { font-size: clamp(14px, 1.35vw, 19px); font-weight: 800; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { font-size: clamp(10.5px, 0.9vw, 12px); color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; gap: 8px; flex-shrink: 0; }
     .btn {
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none;
-      padding: 7px 16px; border-radius: 20px; font: 700 12.5px 'Inter', sans-serif;
-      color: #e0f2fe; background: rgba(14, 165, 233, .14); border: 1px solid rgba(56, 189, 248, .45);
-      transition: all .2s;
+      padding: 6px 14px; border-radius: 20px; font: 700 12px 'Segoe UI', system-ui, sans-serif;
+      color: #e0f2fe; background: rgba(14, 165, 233, .14); border: 1px solid rgba(56, 189, 248, .42);
+      transition: all .2s; white-space: nowrap;
     }
-    .btn:hover { background: rgba(14, 165, 233, .3); color: #fff; transform: translateY(-1px); }
-    .btn.active { background: #0284c7; border-color: #22d3ee; }
+    .btn:hover { background: rgba(14, 165, 233, .28); color: #fff; transform: translateY(-1px); }
+    .btn.active { background: #0284c7; border-color: #22d3ee; color: #fff; }
+    .btn-return { background: rgba(245, 158, 11, .16); border-color: rgba(245, 158, 11, .5); color: #fde68a; }
+    .btn-return:hover { background: rgba(245, 158, 11, .3); color: #fff; }
 
     /* ── Stepper ── */
     .stepper {
-      display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
-      padding: 8px 16px; flex-shrink: 0; z-index: 90;
-      background: rgba(6, 13, 25, .96); border-bottom: 1px solid rgba(56, 189, 248, .18);
+      display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap;
+      overflow-x: auto; padding: 7px 14px; flex-shrink: 0; z-index: 90;
+      background: rgba(6, 12, 24, .96); border-bottom: 1px solid rgba(56, 189, 248, .15);
     }
+    .stepper::-webkit-scrollbar { display: none; }
     .step {
-      display: flex; align-items: center; gap: 8px; cursor: pointer;
-      padding: 6px 14px; border-radius: 22px; font-size: 13px; font-weight: 800; color: #8aa0b6;
-      background: rgba(13, 25, 42, .9); border: 1px solid rgba(56, 189, 248, .25);
-      transition: all .3s;
+      display: flex; align-items: center; gap: 7px; cursor: pointer; flex-shrink: 0;
+      padding: 5px 12px; border-radius: 22px; font-size: clamp(11.5px, 0.96vw, 13.8px); font-weight: 800; color: #94a3b8;
+      background: rgba(13, 25, 42, .88); border: 1px solid rgba(56, 189, 248, .25);
+      transition: all .25s;
     }
     .step:hover { color: #fff; border-color: #38bdf8; }
     .step .n {
-      width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+      width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
       background: rgba(255, 255, 255, .1); font-size: 11px; font-weight: 900;
     }
     .step.done { color: #6ee7b7; border-color: rgba(16, 185, 129, .45); }
     .step.done .n { background: #10b981; color: #022c22; }
     .step.active {
       color: #fff; background: rgba(34, 211, 238, .2); border-color: #22d3ee;
-      box-shadow: 0 0 18px rgba(34, 211, 238, .45); transform: scale(1.04);
+      box-shadow: 0 0 14px rgba(34, 211, 238, .38);
     }
     .step.active .n { background: #22d3ee; color: #04121f; }
-    .arrow { color: rgba(56, 189, 248, .45); font-size: 12px; }
+    .arrow { color: rgba(56, 189, 248, .4); font-size: 11px; flex-shrink: 0; }
 
     /* ── Stage ── */
     .stage {
       flex: 1; min-height: 0; position: relative; overflow: hidden; cursor: grab;
-      background: radial-gradient(ellipse at 50% 40%, #0e2038 0%, #060d1a 75%);
+      background: radial-gradient(ellipse at 50% 42%, #0e223d 0%, #050c19 78%);
     }
     .stage:active { cursor: grabbing; }
     #scene { width: 100%; height: 100%; display: block; }
 
     /* Narration */
     .narr {
-      position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 95;
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 95;
       display: flex; align-items: center; gap: 14px; pointer-events: none;
-      max-width: min(1400px, calc(100% - 40px));
+      width: max-content; max-width: calc(100% - 28px);
       padding: 9px 22px; border-radius: 16px;
-      background: rgba(5, 15, 30, .92); border: 1.5px solid rgba(34, 211, 238, .6);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .6), 0 0 22px rgba(34, 211, 238, .2);
-      backdrop-filter: blur(12px);
+      background: rgba(5, 14, 28, .92); border: 1.5px solid rgba(34, 211, 238, .55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .6);
+      backdrop-filter: blur(10px);
     }
-    .narr .dot { width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 12px #22d3ee; animation: pulse 1.5s infinite; }
-    .narr .t { font-family: 'Rajdhani', sans-serif; font-size: 17px; font-weight: 800; letter-spacing: .06em; color: #22d3ee; white-space: nowrap; }
-    .narr .sep { width: 1.5px; height: 22px; background: rgba(255, 255, 255, .2); flex-shrink: 0; }
-    .narr .d { font-size: 14.5px; font-weight: 600; color: #f1f5f9; line-height: 1.35; }
-    @keyframes pulse { 50% { transform: scale(1.35); opacity: .6; } }
+    .narr .dot { width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 10px #22d3ee; animation: pulse 1.6s infinite; }
+    .narr .t { font-size: clamp(13px, 1.15vw, 16.5px); font-weight: 800; letter-spacing: .05em; color: #22d3ee; white-space: nowrap; }
+    .narr .sep { width: 1.5px; height: 20px; background: rgba(255, 255, 255, .25); flex-shrink: 0; }
+    .narr .d { font-size: clamp(13px, 1.15vw, 16px); font-weight: 600; color: #f1f5f9; line-height: 1.35; }
+    @keyframes pulse { 50% { transform: scale(1.3); opacity: .55; } }
+
+    /* Start Overlay (waits until presenter starts) */
+    .start-overlay {
+      position: absolute; inset: 0; z-index: 98;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at center, rgba(4, 11, 24, .58), rgba(4, 11, 24, .22));
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+    .start-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .start-cta {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 16px 32px; border-radius: 999px; cursor: pointer;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #fff; font: 800 17px 'Segoe UI', system-ui, sans-serif;
+      border: 2px solid rgba(255, 255, 255, .35);
+      box-shadow: 0 14px 40px rgba(2, 132, 199, .5), 0 0 30px rgba(16, 185, 129, .35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .start-cta:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 18px 46px rgba(2, 132, 199, .65), 0 0 38px rgba(16, 185, 129, .5);
+    }
 
     /* Dock */
     .dock {
-      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 95;
-      display: flex; align-items: center; gap: 12px; padding: 7px 18px; border-radius: 34px;
-      background: rgba(5, 15, 30, .94); border: 1.5px solid rgba(56, 189, 248, .4);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, .7);
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 95;
+      display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 32px;
+      max-width: calc(100% - 24px);
+      background: rgba(5, 14, 28, .92); border: 1px solid rgba(56, 189, 248, .38);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .65);
     }
     .dbtn {
-      width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-      color: #fff; font: 800 13px 'JetBrains Mono', monospace;
+      width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+      color: #fff; font: 800 12.5px 'Cascadia Code', Consolas, monospace;
       background: rgba(14, 165, 233, .18); border: 1px solid rgba(56, 189, 248, .45); transition: all .2s;
     }
-    .dbtn:hover { background: #0284c7; transform: scale(1.08); }
-    #timeline { width: 260px; accent-color: #22d3ee; cursor: pointer; }
-    #time { font: 800 12px 'JetBrains Mono', monospace; color: #94a3b8; min-width: 92px; }
+    .dbtn:hover { background: #0284c7; transform: scale(1.06); }
+    #timeline { width: clamp(120px, 20vw, 260px); accent-color: #22d3ee; cursor: pointer; }
+    #time { font: 800 11.5px 'Cascadia Code', Consolas, monospace; color: #94a3b8; min-width: 84px; white-space: nowrap; }
     .cam {
-      display: flex; align-items: center; gap: 7px; cursor: pointer; padding: 6px 12px; border-radius: 14px;
-      font-size: 12px; font-weight: 800; color: #38bdf8;
-      background: rgba(34, 211, 238, .12); border: 1px solid rgba(34, 211, 238, .4);
+      display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 5px 11px; border-radius: 14px;
+      font-size: 11.5px; font-weight: 800; color: #38bdf8; white-space: nowrap;
+      background: rgba(34, 211, 238, .12); border: 1px solid rgba(34, 211, 238, .38);
     }
-    .cam i { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .cam i { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
     .cam.manual i { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
 
+    @media (max-width: 980px) {
+      .brand p { display: none; }
+      .narr { padding: 6px 12px; gap: 8px; }
+      .narr .sep { display: none; }
+      .narr .d { display: none; }
+    }
+
     /* SVG */
-    svg text { font-family: 'Inter', system-ui, sans-serif; }
-    .f-title { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: .02em; }
-    .f-mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
-    .zone { transition: opacity .7s ease; }
+    svg text { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .f-title { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; letter-spacing: .02em; }
+    .f-mono { font-family: 'Cascadia Code', Consolas, monospace; font-weight: 700; }
+    .zone { transition: opacity .65s ease; }
     .flowline { stroke-dasharray: 10 8; animation: dash 1.2s linear infinite; }
     @keyframes dash { to { stroke-dashoffset: -36; } }
   </style>
@@ -146,13 +176,13 @@
       <div class="logo">⬡</div>
       <div>
         <h1>TEMA METAL · UÇTAN UCA ÜRETİM &amp; SEVKİYAT AKIŞI</h1>
-        <p>ERP iş emri ➔ Dilme ➔ 4 ayrı iş emriyle üretim ➔ Paletleme ➔ Tıra yükleme ve sevk</p>
+        <p>ERP iş emri ➔ Ana rulo barkod teyidi ➔ Dilme &amp; yarı mamul barkodlama ➔ 4 hatta iş emri-barkod teyidi ➔ Paletleme ➔ Sevkiyat</p>
       </div>
     </div>
     <div class="top-actions">
-      <button class="btn" id="fsBtn">⛶ Tam Ekran (F10)</button>
+      <button class="btn" id="fsBtn">⛶ Tam Ekran</button>
       <button class="btn" id="overviewBtn">🌐 Tüm Fabrika</button>
-      <a class="btn" href="index.html#s2">← Sunuma Dön</a>
+      <a class="btn btn-return" href="index.html#s2">← Sunuma Dön</a>
     </div>
   </header>
 
@@ -169,21 +199,52 @@
     <svg id="scene" viewBox="0 0 1800 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#0c1a2e" />
-          <stop offset="1" stop-color="#08111f" />
+          <stop offset="0" stop-color="#0b1a2e" />
+          <stop offset="1" stop-color="#06101e" />
+        </linearGradient>
+        <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#132133" />
+          <stop offset="50%" stop-color="#0e1928" />
+          <stop offset="100%" stop-color="#0a1320" />
         </linearGradient>
         <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-          <path d="M60 0H0V60" fill="none" stroke="#173049" stroke-width="1" />
+          <path d="M60 0H0V60" fill="none" stroke="#16304b" stroke-width="1" />
         </pattern>
         <radialGradient id="spot" cx="50%" cy="50%" r="50%">
           <stop offset="0" stop-color="#38bdf8" stop-opacity=".22" />
-          <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="truckShadow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#000" stop-opacity=".68" />
+          <stop offset="70%" stop-color="#000" stop-opacity=".28" />
+          <stop offset="100%" stop-color="#000" stop-opacity="0" />
         </radialGradient>
         <radialGradient id="headGlow" cx="0%" cy="50%" r="100%">
-          <stop offset="0" stop-color="#fef9c3" stop-opacity=".85" />
-          <stop offset=".4" stop-color="#fde68a" stop-opacity=".35" />
+          <stop offset="0" stop-color="#fef9c3" stop-opacity=".8" />
+          <stop offset=".45" stop-color="#fde68a" stop-opacity=".3" />
           <stop offset="1" stop-color="#fde68a" stop-opacity="0" />
         </radialGradient>
+        <linearGradient id="glassPanel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0d223d" stop-opacity=".97" />
+          <stop offset="100%" stop-color="#051020" stop-opacity=".98" />
+        </linearGradient>
+        <linearGradient id="hhMetallic" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="45%" stop-color="#1e293b" />
+          <stop offset="100%" stop-color="#090f1c" />
+        </linearGradient>
+        <linearGradient id="laserCyan" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity=".52" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity=".04" />
+        </linearGradient>
+        <linearGradient id="laserRed" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ef4444" stop-opacity=".52" />
+          <stop offset="100%" stop-color="#ef4444" stop-opacity=".04" />
+        </linearGradient>
+        <linearGradient id="laserGreen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#10b981" stop-opacity=".5" />
+          <stop offset="100%" stop-color="#34d399" stop-opacity=".04" />
+        </linearGradient>
         <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
           <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".55" />
         </filter>
@@ -197,16 +258,17 @@
       </defs>
 
       <!-- Floor -->
-      <rect x="-800" y="-400" width="6400" height="1700" fill="url(#floor)" />
-      <rect x="-800" y="-400" width="6400" height="1700" fill="url(#grid)" opacity=".55" />
+      <rect x="-800" y="-400" width="6800" height="1700" fill="url(#floor)" />
+      <rect x="-800" y="-400" width="6800" height="1700" fill="url(#grid)" opacity=".5" />
 
-      <!-- Zone headers (large section labels on floor) -->
-      <g font-family="Inter, sans-serif" font-weight="900" fill="#1d3a57" font-size="56" letter-spacing="4" opacity=".5">
-        <text x="40" y="880">HAMMADDE</text>
-        <text x="520" y="880">DİLME</text>
-        <text x="1160" y="880">4 KOLLU ÜRETİM</text>
-        <text x="2390" y="880">PALETLEME</text>
-        <text x="2980" y="880">SEVKİYAT</text>
+      <!-- Zone headers -->
+      <g font-family="Segoe UI, sans-serif" font-weight="900" fill="#1d3a57" font-size="40" letter-spacing="3" opacity=".42">
+        <text x="-340" y="858">HAMMADDE</text>
+        <text x="68" y="858">ANA RULO TEYİT</text>
+        <text x="520" y="858">DİLME &amp; BARKODLAMA</text>
+        <text x="1365" y="858">İŞ EMRİ TEYİTLİ 4 KOLLU ÜRETİM</text>
+        <text x="2800" y="858">PALETLEME</text>
+        <text x="3470" y="858">SEVKİYAT</text>
       </g>
 
       <g id="layerZones"></g>
@@ -218,7 +280,7 @@
   <footer class="dock">
     <button class="dbtn" id="playBtn" title="Oynat / Duraklat (Boşluk)">⏸</button>
     <input type="range" id="timeline" min="0" max="1000" value="0">
-    <span id="time">00:00 / 00:28</span>
+    <span id="time">00:00 / 00:44</span>
     <button class="dbtn" id="speedBtn" title="Hız">1x</button>
     <div class="cam" id="camBtn"><i></i><span id="camTxt">Kamera: Takip</span></div>
   </footer>
@@ -231,7 +293,7 @@
 
       const A = 'assets/flow/';
       const NS = 'http://www.w3.org/2000/svg';
-      const STAGE_W = 4600, VW = 1800, VH = 900, TOTAL = 28;
+      const MIN_X = -390, STAGE_W = 5000, VW = 1800, VH = 900, TOTAL = 44, T_SHIFT2 = 16.0;
 
       const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
       const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -243,7 +305,6 @@
         (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]
       ];
 
-      // ── tiny SVG builder ──
       function el(tag, attrs = {}, parent, text) {
         const n = document.createElementNS(NS, tag);
         for (const k in attrs) n.setAttribute(k, attrs[k]);
@@ -256,33 +317,38 @@
       const setT = (n, x, y, s = 1) => n.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})`);
       const setO = (n, o) => n.setAttribute('opacity', clamp(o).toFixed(3));
 
-      // Status chip (BEKLİYOR / ÇALIŞIYOR / TAMAMLANDI)
       function chip(p, x, y, color) {
         const g = el('g', { transform: `translate(${x} ${y})` }, p);
-        const bg = el('rect', { width: 168, height: 28, rx: 14, fill: '#0b1626', stroke: '#334155', 'stroke-width': 1.5 }, g);
+        const bg = el('rect', { width: 168, height: 28, rx: 14, fill: '#081426', stroke: '#334155', 'stroke-width': 1.5 }, g);
         const dot = el('circle', { cx: 16, cy: 14, r: 5.5, fill: '#64748b' }, g);
         const t = txt(g, 30, 19, 13, '#94a3b8', 'BEKLİYOR', { 'font-weight': 800, 'letter-spacing': '.06em' });
         return {
           set(state) {
             if (state === g._s) return; g._s = state;
-            const map = { wait: ['BEKLİYOR', '#64748b', '#334155', '#94a3b8'], run: ['ÇALIŞIYOR', color, color, '#ffffff'], done: ['TAMAMLANDI ✓', '#10b981', '#10b981', '#6ee7b7'] };
-            const [s, dc, bc, tc] = map[state];
+            const map = {
+              wait: ['BEKLİYOR', '#64748b', '#334155', '#94a3b8'],
+              lock: ['KİLİTLİ · RED', '#ef4444', '#ef4444', '#fca5a5'],
+              ok: ['ERP ONAYLI ✓', '#10b981', '#10b981', '#6ee7b7'],
+              run: ['ÇALIŞIYOR', color, color, '#ffffff'],
+              done: ['TAMAMLANDI ✓', '#10b981', '#10b981', '#6ee7b7']
+            };
+            const [s, dc, bc, tc] = map[state] || map.wait;
             t.textContent = s; dot.setAttribute('fill', dc); bg.setAttribute('stroke', bc); t.setAttribute('fill', tc);
-            dot.setAttribute('filter', state === 'run' ? 'url(#glow)' : '');
+            dot.setAttribute('filter', (state === 'run' || state === 'lock') ? 'url(#glow)' : '');
           }
         };
       }
 
-      // Work order card
       function woCard(p, x, y, w, color, title, wo, sub, label = 'İŞ EMRİ') {
         const g = el('g', { transform: `translate(${x} ${y})` }, p);
-        el('rect', { width: w, height: 128, rx: 16, fill: 'rgba(6,16,31,.96)', stroke: color, 'stroke-width': 2.5, filter: 'url(#shadow)' }, g);
-        el('rect', { width: 9, height: 128, rx: 4.5, fill: color }, g);
-        txt(g, 26, 32, 19, '#ffffff', title, { class: 'f-title' });
-        el('rect', { x: 24, y: 44, width: w - 48, height: 44, rx: 9, fill: 'rgba(255,255,255,.04)', stroke: color, 'stroke-opacity': .6 }, g);
-        txt(g, 38, 71, 12.5, '#94a3b8', label, { 'font-weight': 800, 'letter-spacing': '.08em' });
-        txt(g, 38 + label.length * 9 + 14, 75, 27, color, wo, { class: 'f-mono' });
-        txt(g, 26, 112, 15, '#cbd5e1', sub, { 'font-weight': 600 });
+        el('rect', { width: w, height: 126, rx: 16, fill: 'url(#glassPanel)', stroke: color, 'stroke-width': 2.2, filter: 'url(#shadow)' }, g);
+        el('line', { x1: 18, x2: w - 18, y1: 2.5, y2: 2.5, stroke: 'rgba(255,255,255,.22)', 'stroke-width': 1.2 }, g);
+        el('rect', { width: 8, height: 126, rx: 4, fill: color }, g);
+        txt(g, 24, 32, 18.5, '#ffffff', title, { class: 'f-title' });
+        el('rect', { x: 22, y: 44, width: w - 44, height: 42, rx: 9, fill: 'rgba(3,10,22,.65)', stroke: color, 'stroke-opacity': .55 }, g);
+        txt(g, 36, 70, 12, '#94a3b8', label, { 'font-weight': 800, 'letter-spacing': '.08em' });
+        txt(g, 36 + label.length * 9 + 14, 74, 26, color, wo, { class: 'f-mono' });
+        txt(g, 24, 110, 14.5, '#cbd5e1', sub, { 'font-weight': 600 });
         return g;
       }
 
@@ -292,116 +358,297 @@
       const zones = {};
       const zone = id => (zones[id] = el('g', { class: 'zone' }, Z));
 
-      // ═══════════ ZONE 1: ERP + RAW COIL ═══════════
+      // ZONE 1: ERP + RAW COIL STOCK & RETURN BAY
       const z1 = zone('z1');
+      let erpCardBox, erpStatusDot;
       {
-        const g = el('g', { transform: 'translate(50 80)' }, z1);
-        el('rect', { width: 390, height: 262, rx: 18, fill: 'rgba(4,20,38,.97)', stroke: '#22d3ee', 'stroke-width': 2.5, filter: 'url(#shadow)' }, g);
-        el('rect', { width: 390, height: 44, rx: 18, fill: 'rgba(34,211,238,.14)' }, g);
-        txt(g, 22, 30, 20, '#fff', '01 · ERP & MES PLANLAMA', { class: 'f-title' });
-        el('circle', { cx: 362, cy: 22, r: 6, fill: '#10b981', filter: 'url(#glow)' }, g);
-        txt(g, 22, 76, 12.5, '#94a3b8', 'ANA İŞ EMRİ', { 'font-weight': 800, 'letter-spacing': '.1em' });
-        txt(g, 22, 116, 38, '#22d3ee', 'WO-DIL-1048', { class: 'f-mono', filter: 'url(#glow)' });
-        const rows = [['Hammadde', 'ANA-784512 · 24.8 T'], ['Hedef hat', 'A Blok Dilme (ADL-01)'], ['Çıktı', '4 alt parti ➔ 4 iş emri']];
+        const g = el('g', { transform: 'translate(-345 88)' }, z1);
+        erpCardBox = el('rect', { width: 382, height: 254, rx: 18, fill: 'url(#glassPanel)', stroke: '#22d3ee', 'stroke-width': 2.2, filter: 'url(#shadow)' }, g);
+        el('rect', { width: 382, height: 44, rx: 18, fill: 'rgba(34,211,238,.15)' }, g);
+        el('line', { x1: 18, x2: 364, y1: 2.5, y2: 2.5, stroke: 'rgba(255,255,255,.24)', 'stroke-width': 1.2 }, g);
+        txt(g, 20, 29, 18.5, '#fff', '01 · ERP & MES PLANLAMA', { class: 'f-title' });
+        erpStatusDot = el('circle', { cx: 356, cy: 22, r: 6.5, fill: '#10b981', filter: 'url(#glow)' }, g);
+        txt(g, 20, 72, 11.5, '#94a3b8', 'ANA İŞ EMRİ', { 'font-weight': 800, 'letter-spacing': '.1em' });
+        txt(g, 20, 110, 34, '#22d3ee', 'WO-DIL-1048', { class: 'f-mono', filter: 'url(#glow)' });
+        const rows = [
+          ['Beklenen rulo', 'ANA-784512 · 24,8 T'],
+          ['Hedef hat', 'A Blok Dilme (ADL-01)'],
+          ['Kontrol', 'Ana Rulo + 4 Dilim Barkod Teyit']
+        ];
         rows.forEach(([k, v], i) => {
-          el('line', { x1: 22, x2: 368, y1: 138 + i * 38, y2: 138 + i * 38, stroke: '#1e3a52' }, g);
-          txt(g, 22, 163 + i * 38, 14, '#7f97ad', k, { 'font-weight': 700 });
-          txt(g, 140, 163 + i * 38, 15.5, '#f1f5f9', v, { 'font-weight': 800 });
+          el('line', { x1: 20, x2: 362, y1: 132 + i * 38, y2: 132 + i * 38, stroke: '#1e3a52' }, g);
+          txt(g, 20, 157 + i * 38, 13, '#7f97ad', k, { 'font-weight': 700 });
+          txt(g, 128, 157 + i * 38, 14, '#f1f5f9', v, { 'font-weight': 800 });
         });
 
-        // Raw coil bay
-        el('ellipse', { cx: 245, cy: 735, rx: 175, ry: 34, fill: 'url(#spot)' }, z1);
-        el('rect', { x: 70, y: 770, width: 350, height: 42, rx: 10, fill: 'rgba(6,16,31,.92)', stroke: '#38bdf8', 'stroke-opacity': .5 }, z1);
-        txt(z1, 245, 797, 16, '#e2e8f0', 'ANA RULO · ANA-784512 · 24.8 T', { 'text-anchor': 'middle', 'font-weight': 800 });
+        // Standby Correct Coil Bay (top bay)
+        el('ellipse', { cx: -195, cy: 522, rx: 145, ry: 26, fill: 'url(#spot)' }, z1);
+        el('rect', { x: -325, y: 374, width: 260, height: 28, rx: 8, fill: 'url(#glassPanel)', stroke: '#38bdf8', 'stroke-opacity': .5 }, z1);
+        txt(z1, -195, 393, 12, '#7dd3fc', 'STOK · DOĞRU RULO (ANA-784512)', { 'text-anchor': 'middle', 'font-weight': 800 });
+
+        // Arrival & Rejection Return Bay (bottom bay)
+        el('ellipse', { cx: -195, cy: 718, rx: 155, ry: 28, fill: 'url(#spot)' }, z1);
+        el('rect', { x: -340, y: 754, width: 310, height: 38, rx: 10, fill: 'url(#glassPanel)', stroke: '#38bdf8', 'stroke-opacity': .5 }, z1);
+        txt(z1, -185, 778, 13.5, '#e2e8f0', 'HAMMADDE GİRİŞ & RULO DEĞİŞİM SAHASI', { 'text-anchor': 'middle', 'font-weight': 800 });
       }
 
-      // ═══════════ ZONE 2: SLITTER ═══════════
+      // ZONE 1B: HANDHELD BARCODE TERMINAL & ERP MATCH CONFIRMATION STATION
+      const zScan = zone('zScan');
+      let hhCardBox, hhScanWindow, hhBtnGlow, hhCodeTxt, hhVerdictBg, hhVerdictTxt, hhVerdictSub;
+      let erpLinkLine, erpOrb, erpOrbTag, erpOrbTagBg, erpOrbTagTxt;
+      let scanPadPoly, scanPadGlow, scanBeam, scanCone, scanLine, returnTrack, returnLabel, gateBar, gatePillBg, gatePillTxt;
+      {
+        // Bi-directional ERP <-> Handheld data cable
+        erpLinkLine = el('path', { d: 'M 37 210 C 62 190, 72 190, 96 210', fill: 'none', stroke: '#38bdf8', 'stroke-width': 3, 'stroke-dasharray': '7 5', class: 'flowline' }, zScan);
+        erpOrb = el('circle', { cx: 66, cy: 198, r: 7, fill: '#22d3ee', opacity: 0, filter: 'url(#glow)' }, zScan);
+        erpOrbTag = el('g', { transform: 'translate(66 168)', opacity: 0 }, zScan);
+        erpOrbTagBg = el('rect', { x: -78, y: -16, width: 156, height: 26, rx: 13, fill: '#082f49', stroke: '#22d3ee', 'stroke-width': 1.5 }, erpOrbTag);
+        erpOrbTagTxt = txt(erpOrbTag, 0, 2, 11.5, '#e0f2fe', 'ERP SORGUSU ➔', { 'text-anchor': 'middle', 'font-weight': 900 });
+
+        // Handheld Terminal + Live ERP Match Panel
+        const hp = el('g', { transform: 'translate(96 88)' }, zScan);
+        hhCardBox = el('rect', { width: 336, height: 254, rx: 18, fill: 'url(#glassPanel)', stroke: '#38bdf8', 'stroke-width': 2.2, filter: 'url(#shadow)' }, hp);
+        el('rect', { width: 336, height: 42, rx: 18, fill: 'rgba(56,189,248,.15)' }, hp);
+        el('line', { x1: 18, x2: 318, y1: 2.5, y2: 2.5, stroke: 'rgba(255,255,255,.24)', 'stroke-width': 1.2 }, hp);
+        txt(hp, 18, 27, 17, '#ffffff', '01B · EL TERMİNALİ & ERP TEYİT', { class: 'f-title' });
+
+        // Contoured Ergonomic Industrial Handheld Terminal (El Terminali)
+        const dev = el('g', { transform: 'translate(18 54)' }, hp);
+        el('path', { d: 'M24 2 C32 -5, 44 -5, 52 2', fill: 'none', stroke: '#38bdf8', 'stroke-width': 2, 'stroke-linecap': 'round' }, dev);
+        el('path', { d: 'M30 7 C35 3, 41 3, 46 7', fill: 'none', stroke: '#22d3ee', 'stroke-width': 2, 'stroke-linecap': 'round' }, dev);
+        // Sculpted metallic grip + scanner head silhouette
+        el('path', { d: 'M8 22 Q8 12 18 12 L58 12 Q68 12 68 22 L65 88 L61 158 Q60 168 50 168 L26 168 Q16 168 15 158 L11 88 Z', fill: 'url(#hhMetallic)', stroke: '#64748b', 'stroke-width': 2 }, dev);
+        // Cyan protective corner bumpers
+        el('path', { d: 'M7 34 L7 20 Q7 11 16 11 L24 11', fill: 'none', stroke: '#0ea5e9', 'stroke-width': 3, 'stroke-linecap': 'round' }, dev);
+        el('path', { d: 'M69 34 L69 20 Q69 11 60 11 L52 11', fill: 'none', stroke: '#0ea5e9', 'stroke-width': 3, 'stroke-linecap': 'round' }, dev);
+        hhScanWindow = el('rect', { x: 20, y: 161, width: 36, height: 8, rx: 4, fill: '#22d3ee', filter: 'url(#glow)' }, dev);
+        // High-contrast OLED screen
+        el('rect', { x: 13, y: 20, width: 50, height: 59, rx: 6, fill: '#041022', stroke: '#38bdf8', 'stroke-width': 1.4 }, dev);
+        txt(dev, 18, 29, 6.5, '#7dd3fc', 'ERP·5G', { 'font-weight': 900 });
+        el('circle', { cx: 56, cy: 27, r: 2.3, fill: '#10b981' }, dev);
+        // White mini barcode preview inside OLED
+        el('rect', { x: 17, y: 33, width: 42, height: 28, rx: 3, fill: '#f8fafc' }, dev);
+        [20, 24, 27, 31, 34, 38, 42, 45, 49, 53].forEach((bx, bi) => {
+          el('rect', { x: bx, y: 36, width: bi % 3 === 0 ? 2.6 : 1.3, height: 18, fill: '#0f172a' }, dev);
+        });
+        txt(dev, 38, 74, 7.8, '#38bdf8', 'SCANNER', { 'text-anchor': 'middle', 'font-weight': 900 });
+        // Ergonomic trigger button
+        hhBtnGlow = el('rect', { x: 20, y: 88, width: 36, height: 16, rx: 8, fill: '#f59e0b' }, dev);
+        txt(dev, 38, 99, 8.5, '#04121f', 'OKU', { 'text-anchor': 'middle', 'font-weight': 900 });
+        // Tactile backlit keypad
+        for (let kr = 0; kr < 3; kr++) {
+          for (let kc = 0; kc < 3; kc++) {
+            el('rect', { x: 18 + kc * 14, y: 112 + kr * 13, width: 11, height: 9, rx: 2.5, fill: '#1e293b', stroke: '#475569', 'stroke-width': 1 }, dev);
+          }
+        }
+
+        // Right readout inside panel
+        txt(hp, 104, 70, 11, '#94a3b8', 'OKUNAN RULO BARKODU', { 'font-weight': 800, 'letter-spacing': '.07em' });
+        el('rect', { x: 104, y: 78, width: 214, height: 38, rx: 8, fill: 'rgba(2,8,20,.88)', stroke: '#334155', 'stroke-width': 1.5 }, hp);
+        hhCodeTxt = txt(hp, 211, 103, 19, '#e2e8f0', 'BEKLENİYOR...', { 'text-anchor': 'middle', class: 'f-mono' });
+
+        txt(hp, 104, 136, 11, '#94a3b8', 'ERP İŞ EMRİ EŞLEŞME KURALI', { 'font-weight': 800, 'letter-spacing': '.07em' });
+        txt(hp, 104, 156, 13.5, '#cbd5e1', 'WO-DIL-1048 ➔ ANA-784512', { class: 'f-mono' });
+
+        hhVerdictBg = el('rect', { x: 104, y: 172, width: 214, height: 64, rx: 11, fill: 'rgba(15,23,42,.95)', stroke: '#475569', 'stroke-width': 1.8 }, hp);
+        hhVerdictTxt = txt(hp, 211, 198, 13.5, '#94a3b8', 'RULO BEKLENİYOR', { 'text-anchor': 'middle', 'font-weight': 900 });
+        hhVerdictSub = txt(hp, 211, 220, 11.5, '#64748b', 'Barkod okutulunca ERP teyit eder', { 'text-anchor': 'middle', 'font-weight': 700 });
+
+        // Isometric Barcode Check Platform on Floor (cx = 250, cy = 605)
+        scanPadGlow = el('ellipse', { cx: 250, cy: 615, rx: 155, ry: 44, fill: '#38bdf8', opacity: .14, filter: 'url(#glow)' }, zScan);
+        scanPadPoly = el('polygon', { points: '105,605 250,538 395,605 250,672', fill: 'rgba(12,32,56,.88)', stroke: '#38bdf8', 'stroke-width': 2.5 }, zScan);
+        el('polygon', { points: '140,605 250,554 360,605 250,656', fill: 'none', stroke: 'rgba(125,211,252,.28)', 'stroke-width': 1.2, 'stroke-dasharray': '6 5' }, zScan);
+        el('polygon', { points: '105,605 250,672 250,688 105,621', fill: '#081728' }, zScan);
+        el('polygon', { points: '250,672 395,605 395,621 250,688', fill: '#0d233a' }, zScan);
+
+        el('rect', { x: 95, y: 754, width: 310, height: 38, rx: 10, fill: 'url(#glassPanel)', stroke: '#38bdf8', 'stroke-opacity': .55 }, zScan);
+        txt(zScan, 250, 778, 13.5, '#e2e8f0', 'ANA RULO BARKOD & ERP TEYİT NOKTASI', { 'text-anchor': 'middle', 'font-weight': 800 });
+
+        // Return / Rejection curved track on floor (lights up red when coil is rejected)
+        returnTrack = el('path', { d: 'M 210 645 C 95 735, -55 742, -175 708', fill: 'none', stroke: '#ef4444', 'stroke-width': 4, 'stroke-dasharray': '12 8', 'marker-end': 'url(#arr)', opacity: .15, class: 'flowline' }, F);
+        returnLabel = el('g', { transform: 'translate(22 726)', opacity: 0 }, zScan);
+        el('rect', { x: -118, y: -16, width: 236, height: 28, rx: 14, fill: 'rgba(69,10,10,.96)', stroke: '#ef4444', 'stroke-width': 1.8 }, returnLabel);
+        txt(returnLabel, 0, 3, 12, '#fecaca', '↩ TEYİT YOK · RULO GERİ DÖNÜYOR', { 'text-anchor': 'middle', 'font-weight': 900 });
+
+        // Volumetric Laser Scan Cone projecting from Handheld Scanner (152, 316) onto Coil Barcode (250, 560)
+        scanBeam = el('g', { opacity: 0 }, M);
+        scanCone = el('polygon', { points: '152,316 190,575 318,575', fill: 'url(#laserCyan)' }, scanBeam);
+        scanLine = el('line', { x1: 192, y1: 555, x2: 316, y2: 555, stroke: '#22d3ee', 'stroke-width': 4, filter: 'url(#glow)' }, scanBeam);
+
+        // Interlock Gate between Scan Pad & Slitter Uncoiler
+        const gate = el('g', { transform: 'translate(418 510)' }, zScan);
+        gateBar = el('line', { x1: 0, y1: -36, x2: 0, y2: 44, stroke: '#ef4444', 'stroke-width': 5, 'stroke-dasharray': '8 6', opacity: .65 }, gate);
+        gatePillBg = el('rect', { x: -58, y: -64, width: 116, height: 24, rx: 12, fill: '#0b1626', stroke: '#475569', 'stroke-width': 1.5 }, gate);
+        gatePillTxt = txt(gate, 0, -48, 11, '#94a3b8', 'TEYİT ŞART', { 'text-anchor': 'middle', 'font-weight': 900 });
+      }
+
+      // ZONE 2: SLITTER
       const z2 = zone('z2');
-      img(z2, 'slitter.png', 450, 300, 600, 322, { filter: 'url(#shadow)' });
-      woCard(z2, 470, 652, 560, '#38bdf8', '02 · A BLOK · DİLME HATTI (ADL-01)', 'WO-DIL-1048', '4 alt parti: DIL-01 · DIL-02 · DIL-03 · DIL-04');
-      const chipSlit = chip(z2, 846, 664, '#38bdf8');
-      const sparks = el('g', { transform: 'translate(772 412)', opacity: 0 }, z2);
+      img(z2, 'slitter.png', 450, 295, 600, 322, { filter: 'url(#shadow)' });
+      woCard(z2, 466, 646, 554, '#38bdf8', '02 · A BLOK · DİLME HATTI (ADL-01)', 'WO-DIL-1048', 'Çıkış: 4 dilinmiş rulo (DIL-01 · DIL-02 · DIL-03 · DIL-04)');
+      const chipSlit = chip(z2, 838, 658, '#38bdf8');
+      const sparks = el('g', { transform: 'translate(772 406)', opacity: 0 }, z2);
       el('circle', { r: 46, fill: '#a5f3fc', opacity: .28, filter: 'url(#glow)' }, sparks);
       el('path', { d: 'M-40 0H40M0-40V40M-28-28L28 28M-28 28L28-28', stroke: '#e0f2fe', 'stroke-width': 3, 'stroke-linecap': 'round' }, sparks);
       el('circle', { r: 8, fill: '#fff' }, sparks);
 
-      // ═══════════ ZONE 3: 4 SWIMLANES ═══════════
-      const z3 = zone('z3');
+      // SHARED 4-LANE METADATA
       const LANES = [
         { code: '03A', name: 'C BLOK · 25T PRES', mach: 'CPR-25', wo: 'WO-PRS-302', parti: 'DIL-01', color: '#38bdf8', img: 'press.png', r: 1.421, op: 'KOLİLEME', prod: 'box.png', pr: 1.037 },
         { code: '03B', name: 'D BLOK · BOY KESİM', mach: 'KSM-02', wo: 'WO-KSM-415', parti: 'DIL-02', color: '#10b981', img: 'shear.png', r: 0.730, op: 'SAC DİZİM ➔ ÇEMBERLİ PAKET', prod: 'sheet_pack.png', pr: 1.064 },
         { code: '03C', name: 'C BLOK · TOROİD SARIM', mach: 'SRM-04', wo: 'WO-SRM-508', parti: 'DIL-03', color: '#a855f7', img: 'winder.png', r: 0.993, op: 'KOLİLEME', prod: 'box.png', pr: 1.037 },
         { code: '03D', name: 'A BLOK · UNICORE', mach: 'UNC-01', wo: 'WO-UNC-612', parti: 'DIL-04', color: '#f59e0b', img: 'unicore.png', r: 0.827, op: 'DİREKT NÜVE DİZİMİ', prod: 'trafo_core.png', pr: 1.103 }
       ];
-      const LY = [158, 346, 534, 722];
-      const MCX = 1600, OPX = 1960;
+      const SLIT_START = [[930, 468], [958, 502], [986, 536], [1014, 570]];
+      const TAG_X = 1186, TAG_Y = [258, 386, 514, 642];
+      const LY = [170, 352, 534, 716];
+      const SCAN_X = 1760, MCX = 2005, OPX = 2355;
+      const PAL = [3000, 440];
 
+      // ZONE 2B: SLIT COIL BARCODE PRINTING & TAGGING STATION (02B)
+      const zSlitTag = zone('zSlitTag');
+      let tagCardBox, tagChipBg, tagChipDot, tagChipTxt, tagHead, tagFlash, tagLaserLine;
+      const tagPads = [];
+      {
+        const tc = el('g', { transform: 'translate(1046 88)' }, zSlitTag);
+        tagCardBox = el('rect', { width: 280, height: 118, rx: 16, fill: 'url(#glassPanel)', stroke: '#22d3ee', 'stroke-width': 2, filter: 'url(#shadow)' }, tc);
+        el('rect', { width: 280, height: 36, rx: 16, fill: 'rgba(34,211,238,.15)' }, tc);
+        el('line', { x1: 16, x2: 264, y1: 2.5, y2: 2.5, stroke: 'rgba(255,255,255,.22)', 'stroke-width': 1.2 }, tc);
+        txt(tc, 16, 24, 15.5, '#ffffff', '02B · DİLİM BARKODLAMA', { class: 'f-title' });
+        txt(tc, 16, 56, 12.5, '#cbd5e1', 'Her dilime yarı mamul barkodu basılır', { 'font-weight': 700 });
+        tagChipBg = el('rect', { x: 16, y: 72, width: 248, height: 30, rx: 15, fill: '#081426', stroke: '#334155', 'stroke-width': 1.5 }, tc);
+        tagChipDot = el('circle', { cx: 34, cy: 87, r: 5, fill: '#64748b' }, tc);
+        tagChipTxt = txt(tc, 48, 92, 12, '#94a3b8', 'DİLİM BEKLENİYOR', { 'font-weight': 900, 'letter-spacing': '.05em' });
+
+        // Dual vertical brushed-steel gantry rails spanning the 4 labeling cradles
+        el('rect', { x: 1108, y: 218, width: 8, height: 468, rx: 4, fill: 'url(#hhMetallic)', stroke: '#334155', 'stroke-width': 1.2 }, zSlitTag);
+        el('rect', { x: 1256, y: 218, width: 8, height: 468, rx: 4, fill: 'url(#hhMetallic)', stroke: '#334155', 'stroke-width': 1.2 }, zSlitTag);
+        el('rect', { x: 1102, y: 212, width: 168, height: 12, rx: 5, fill: 'url(#hhMetallic)', stroke: '#38bdf8', 'stroke-opacity': .6 }, zSlitTag);
+        el('rect', { x: 1102, y: 682, width: 168, height: 12, rx: 5, fill: 'url(#hhMetallic)', stroke: '#38bdf8', 'stroke-opacity': .6 }, zSlitTag);
+
+        LANES.forEach((L, i) => {
+          const py = TAG_Y[i];
+          el('path', { d: `M ${SLIT_START[i][0]} ${SLIT_START[i][1]} C 1055 ${SLIT_START[i][1]}, 1100 ${py}, ${TAG_X - 48} ${py}`, fill: 'none', stroke: L.color, 'stroke-width': 2.2, 'stroke-opacity': .45, class: 'flowline' }, F);
+          const pg = el('ellipse', { cx: TAG_X, cy: py + 8, rx: 68, ry: 22, fill: L.color, opacity: .12, filter: 'url(#glow)' }, zSlitTag);
+          const poly = el('polygon', { points: `${TAG_X - 64},${py + 6} ${TAG_X},${py - 22} ${TAG_X + 64},${py + 6} ${TAG_X},${py + 34}`, fill: 'rgba(10,28,50,.9)', stroke: '#334155', 'stroke-width': 2 }, zSlitTag);
+          el('polygon', { points: `${TAG_X - 64},${py + 6} ${TAG_X},${py + 34} ${TAG_X},${py + 44} ${TAG_X - 64},${py + 16}`, fill: '#071525' }, zSlitTag);
+          el('polygon', { points: `${TAG_X},${py + 34} ${TAG_X + 64},${py + 6} ${TAG_X + 64},${py + 16} ${TAG_X},${py + 44}`, fill: '#0c2238' }, zSlitTag);
+          tagPads.push({ glow: pg, poly });
+        });
+
+        el('rect', { x: 1050, y: 754, width: 272, height: 38, rx: 10, fill: 'url(#glassPanel)', stroke: '#22d3ee', 'stroke-opacity': .5 }, zSlitTag);
+        txt(zSlitTag, TAG_X, 778, 13, '#e2e8f0', 'YARI MAMUL BARKOD ETİKETLEME', { 'text-anchor': 'middle', 'font-weight': 800 });
+
+        // Moving Laser Barcode Applicator Carriage (appended to M later so it renders over slit coils)
+        tagHead = el('g', { transform: `translate(${TAG_X} 230)`, opacity: .92 }, M);
+        tagFlash = el('g', { opacity: 0 }, tagHead);
+        el('polygon', { points: '-26,10 -56,56 56,56 26,10', fill: 'url(#laserCyan)' }, tagFlash);
+        tagLaserLine = el('line', { x1: -50, y1: 42, x2: 50, y2: 42, stroke: '#22d3ee', 'stroke-width': 3.5, filter: 'url(#glow)' }, tagFlash);
+        el('rect', { x: -84, y: -11, width: 168, height: 22, rx: 6, fill: 'url(#hhMetallic)', stroke: '#38bdf8', 'stroke-width': 1.8, filter: 'url(#shadow)' }, tagHead);
+        el('rect', { x: -34, y: -7, width: 68, height: 14, rx: 4, fill: '#061528', stroke: '#22d3ee', 'stroke-width': 1.2 }, tagHead);
+        txt(tagHead, 0, 3.5, 8.5, '#7dd3fc', 'BARKOD YAZICI', { 'text-anchor': 'middle', 'font-weight': 900 });
+      }
+
+      // ZONE 3: 4 SWIMLANES WITH PER-LANE BARCODE & WORK-ORDER VERIFICATION STATIONS
+      const z3 = zone('z3');
+      let swapArcUp, swapArcDown, swapPill;
       LANES.forEach((L, i) => {
         const y = LY[i], c = L.color;
         const g = el('g', {}, z3);
-        el('rect', { x: 1150, y: y - 86, width: 1100, height: 172, rx: 18, fill: c, 'fill-opacity': .07, stroke: c, 'stroke-opacity': .5, 'stroke-width': 2 }, g);
+        L.laneBox = el('rect', { x: 1355, y: y - 83, width: 1290, height: 166, rx: 18, fill: 'rgba(8,20,38,.76)', stroke: c, 'stroke-opacity': .52, 'stroke-width': 2 }, g);
+        el('rect', { x: 1355, y: y - 83, width: 1290, height: 166, rx: 18, fill: c, 'fill-opacity': .04 }, g);
 
-        // header column
-        el('rect', { x: 1170, y: y - 74, width: 58, height: 26, rx: 7, fill: c }, g);
-        txt(g, 1199, y - 55, 15, '#04121f', L.code, { 'text-anchor': 'middle', 'font-weight': 900 });
-        txt(g, 1238, y - 54, 18.5, '#fff', L.name, { class: 'f-title' });
-        el('rect', { x: 1170, y: y - 38, width: 285, height: 44, rx: 9, fill: 'rgba(4,12,24,.9)', stroke: c, 'stroke-width': 2 }, g);
-        txt(g, 1182, y - 11, 11.5, '#94a3b8', 'İŞ EMRİ', { 'font-weight': 800, 'letter-spacing': '.08em' });
-        txt(g, 1252, y - 6, 25, c, L.wo, { class: 'f-mono' });
-        txt(g, 1170, y + 30, 15, '#cbd5e1', `Parti: ${L.parti} · Makine: ${L.mach}`, { 'font-weight': 700 });
-        L.chip = chip(g, 1170, y + 44, c);
+        // Col 1: Lane Header + Work Order + Expected Coil Rule
+        el('rect', { x: 1372, y: y - 71, width: 58, height: 25, rx: 7, fill: c }, g);
+        txt(g, 1401, y - 53, 14.5, '#04121f', L.code, { 'text-anchor': 'middle', 'font-weight': 900 });
+        txt(g, 1440, y - 52, 17.5, '#fff', L.name, { class: 'f-title' });
+        el('rect', { x: 1372, y: y - 37, width: 278, height: 41, rx: 9, fill: 'rgba(4,12,24,.92)', stroke: c, 'stroke-width': 2 }, g);
+        txt(g, 1384, y - 11, 11, '#94a3b8', 'İŞ EMRİ', { 'font-weight': 800, 'letter-spacing': '.08em' });
+        txt(g, 1450, y - 7, 23.5, c, L.wo, { class: 'f-mono' });
+        txt(g, 1372, y + 26, 13.8, '#cbd5e1', `Beklenen: ${L.parti} · Makine: ${L.mach}`, { 'font-weight': 700 });
+        L.chip = chip(g, 1372, y + 40, c);
 
-        // machine
-        L.glow = el('ellipse', { cx: MCX, cy: y + 66, rx: 120, ry: 18, fill: c, opacity: .12, filter: 'url(#glow)' }, g);
-        const w = Math.min(250, 168 / L.r), h = w * L.r;
+        // Col 2: Recessed Per-Lane Barcode & Work-Order Verification Station (SCAN_X = 1760)
+        L.scanBay = el('rect', { x: 1668, y: y - 75, width: 184, height: 150, rx: 13, fill: 'rgba(3,10,22,.66)', stroke: '#1e3a58', 'stroke-width': 1.5 }, g);
+        txt(g, SCAN_X, y - 60, 9.5, '#94a3b8', 'BARKOD ⟷ İŞ EMRİ', { 'text-anchor': 'middle', 'font-weight': 900, 'letter-spacing': '.07em' });
+        // Sleek overhead industrial scanner + handheld link unit
+        el('rect', { x: SCAN_X - 34, y: y - 54, width: 68, height: 19, rx: 6, fill: 'url(#hhMetallic)', stroke: '#64748b', 'stroke-width': 1.5 }, g);
+        L.scanLens = el('rect', { x: SCAN_X - 20, y: y - 38, width: 40, height: 4.5, rx: 2, fill: '#38bdf8', filter: 'url(#glow)' }, g);
+        // 3D Isometric Scan Cradle
+        L.padGlow = el('ellipse', { cx: SCAN_X, cy: y + 26, rx: 62, ry: 20, fill: c, opacity: .12, filter: 'url(#glow)' }, g);
+        L.padPoly = el('polygon', { points: `${SCAN_X - 62},${y + 23} ${SCAN_X},${y - 2} ${SCAN_X + 62},${y + 23} ${SCAN_X},${y + 48}`, fill: 'rgba(12,30,52,.9)', stroke: '#334155', 'stroke-width': 2 }, g);
+        el('polygon', { points: `${SCAN_X - 62},${y + 23} ${SCAN_X},${y + 48} ${SCAN_X},${y + 56} ${SCAN_X - 62},${y + 31}`, fill: '#071525' }, g);
+        el('polygon', { points: `${SCAN_X},${y + 48} ${SCAN_X + 62},${y + 23} ${SCAN_X + 62},${y + 31} ${SCAN_X},${y + 56}`, fill: '#0c2238' }, g);
+        // Live Verdict Pill at bottom of bay
+        L.verdictBg = el('rect', { x: SCAN_X - 83, y: y + 52, width: 166, height: 20, rx: 10, fill: '#081426', stroke: '#334155', 'stroke-width': 1.4 }, g);
+        L.verdictTxt = txt(g, SCAN_X, y + 66, 10.5, '#94a3b8', 'BARKOD BEKLİYOR', { 'text-anchor': 'middle', 'font-weight': 900, 'letter-spacing': '.03em' });
+        // Interlock laser gate between scan cradle and machine
+        L.gateBar = el('line', { x1: 1862, y1: y - 46, x2: 1862, y2: y + 46, stroke: '#ef4444', 'stroke-width': 3.5, 'stroke-dasharray': '7 5', opacity: .55 }, g);
+        // Volumetric laser cone (rendered in M over slit coils)
+        L.scanBeam = el('g', { opacity: 0 }, M);
+        L.scanCone = el('polygon', { points: `${SCAN_X},${y - 34} ${SCAN_X - 48},${y + 28} ${SCAN_X + 48},${y + 28}`, fill: 'url(#laserCyan)' }, L.scanBeam);
+        L.scanLine = el('line', { x1: SCAN_X - 44, y1: y + 12, x2: SCAN_X + 44, y2: y + 12, stroke: '#22d3ee', 'stroke-width': 3.2, filter: 'url(#glow)' }, L.scanBeam);
+
+        // Col 3: Production Machine (MCX = 2005)
+        L.glow = el('ellipse', { cx: MCX, cy: y + 62, rx: 115, ry: 17, fill: c, opacity: .12, filter: 'url(#glow)' }, g);
+        const w = Math.min(236, 160 / L.r), h = w * L.r;
         L.machine = img(g, L.img, MCX - w / 2, y - h / 2 + 2, w, h, { filter: 'url(#shadow)' });
 
-        // arrows + operation plate
-        el('line', { x1: 1740, y1: y, x2: 1812, y2: y, stroke: c, 'stroke-width': 3, 'marker-end': 'url(#arr)', class: 'flowline' }, g);
-        el('rect', { x: 1822, y: y - 78, width: 276, height: 156, rx: 14, fill: 'rgba(255,255,255,.025)', stroke: c, 'stroke-opacity': .7, 'stroke-dasharray': '8 6', 'stroke-width': 1.8 }, g);
-        txt(g, OPX, y - 56, 14, c, L.op, { 'text-anchor': 'middle', 'font-weight': 900, 'letter-spacing': '.05em' });
+        // Col 4: Stacking / Boxing / Packaging Bay (OPX = 2355)
+        el('line', { x1: 2140, y1: y, x2: 2205, y2: y, stroke: c, 'stroke-width': 3, 'marker-end': 'url(#arr)', class: 'flowline' }, g);
+        el('rect', { x: 2215, y: y - 74, width: 280, height: 148, rx: 14, fill: 'rgba(255,255,255,.025)', stroke: c, 'stroke-opacity': .7, 'stroke-dasharray': '8 6', 'stroke-width': 1.8 }, g);
+        txt(g, OPX, y - 53, 13.5, c, L.op, { 'text-anchor': 'middle', 'font-weight': 900, 'letter-spacing': '.05em' });
         L.ready = el('g', { opacity: 0 }, g);
-        el('rect', { x: OPX - 52, y: y + 50, width: 104, height: 24, rx: 12, fill: '#064e3b', stroke: '#10b981' }, L.ready);
-        txt(L.ready, OPX, y + 67, 12.5, '#6ee7b7', 'HAZIR ✓', { 'text-anchor': 'middle', 'font-weight': 900 });
-        el('line', { x1: 2106, y1: y, x2: 2238, y2: y, stroke: c, 'stroke-width': 3, 'marker-end': 'url(#arr)', class: 'flowline', opacity: .8 }, g);
+        el('rect', { x: OPX - 52, y: y + 46, width: 104, height: 24, rx: 12, fill: '#064e3b', stroke: '#10b981' }, L.ready);
+        txt(L.ready, OPX, y + 63, 12.5, '#6ee7b7', 'HAZIR ✓', { 'text-anchor': 'middle', 'font-weight': 900 });
+        el('line', { x1: 2504, y1: y, x2: 2634, y2: y, stroke: c, 'stroke-width': 3, 'marker-end': 'url(#arr)', class: 'flowline', opacity: .8 }, g);
       });
 
-      // ═══════════ ZONE 4: PALLETIZING ═══════════
+      // Curved Swap Guides between Lane 03A (y=170) & Lane 03B (y=352) when mismatched slit coils swap
+      swapArcUp = el('path', { d: `M ${SCAN_X - 20} ${LY[1] + 8} C ${SCAN_X - 88} ${(LY[0] + LY[1]) / 2}, ${SCAN_X - 88} ${(LY[0] + LY[1]) / 2}, ${SCAN_X - 20} ${LY[0] + 22}`, fill: 'none', stroke: '#f59e0b', 'stroke-width': 3.5, 'stroke-dasharray': '9 6', 'marker-end': 'url(#arr)', opacity: 0, class: 'flowline' }, F);
+      swapArcDown = el('path', { d: `M ${SCAN_X + 20} ${LY[0] + 22} C ${SCAN_X + 88} ${(LY[0] + LY[1]) / 2}, ${SCAN_X + 88} ${(LY[0] + LY[1]) / 2}, ${SCAN_X + 20} ${LY[1] + 8}`, fill: 'none', stroke: '#f59e0b', 'stroke-width': 3.5, 'stroke-dasharray': '9 6', 'marker-end': 'url(#arr)', opacity: 0, class: 'flowline' }, F);
+      swapPill = el('g', { transform: `translate(${SCAN_X} ${(LY[0] + LY[1]) / 2})`, opacity: 0 }, z3);
+      el('rect', { x: -94, y: -13, width: 188, height: 26, rx: 13, fill: 'rgba(69,26,3,.96)', stroke: '#f59e0b', 'stroke-width': 1.8, filter: 'url(#shadow)' }, swapPill);
+      txt(swapPill, 0, 4, 11, '#fde68a', '🔄 UYUMSUZ DİLİM DEĞİŞİMİ', { 'text-anchor': 'middle', 'font-weight': 900 });
+
+      // ZONE 4: PALLETIZING (+400px shifted cleanly)
       const z4 = zone('z4');
-      el('polygon', { points: '2430,505 2600,425 2770,505 2600,585', fill: '#12304a', stroke: '#38bdf8', 'stroke-width': 2.5 }, z4);
-      el('polygon', { points: '2430,505 2600,585 2600,608 2430,528', fill: '#0a1d2e' }, z4);
-      el('polygon', { points: '2600,585 2770,505 2770,528 2600,608', fill: '#0f2638' }, z4);
-      el('path', { d: 'M2470 505V300H2730V505', fill: 'none', stroke: '#f59e0b', 'stroke-width': 6, 'stroke-linejoin': 'round' }, z4);
-      el('rect', { x: 2580, y: 290, width: 40, height: 24, rx: 5, fill: '#0284c7', stroke: '#22d3ee', 'stroke-width': 2 }, z4);
+      el('polygon', { points: '2830,505 3000,425 3170,505 3000,585', fill: '#12304a', stroke: '#38bdf8', 'stroke-width': 2.5 }, z4);
+      el('polygon', { points: '2830,505 3000,585 3000,608 2830,528', fill: '#0a1d2e' }, z4);
+      el('polygon', { points: '3000,585 3170,505 3170,528 3000,608', fill: '#0f2638' }, z4);
+      el('path', { d: 'M2870 505V300H3130V505', fill: 'none', stroke: '#f59e0b', 'stroke-width': 6, 'stroke-linejoin': 'round' }, z4);
+      el('rect', { x: 2980, y: 290, width: 40, height: 24, rx: 5, fill: '#0284c7', stroke: '#22d3ee', 'stroke-width': 2 }, z4);
       const laser = el('g', { opacity: 0 }, z4);
-      el('polygon', { points: '2600,312 2480,520 2720,520', fill: '#22d3ee', opacity: .2 }, laser);
-      el('line', { x1: 2480, y1: 520, x2: 2720, y2: 520, stroke: '#22d3ee', 'stroke-width': 4, filter: 'url(#glow)' }, laser);
-      woCard(z4, 2400, 652, 400, '#f59e0b', '04 · PALETLEME & KONSOLİDASYON', 'WO-PKT-880', 'Nihai parti: TEMA-PRT-2026-88');
-      const chipPal = chip(z4, 2618, 664, '#f59e0b');
+      el('polygon', { points: '3000,312 2880,520 3120,520', fill: 'url(#laserCyan)' }, laser);
+      el('line', { x1: 2880, y1: 520, x2: 3120, y2: 520, stroke: '#22d3ee', 'stroke-width': 4, filter: 'url(#glow)' }, laser);
+      woCard(z4, 2800, 646, 400, '#f59e0b', '04 · PALETLEME & KONSOLİDASYON', 'WO-PKT-880', 'Nihai parti: TEMA-PRT-2026-88');
+      const chipPal = chip(z4, 3018, 658, '#f59e0b');
 
-      // converge lines lanes ➔ pallet
-      LY.forEach((y, i) => el('path', { d: `M2250 ${y} C2350 ${y}, 2380 470, 2470 470`, fill: 'none', stroke: LANES[i].color, 'stroke-width': 3, 'stroke-opacity': .55, class: 'flowline' }, F));
+      LY.forEach((y, i) => el('path', { d: `M2645 ${y} C2745 ${y}, 2780 470, 2870 470`, fill: 'none', stroke: LANES[i].color, 'stroke-width': 3, 'stroke-opacity': .55, class: 'flowline' }, F));
 
-      // ═══════════ ZONE 5: DOCK + TRUCK ═══════════
+      // ZONE 5: DOCK + DEAD-STRAIGHT HORIZONTAL ASPHALT ROAD (+400px shifted cleanly)
       const z5 = zone('z5');
-      // road
-      el('polygon', { points: '2960,720 4800,560 4800,410 2960,575', fill: '#0d1724', stroke: '#1e3349', 'stroke-width': 2 }, z5);
-      el('line', { x1: 3000, y1: 650, x2: 4800, y2: 492, stroke: '#facc15', 'stroke-width': 4, 'stroke-dasharray': '30 22', opacity: .55 }, z5);
-      // dock
-      el('polygon', { points: '2880,560 3070,515 3070,600 2880,645', fill: '#24405a', stroke: '#4b6a88', 'stroke-width': 2 }, z5);
-      el('line', { x1: 2880, y1: 620, x2: 3070, y2: 575, stroke: '#f59e0b', 'stroke-width': 7, 'stroke-dasharray': '14 10' }, z5);
-      txt(z5, 2975, 548, 13, '#94a3b8', 'YÜKLEME RAMPASI', { 'text-anchor': 'middle', 'font-weight': 800, 'letter-spacing': '.1em', transform: 'rotate(-13 2975 548)' });
-      woCard(z5, 3070, 690, 460, '#10b981', '05 · SEVKİYAT & LOJİSTİK TIR', 'WO-SVK-990', 'İrsaliye: IRS-2026-9042 · 34 TEMA 2026', 'SEVK EMRİ');
-      const chipTruck = chip(z5, 3342, 702, '#10b981');
+      el('rect', { x: 3320, y: 485, width: 2000, height: 190, fill: 'url(#asphalt)', stroke: '#1e3550', 'stroke-width': 2 }, z5);
+      el('line', { x1: 3320, y1: 492, x2: 5320, y2: 492, stroke: '#334155', 'stroke-width': 3 }, z5);
+      el('line', { x1: 3320, y1: 668, x2: 5320, y2: 668, stroke: '#334155', 'stroke-width': 3 }, z5);
+      el('line', { x1: 3460, y1: 580, x2: 5320, y2: 580, stroke: '#facc15', 'stroke-width': 4, 'stroke-dasharray': '36 26', opacity: .45 }, z5);
 
-      const success = el('g', { transform: 'translate(3240 86)', opacity: 0 }, z5);
-      el('rect', { width: 470, height: 132, rx: 16, fill: 'rgba(3,32,24,.96)', stroke: '#10b981', 'stroke-width': 2.5, filter: 'url(#glow)' }, success);
-      txt(success, 24, 36, 20, '#6ee7b7', '✅ SEVKİYAT TAMAMLANDI · TIR YOLDA', { class: 'f-title' });
-      txt(success, 24, 76, 26, '#ffffff', 'IRS-2026-9042', { class: 'f-mono' });
-      txt(success, 24, 110, 15, '#a7f3d0', 'Parti TEMA-PRT-2026-88 müşteriye sevk edildi', { 'font-weight': 700 });
+      // Loading Dock Ramp flush behind the trailer's rear end
+      el('rect', { x: 3275, y: 490, width: 180, height: 178, rx: 8, fill: '#1e3852', stroke: '#4b6a88', 'stroke-width': 2 }, z5);
+      el('line', { x1: 3447, y1: 496, x2: 3447, y2: 662, stroke: '#f59e0b', 'stroke-width': 8, 'stroke-dasharray': '16 10' }, z5);
+      txt(z5, 3360, 574, 13, '#94a3b8', 'YÜKLEME', { 'text-anchor': 'middle', 'font-weight': 900, 'letter-spacing': '.12em' });
+      txt(z5, 3360, 594, 13, '#f59e0b', 'RAMPASI', { 'text-anchor': 'middle', 'font-weight': 900, 'letter-spacing': '.12em' });
 
-      // ═══════════ MOVERS ═══════════
-      // flying WO document
+      woCard(z5, 3470, 704, 470, '#10b981', '05 · SEVKİYAT & LOJİSTİK TIR', 'WO-SVK-990', 'İrsaliye: IRS-2026-9042 · 34 TEMA 2026', 'SEVK EMRİ');
+      const chipTruck = chip(z5, 3752, 716, '#10b981');
+
+      const success = el('g', { transform: 'translate(3610 92)', opacity: 0 }, z5);
+      el('rect', { width: 480, height: 130, rx: 16, fill: 'rgba(3,32,24,.96)', stroke: '#10b981', 'stroke-width': 2.5, filter: 'url(#glow)' }, success);
+      txt(success, 24, 36, 19.5, '#6ee7b7', '✅ SEVKİYAT TAMAMLANDI · TIR YOLDA', { class: 'f-title' });
+      txt(success, 24, 75, 25, '#ffffff', 'IRS-2026-9042', { class: 'f-mono' });
+      txt(success, 24, 108, 14.5, '#a7f3d0', 'Parti TEMA-PRT-2026-88 müşteriye sevk edildi', { 'font-weight': 700 });
+
+      // MOVERS
       const doc = el('g', { opacity: 0 }, M);
       el('rect', { x: -54, y: -66, width: 108, height: 132, rx: 10, fill: '#f0fdff', stroke: '#22d3ee', 'stroke-width': 3, filter: 'url(#glow)' }, doc);
       el('rect', { x: -44, y: -56, width: 88, height: 24, rx: 5, fill: '#0284c7' }, doc);
@@ -411,24 +658,56 @@
       el('rect', { x: -40, y: 44, width: 80, height: 14, rx: 4, fill: '#d1fae5' }, doc);
       txt(doc, 0, 55, 9, '#065f46', '4 ALT PARTİ', { 'text-anchor': 'middle', 'font-weight': 900 });
 
-      // master coil
-      const coil = el('g', {}, M);
-      img(coil, 'coil_master.png', -135, -137, 270, 273, { filter: 'url(#shadow)' });
+      function makeTaggedCoil(lotCode, tagColor, statusText, statusBg, statusStroke) {
+        const g = el('g', { opacity: 0 }, M);
+        img(g, 'coil_master.png', -125, -127, 250, 253, { filter: 'url(#shadow)' });
+        const tag = el('g', { transform: 'translate(0 -14)' }, g);
+        el('rect', { x: -56, y: -22, width: 112, height: 42, rx: 6, fill: '#f8fafc', stroke: tagColor, 'stroke-width': 2.2 }, tag);
+        [-44, -39, -35, -29, -25, -19, -15, -9, -4, 2, 6, 12, 17, 22, 28, 33, 39, 43].forEach((bx, bi) => {
+          el('rect', { x: bx, y: -16, width: bi % 3 === 0 ? 3.2 : 1.6, height: 17, fill: '#0f172a' }, tag);
+        });
+        txt(tag, 0, 14, 11.5, '#0f172a', lotCode, { 'text-anchor': 'middle', class: 'f-mono' });
+        const badge = el('g', { transform: 'translate(0 -144)', opacity: 0 }, g);
+        el('rect', { x: -112, y: -18, width: 224, height: 32, rx: 16, fill: statusBg, stroke: statusStroke, 'stroke-width': 2, filter: 'url(#glow)' }, badge);
+        txt(badge, 0, 3, 12.5, '#ffffff', statusText, { 'text-anchor': 'middle', 'font-weight': 900 });
+        return { g, badge };
+      }
 
-      // slit coils
+      const wrongCoilObj = makeTaggedCoil('ANA-551904', '#ef4444', '⛔ ERP RED · GERİ DÖNÜYOR ↩', 'rgba(127,29,29,.96)', '#ef4444');
+      const coilWrong = wrongCoilObj.g, wrongBadge = wrongCoilObj.badge;
+
+      const rightCoilObj = makeTaggedCoil('ANA-784512', '#10b981', '✅ ERP TEYİT OK · DEVAM ➔', 'rgba(6,78,59,.96)', '#10b981');
+      const coil = rightCoilObj.g, rightBadge = rightCoilObj.badge;
+
+      // Render raw-coil laser scan beam above raw coils
+      M.appendChild(scanBeam);
+
+      // 4 Slit Coils with individually stamped industrial barcode stickers + smart status pills
       const slits = LANES.map(L => {
         const g = el('g', { opacity: 0 }, M);
-        img(g, 'slit_coil.png', -38, -42, 76, 84, { filter: 'url(#shadow)' });
-        el('rect', { x: -86, y: -82, width: 172, height: 34, rx: 9, fill: 'rgba(5,14,27,.95)', stroke: L.color, 'stroke-width': 2 }, g);
-        txt(g, -76, -60, 14, '#fff', L.parti, { 'font-weight': 900 });
-        txt(g, 76, -60, 13, L.color, L.wo, { 'text-anchor': 'end', class: 'f-mono' });
-        return g;
+        img(g, 'slit_coil.png', -40, -44, 80, 88, { filter: 'url(#shadow)' });
+        // Industrial white barcode label stamped at Station 02B
+        const sticker = el('g', { transform: 'translate(0 4)', opacity: 0 }, g);
+        el('rect', { x: -31, y: -16, width: 62, height: 32, rx: 4.5, fill: '#f8fafc', stroke: L.color, 'stroke-width': 2 }, sticker);
+        el('rect', { x: -29, y: -14, width: 58, height: 5.5, rx: 2, fill: L.color }, sticker);
+        [-23, -19, -16, -11, -8, -3, 1, 5, 9, 13, 18, 22].forEach((bx, bi) => {
+          el('rect', { x: bx, y: -6, width: bi % 3 === 0 ? 2.4 : 1.2, height: 11, fill: '#0f172a' }, sticker);
+        });
+        txt(sticker, 0, 13, 9.5, '#0f172a', L.parti, { 'text-anchor': 'middle', class: 'f-mono' });
+        // Compact floating smart badge above slit coil
+        const badge = el('g', { transform: 'translate(0 -52)', opacity: 0 }, g);
+        const badgeBg = el('rect', { x: -56, y: -12, width: 112, height: 22, rx: 11, fill: 'rgba(5,15,30,.95)', stroke: L.color, 'stroke-width': 1.8 }, badge);
+        const badgeTxt = txt(badge, 0, 3, 11, '#ffffff', L.parti, { 'text-anchor': 'middle', class: 'f-mono' });
+        return { g, sticker, badge, badgeBg, badgeTxt, baseCol: L.color, code: L.parti };
       });
 
-      // products
+      // Keep barcode applicator head & 4 lane scan cones layered cleanly above slit coils
+      M.appendChild(tagHead);
+      LANES.forEach(L => M.appendChild(L.scanBeam));
+
       const prods = LANES.map(L => {
         const g = el('g', { opacity: 0 }, M);
-        const w = 104, h = w * L.pr;
+        const w = 100, h = w * L.pr;
         img(g, L.prod, -w / 2, -h / 2, w, h, { filter: 'url(#shadow)' });
         if (L.prod === 'box.png') {
           el('rect', { x: -w / 2 + 6, y: -h / 2 + 6, width: 26, height: 10, rx: 3, fill: L.color }, g);
@@ -436,36 +715,37 @@
         return g;
       });
 
-      // consolidated pallet
       const pallet = el('g', { opacity: 0 }, M);
-      img(pallet, 'pallet.png', -120, -120, 240, 239, { filter: 'url(#shadow)' });
+      img(pallet, 'pallet.png', -116, -116, 232, 231, { filter: 'url(#shadow)' });
 
-      // final lot hologram
-      const lot = el('g', { transform: 'translate(2400 96)', opacity: 0 }, M);
-      el('rect', { width: 400, height: 150, rx: 16, fill: 'rgba(30,20,4,.96)', stroke: '#fbbf24', 'stroke-width': 2.5, filter: 'url(#glow)' }, lot);
-      txt(lot, 22, 34, 14, '#fcd34d', 'NİHAİ PARTİ NUMARASI · WO-PKT-880', { 'font-weight': 900, 'letter-spacing': '.04em' });
-      txt(lot, 22, 84, 34, '#fde68a', 'TEMA-PRT-2026-88', { class: 'f-mono' });
-      txt(lot, 22, 122, 14.5, '#fef3c7', '4 alt parti tek palette · Kalite onaylı', { 'font-weight': 700 });
+      const lot = el('g', { transform: 'translate(2800 100)', opacity: 0 }, M);
+      el('rect', { width: 400, height: 146, rx: 16, fill: 'rgba(30,20,4,.96)', stroke: '#fbbf24', 'stroke-width': 2.5, filter: 'url(#glow)' }, lot);
+      txt(lot, 22, 34, 13.5, '#fcd34d', 'NİHAİ PARTİ NUMARASI · WO-PKT-880', { 'font-weight': 900, 'letter-spacing': '.04em' });
+      txt(lot, 22, 82, 33, '#fde68a', 'TEMA-PRT-2026-88', { class: 'f-mono' });
+      txt(lot, 22, 118, 14, '#fef3c7', '4 alt parti tek palette · Kalite onaylı', { 'font-weight': 700 });
 
-      // truck
+      // TRUCK: Dead-straight 0-deg side-elevation truck resting flush on the horizontal asphalt road
       const truck = el('g', {}, M);
-      const beams = el('g', { opacity: 0 }, truck);
-      el('ellipse', { cx: 3990, cy: 600, rx: 260, ry: 70, fill: 'url(#headGlow)' }, beams);
-      img(truck, 'truck.png', 3010, 240, 880, 407, { filter: 'url(#shadow)' });
+      el('ellipse', { cx: 3845, cy: 636, rx: 375, ry: 22, fill: 'url(#truckShadow)' }, truck);
+      const beams = el('g', { opacity: 0, transform: 'translate(4225 574)' }, truck);
+      el('polygon', { points: '0,-10 280,-48 280,52 0,14', fill: 'url(#headGlow)' }, beams);
+      img(truck, 'truck.png', 3455, 345, 780, 292, { filter: 'url(#shadow)' });
       const loaded = el('g', { opacity: 0 }, truck);
-      el('rect', { x: 3010, y: 196, width: 190, height: 34, rx: 17, fill: '#064e3b', stroke: '#10b981', 'stroke-width': 2 }, loaded);
-      txt(loaded, 3105, 219, 14, '#6ee7b7', 'YÜKLENDİ ✓', { 'text-anchor': 'middle', 'font-weight': 900 });
+      el('rect', { x: 3485, y: 298, width: 186, height: 34, rx: 17, fill: '#064e3b', stroke: '#10b981', 'stroke-width': 2 }, loaded);
+      txt(loaded, 3578, 321, 14, '#6ee7b7', 'YÜKLENDİ ✓', { 'text-anchor': 'middle', 'font-weight': 900 });
       const lights = el('g', { opacity: 0 }, truck);
-      el('circle', { cx: 3878, cy: 590, r: 9, fill: '#fff', filter: 'url(#glow)' }, lights);
-      el('circle', { cx: 3030, cy: 570, r: 7, fill: '#ef4444', filter: 'url(#glow)' }, lights);
+      el('circle', { cx: 4226, cy: 574, r: 7, fill: '#fff', filter: 'url(#glow)' }, lights);
+      el('circle', { cx: 3472, cy: 574, r: 6.5, fill: '#ef4444', filter: 'url(#glow)' }, lights);
 
-      // ═══════════ STEPS ═══════════
+      // STEPS (7 STEPS: RAW COIL CHECK + SLIT BARCODING + PER-LANE SLIT COIL WORK-ORDER CHECK)
       const STEPS = [
-        { a: 0, b: 4.5, cam: 900, zones: ['z1', 'z2'], label: 'ERP Planlama', t: 'ADIM 1 / 5 · ERP PLANLAMA', d: 'Planlama, Ana İş Emri WO-DIL-1048’i açar. 24.8 tonluk ana rulo (ANA-784512) A Blok Dilme hattına sevk edilir.' },
-        { a: 4.5, b: 9.2, cam: 1120, zones: ['z2', 'z3'], label: 'Dilme · 4 Alt Parti', t: 'ADIM 2 / 5 · DİLME', d: 'Ana rulo 4 alt partiye dilinir. Her parti kendi iş emriyle hattına gider: DIL-01 Pres, DIL-02 Kesim, DIL-03 Sarım, DIL-04 Unicore.' },
-        { a: 9.2, b: 15.4, cam: 1720, zones: ['z3'], label: '4 İş Emriyle Üretim', t: 'ADIM 3 / 5 · ÜRETİM', d: 'Pres (WO-PRS-302) ➔ Koli · Kesim (WO-KSM-415) ➔ Dizim & Paket · Sarım (WO-SRM-508) ➔ Koli · Unicore (WO-UNC-612) ➔ Direkt Dizim.' },
-        { a: 15.4, b: 19.5, cam: 2350, zones: ['z3', 'z4'], label: 'Paletleme', t: 'ADIM 4 / 5 · PALETLEME', d: '4 hattın ürünleri tek palette birleşir, lazerle doğrulanır ve ortak Nihai Parti No alır: TEMA-PRT-2026-88 (WO-PKT-880).' },
-        { a: 19.5, b: 28, cam: 2950, zones: ['z4', 'z5'], label: 'Tıra Yükleme & Sevk', t: 'ADIM 5 / 5 · SEVKİYAT', d: 'Palet tıra yüklenir, sevk emri WO-SVK-990 ve irsaliye IRS-2026-9042 kesilir; tır rampadan ayrılarak yola çıkar.' }
+        { a: 0, b: 3.5, cam: 510, zones: ['z1', 'zScan', 'z2'], label: 'ERP İş Emri', t: 'ADIM 1 / 7 · ERP İŞ EMRİ & RULO GELİŞİ', d: 'ERP’de WO-DIL-1048 iş emri (beklenen rulo: ANA-784512) açılır; sahaya gelen rulo barkod kontrol noktasına yanaşır.' },
+        { a: 3.5, b: 12.2, cam: 510, zones: ['z1', 'zScan', 'z2'], label: 'Ana Rulo Teyit', t: 'ADIM 2 / 7 · EL TERMİNALİ ANA RULO TEYİDİ', d: 'El terminaliyle ana rulo barkodu okutulur; ERP eşleşme teyidi vermezse rulo değiştirilir, teyit gelince dilmeye girer.' },
+        { a: 12.2, b: 17.6, cam: 940, zones: ['z2', 'zSlitTag'], label: 'Dilme & Barkodlama', t: 'ADIM 3 / 7 · DİLME & YARI MAMUL BARKODLAMA', d: 'Onaylı ana rulo 4 dilime ayrılır; her dilinmiş ruloya kendi tekil yarı mamul barkodu (DIL-01 .. DIL-04) basılır.' },
+        { a: 17.6, b: 25.6, cam: 1860, zones: ['zSlitTag', 'z3'], label: 'Dilim İş Emri Teyidi', t: 'ADIM 4 / 7 · DİLİNMİŞ RULO – İŞ EMRİ TEYİDİ', d: 'Her dilinmiş rulonun barkodu ilgili hattın iş emriyle kontrol edilir; uyumsuz dilim kilitlenip doğru hatla değiştirilir.' },
+        { a: 25.6, b: 31.2, cam: 2140, zones: ['z3'], label: '4 Kollu Üretim', t: 'ADIM 5 / 7 · İŞ EMRİ ONAYLI 4 KOLLU ÜRETİM', d: 'C Blok Pres ➔ Koli · D Blok Kesim ➔ Paket · C Blok Toroid Sarım ➔ Koli · A Blok Unicore ➔ Direkt Nüve Dizimi.' },
+        { a: 31.2, b: 35.5, cam: 2920, zones: ['z3', 'z4'], label: 'Paletleme', t: 'ADIM 6 / 7 · PALETLEME & KONSOLİDASYON', d: '4 hattın ürünleri tek palette birleşir, lazerle doğrulanır ve ortak Nihai Parti No alır: TEMA-PRT-2026-88 (WO-PKT-880).' },
+        { a: 35.5, b: 44, cam: 3350, zones: ['z4', 'z5'], label: 'Tıra Yükleme & Sevk', t: 'ADIM 7 / 7 · SEVKİYAT & İRSALİYE', d: 'Palet tıra yüklenir, sevk emri WO-SVK-990 ve irsaliye IRS-2026-9042 kesilir; tır rampadan ayrılarak yola çıkar.' }
       ];
 
       const stepper = document.getElementById('stepper');
@@ -478,14 +758,42 @@
         return d;
       });
 
-      // ═══════════ RENDER ═══════════
       const svg = document.getElementById('scene');
       const narrT = document.getElementById('narrT'), narrD = document.getElementById('narrD');
-      let t = 0, playing = true, speed = 1, autoCam = true, overview = false;
-      let camX = 0, camTarget = 0, lastStep = -1, last = performance.now();
 
-      const SLIT_START = [[930, 470], [960, 505], [990, 540], [1020, 575]];
-      const PAL = [2600, 440];
+      let t = 0, playing = true, speed = 1, autoCam = true, overview = false;
+      let camX = 0, camTarget = 0, lastStep = -1, lastSubNarr = '', last = performance.now();
+
+      function hideStartOverlay() {}
+
+      function setScanUI(code, codeCol, vTxt, vSub, vCol, vBg, padCol) {
+        hhCodeTxt.textContent = code;
+        hhCodeTxt.setAttribute('fill', codeCol);
+        hhVerdictTxt.textContent = vTxt;
+        hhVerdictTxt.setAttribute('fill', vCol);
+        hhVerdictSub.textContent = vSub;
+        hhVerdictBg.setAttribute('fill', vBg);
+        hhVerdictBg.setAttribute('stroke', padCol);
+        hhCardBox.setAttribute('stroke', padCol);
+        scanPadPoly.setAttribute('stroke', padCol);
+        scanPadGlow.setAttribute('fill', padCol);
+      }
+
+      function setLaneScanState(L, txtStr, txtCol, bgFill, strokeCol, bayStroke, gateOpen) {
+        if (L._vs !== txtStr) {
+          L._vs = txtStr;
+          L.verdictTxt.textContent = txtStr;
+          L.verdictTxt.setAttribute('fill', txtCol);
+          L.verdictBg.setAttribute('fill', bgFill);
+          L.verdictBg.setAttribute('stroke', strokeCol);
+          L.padPoly.setAttribute('stroke', strokeCol);
+          L.padGlow.setAttribute('fill', strokeCol);
+          L.scanLens.setAttribute('fill', strokeCol);
+          L.scanBay.setAttribute('stroke', bayStroke);
+        }
+        L.gateBar.setAttribute('stroke', gateOpen ? '#10b981' : '#ef4444');
+        L.gateBar.setAttribute('opacity', gateOpen ? '.28' : '.72');
+      }
 
       function render(t, dt) {
         const si = STEPS.findIndex(s => t >= s.a && t < s.b);
@@ -493,114 +801,429 @@
         if (step !== lastStep) {
           lastStep = step;
           stepEls.forEach((e, i) => { e.classList.toggle('active', i === step); e.classList.toggle('done', i < step); });
-          narrT.textContent = STEPS[step].t; narrD.textContent = STEPS[step].d;
         }
-        for (const id in zones) zones[id].style.opacity = overview || STEPS[step].zones.includes(id) ? 1 : .38;
 
-        // 1 · WO document ERP ➔ slitter
-        const pd = win(t, .4, 3.2);
-        const [dx, dy] = bez([250, 230], [520, 120], [700, 360], pd);
-        setT(doc, dx, dy, lerp(.85, 1, pd)); setO(doc, fade(t, .3, .7, 3.4, 4));
+        // Dynamic sub-narration for Step 2 (Raw Coil Check), Step 3 (Slit Barcoding), and Step 4 (Slit Coil Work-Order Check)
+        let curT = STEPS[step].t, curD = STEPS[step].d;
+        if (step === 1) {
+          if (t < 5.0) {
+            curT = 'ADIM 2A / 7 · ANA RULO BARKOD OKUMA';
+            curD = 'El terminali gelen rulonun barkodunu (ANA-551904) okur ve ERP’den WO-DIL-1048 iş emri eşleşme teyidi ister.';
+          } else if (t < 8.0) {
+            curT = '⛔ ERP TEYİT YOK · ANA RULO GERİ DÖNÜYOR';
+            curD = 'İş emriyle rulo uyuşmadı! Dilme hattı kilitli kalır; uyumsuz rulo geri döner ve doğru ruloyla (ANA-784512) değiştirilir.';
+          } else if (t < 9.4) {
+            curT = 'ADIM 2B / 7 · DOĞRU RULO BARKOD OKUMA';
+            curD = 'Değiştirilen doğru rulonun (ANA-784512) barkodu el terminaliyle okutularak tekrar ERP teyidine gönderilir.';
+          } else {
+            curT = '✅ ERP TEYİT ONAYLANDI · DİLMEYE GİRİŞ';
+            curD = 'ERP iş emri – ana rulo eşleşmesini onayladı (WO-DIL-1048 ⟷ ANA-784512); kilit açılır ve dilme başlar.';
+          }
+        } else if (step === 2) {
+          if (t < 15.0) {
+            curT = 'ADIM 3A / 7 · DİLME OPERASYONU';
+            curD = 'Onaylı ana rulo (ANA-784512) dilme hattında 4 alt dilime ayrılarak barkodlama sehpalarına aktarılır.';
+          } else {
+            curT = 'ADIM 3B / 7 · HER DİLİME TEKİL BARKOD BASIMI';
+            curD = 'Dilinmiş ruloların her birine tekil yarı mamul barkod etiketi (DIL-01 · DIL-02 · DIL-03 · DIL-04) basılır ve ERP’ye işlenir.';
+          }
+        } else if (step === 3) {
+          if (t < 20.6) {
+            curT = 'ADIM 4A / 7 · HAT GİRİŞİ DİLİM BARKOD OKUMA';
+            curD = '4 üretim hattına gelen dilinmiş ruloların barkodları okutularak her hattın kendi iş emriyle (WO) karşılaştırılır.';
+          } else if (t < 22.9) {
+            curT = '⛔ DİLİM – İŞ EMRİ UYUMSUZLUĞU & DEĞİŞİM';
+            curD = '03C ve 03D onaylandı ✓ · 03A Pres ve 03B Kesim hatlarına ters gelen DIL-02 / DIL-01 kilitlenir ve kendi hatlarına takas edilir!';
+          } else if (t < 24.0) {
+            curT = 'ADIM 4B / 7 · DEĞİŞTİRİLEN DİLİMLERİN YENİDEN TEYİDİ';
+            curD = 'Doğru hatlara geçen DIL-01 (WO-PRS-302) ve DIL-02 (WO-KSM-415) barkodları tekrar okutularak ERP’den teyit alınır.';
+          } else {
+            curT = '✅ 4 HATTA İŞ EMRİ – BARKOD EŞLEŞMESİ ONAYLANDI';
+            curD = 'Tüm dilinmiş rulolar ilgili iş emirleriyle doğrulandı (4/4 ERP Teyit OK); kilitler açılır ve makineler üretime başlar.';
+          }
+        }
+        if (curT !== lastSubNarr) {
+          lastSubNarr = curT;
+          narrT.textContent = curT;
+          narrD.textContent = curD;
+        }
 
-        // master coil ➔ uncoiler
-        const pc = win(t, 2.2, 4.4);
-        setT(coil, lerp(245, 585, pc), lerp(620, 400, pc), lerp(1, .5, pc));
-        setO(coil, clamp((4.8 - t) / .4) + (t > 27.4 ? 1 : 0));
+        for (const id in zones) zones[id].style.opacity = overview || STEPS[step].zones.includes(id) ? 1 : .36;
 
-        // 2 · slitting
-        chipSlit.set(t < 4.4 ? 'wait' : t < 8 ? 'run' : 'done');
-        setO(sparks, t > 4.6 && t < 7.8 ? .35 + .65 * Math.abs(Math.sin(t * 24)) : 0);
+        // 1 · Work Order Document: ERP (-150, 215) -> Slitter (700, 360)
+        const pd = win(t, .3, 2.9);
+        const [dx, dy] = bez([-150, 215], [280, 95], [700, 360], pd);
+        setT(doc, dx, dy, lerp(.85, 1, pd));
+        setO(doc, fade(t, .2, .6, 3.0, 3.5));
 
-        slits.forEach((g, i) => {
-          const app = clamp((t - 6 - i * .2) / .4);
-          const pm = win(t, 7.2, 9.4);
-          const [x, y] = bez(SLIT_START[i], [1110, LY[i]], [1480, LY[i]], pm);
-          setT(g, x, y, 1);
-          setO(g, app * clamp((10 - t) / .5));
+        // 2A · Wrong Raw Coil (ANA-551904)
+        const pWrongIn = win(t, 1.2, 3.3);
+        const pWrongBack = win(t, 6.3, 8.1);
+        let wx = lerp(-195, 250, pWrongIn), wy = lerp(675, 578, pWrongIn), ws = lerp(.74, .88, pWrongIn);
+        if (pWrongBack > 0) {
+          const [rx, ry] = bez([250, 578], [55, 720], [-215, 695], pWrongBack);
+          wx = rx; wy = ry; ws = lerp(.88, .7, pWrongBack);
+        }
+        setT(coilWrong, wx, wy, ws);
+        setO(coilWrong, t < 8.4 ? clamp((8.3 - t) / .35) : 0);
+        setO(wrongBadge, fade(t, 5.0, 5.25, 7.8, 8.15));
+
+        const isReturning = t >= 5.0 && t < 8.2;
+        returnTrack.setAttribute('opacity', isReturning ? '.92' : '.16');
+        setO(returnLabel, fade(t, 5.1, 5.4, 7.8, 8.15));
+
+        // 2B · Correct Raw Coil (ANA-784512)
+        const pRightSwap = win(t, 6.4, 8.0);
+        const pRightFeed = win(t, 10.8, 12.2);
+        let cxCoil = lerp(-195, 250, pRightSwap), cyCoil = lerp(472, 578, pRightSwap), csCoil = lerp(.74, .88, pRightSwap);
+        if (pRightFeed > 0) {
+          cxCoil = lerp(250, 585, pRightFeed);
+          cyCoil = lerp(578, 400, pRightFeed);
+          csCoil = lerp(.88, .5, pRightFeed);
+        }
+        setT(coil, cxCoil, cyCoil, csCoil);
+        setO(coil, clamp((12.6 - t) / .4) + (t > 43.3 ? (t - 43.3) / .7 : 0));
+        setO(rightBadge, fade(t, 9.4, 9.65, 11.7, 12.1));
+
+        // Raw Coil Handheld Laser Scan + ERP Orb + Panel States
+        const scan1 = t >= 3.5 && t < 5.0;
+        const reject1 = t >= 5.0 && t < 6.4;
+        const swapPhase = t >= 6.4 && t < 8.0;
+        const scan2 = t >= 8.0 && t < 9.4;
+        const confirm2 = t >= 9.4 && t < 12.2;
+
+        if (scan1 || scan2) {
+          const ly = 548 + Math.sin(t * 22) * 18;
+          scanLine.setAttribute('y1', ly.toFixed(1));
+          scanLine.setAttribute('y2', ly.toFixed(1));
+          scanCone.setAttribute('fill', 'url(#laserCyan)');
+          scanLine.setAttribute('stroke', '#22d3ee');
+          setO(scanBeam, .92);
+          hhScanWindow.setAttribute('fill', '#22d3ee');
+          hhBtnGlow.setAttribute('fill', '#22d3ee');
+        } else if (reject1) {
+          scanCone.setAttribute('fill', 'url(#laserRed)');
+          scanLine.setAttribute('stroke', '#ef4444');
+          setO(scanBeam, .75);
+          hhScanWindow.setAttribute('fill', '#ef4444');
+          hhBtnGlow.setAttribute('fill', '#ef4444');
+        } else if (confirm2 && t < 10.6) {
+          scanCone.setAttribute('fill', 'url(#laserGreen)');
+          scanLine.setAttribute('stroke', '#10b981');
+          setO(scanBeam, .75);
+          hhScanWindow.setAttribute('fill', '#10b981');
+          hhBtnGlow.setAttribute('fill', '#10b981');
+        } else {
+          setO(scanBeam, 0);
+          hhScanWindow.setAttribute('fill', '#38bdf8');
+          hhBtnGlow.setAttribute('fill', '#f59e0b');
+        }
+
+        let orbOp = 0, orbP = 0.5, orbCol = '#22d3ee', tagStr = '';
+        if (t >= 3.8 && t < 4.9) {
+          orbOp = 1; orbP = 1 - win(t, 3.8, 4.9); orbCol = '#22d3ee'; tagStr = '⬅ ERP EŞLEŞME SORGU';
+        } else if (t >= 4.9 && t < 6.1) {
+          orbOp = 1; orbP = win(t, 4.9, 5.6); orbCol = '#ef4444'; tagStr = '⛔ ERP RED: UYUMSUZ';
+        } else if (t >= 8.2 && t < 9.3) {
+          orbOp = 1; orbP = 1 - win(t, 8.2, 9.3); orbCol = '#22d3ee'; tagStr = '⬅ ERP EŞLEŞME SORGU';
+        } else if (t >= 9.3 && t < 10.7) {
+          orbOp = 1; orbP = win(t, 9.3, 10.0); orbCol = '#10b981'; tagStr = '✅ ERP TEYİT ONAYLI';
+        }
+        const [ox, oy] = bez([37, 210], [67, 190], [96, 210], orbP);
+        erpOrb.setAttribute('cx', ox.toFixed(1));
+        erpOrb.setAttribute('cy', oy.toFixed(1));
+        erpOrb.setAttribute('fill', orbCol);
+        setO(erpOrb, orbOp);
+        erpLinkLine.setAttribute('stroke', orbOp ? orbCol : '#38bdf8');
+        if (orbOp) {
+          erpOrbTagTxt.textContent = tagStr;
+          erpOrbTagBg.setAttribute('stroke', orbCol);
+        }
+        setO(erpOrbTag, orbOp);
+
+        if (t < 3.5) {
+          setScanUI('BEKLENİYOR...', '#94a3b8', 'RULO YANAŞIYOR', 'Barkod okutulunca ERP kontrol eder', '#94a3b8', 'rgba(15,23,42,.95)', '#38bdf8');
+          erpCardBox.setAttribute('stroke', '#22d3ee'); erpStatusDot.setAttribute('fill', '#10b981');
+        } else if (scan1) {
+          setScanUI('ANA-551904', '#38bdf8', '📡 ERP SORGULANIYOR...', 'İş emri – rulo eşleşmesi aranıyor', '#38bdf8', 'rgba(8,47,73,.92)', '#22d3ee');
+          erpCardBox.setAttribute('stroke', '#22d3ee');
+        } else if (reject1) {
+          setScanUI('ANA-551904 ✕', '#fca5a5', '⛔ TEYİT YOK · UYUMSUZ!', 'Hat kilitlendi, rulo geri dönüyor', '#fecaca', 'rgba(127,29,29,.92)', '#ef4444');
+          erpCardBox.setAttribute('stroke', '#ef4444'); erpStatusDot.setAttribute('fill', '#ef4444');
+        } else if (swapPhase) {
+          setScanUI('DEĞİŞİM ↩➔', '#fcd34d', '🔄 RULO DEĞİŞTİRİLİYOR', 'Uyumsuz iade · ANA-784512 geliyor', '#fde68a', 'rgba(69,26,3,.92)', '#f59e0b');
+          erpCardBox.setAttribute('stroke', '#f59e0b'); erpStatusDot.setAttribute('fill', '#f59e0b');
+        } else if (scan2) {
+          setScanUI('ANA-784512', '#38bdf8', '📡 ERP SORGULANIYOR...', 'Yeni rulo barkodu teyit ediliyor', '#38bdf8', 'rgba(8,47,73,.92)', '#22d3ee');
+          erpCardBox.setAttribute('stroke', '#22d3ee'); erpStatusDot.setAttribute('fill', '#22d3ee');
+        } else if (confirm2) {
+          setScanUI('ANA-784512 ✓', '#6ee7b7', '✅ ERP TEYİT GELDİ · DEVAM', 'Eşleşme doğrulandı, dilmeye giriş', '#a7f3d0', 'rgba(6,78,59,.94)', '#10b981');
+          erpCardBox.setAttribute('stroke', '#10b981'); erpStatusDot.setAttribute('fill', '#10b981');
+        } else {
+          setScanUI('ANA-784512 ✓', '#6ee7b7', '✅ DOĞRULANDI', 'ERP eşleşme onayı tamamlandı', '#6ee7b7', 'rgba(6,58,44,.85)', '#10b981');
+          erpCardBox.setAttribute('stroke', '#22d3ee'); erpStatusDot.setAttribute('fill', '#10b981');
+        }
+
+        const gateOpen = t >= 9.4 && t < 43.4;
+        gateBar.setAttribute('stroke', gateOpen ? '#10b981' : '#ef4444');
+        gateBar.setAttribute('opacity', gateOpen ? '.32' : '.85');
+        gatePillBg.setAttribute('stroke', gateOpen ? '#10b981' : (reject1 ? '#ef4444' : '#475569'));
+        gatePillBg.setAttribute('fill', gateOpen ? '#064e3b' : (reject1 ? '#7f1d1d' : '#0b1626'));
+        gatePillTxt.textContent = gateOpen ? 'KİLİT AÇIK ➔' : (reject1 ? '🔒 HAT KİLİTLİ' : 'TEYİT ŞART');
+        gatePillTxt.setAttribute('fill', gateOpen ? '#6ee7b7' : (reject1 ? '#fecaca' : '#94a3b8'));
+
+        // 3 · Slitting (12.2..15.2s) & Slit Coil Individual Barcode Labeling at 02B (15.0..17.4s)
+        chipSlit.set(
+          (t >= 5.0 && t < 8.0) ? 'lock'
+          : (t >= 9.4 && t < 12.2) ? 'ok'
+          : t < 12.2 ? 'wait'
+          : t < 15.2 ? 'run'
+          : 'done'
+        );
+        setO(sparks, t > 12.4 && t < 15.1 ? .35 + .65 * Math.abs(Math.sin(t * 24)) : 0);
+
+        // Applicator Bridge Head gliding down across the 4 slit coils (15.0..17.0s)
+        const pPrintSweep = win(t, 15.0, 16.95);
+        const headY = t < 15.0 ? 228 : t < 17.3 ? lerp(TAG_Y[0] - 38, TAG_Y[3] - 38, pPrintSweep) : lerp(TAG_Y[3] - 38, 228, win(t, 17.3, 18.2));
+        setT(tagHead, TAG_X, headY, 1);
+        const isPrinting = t >= 15.05 && t < 17.1;
+        setO(tagFlash, isPrinting ? .55 + .45 * Math.abs(Math.sin(t * 28)) : 0);
+
+        let taggedCount = 0;
+        for (let k = 0; k < 4; k++) if (t >= 15.22 + k * 0.46) taggedCount++;
+        if (t < 14.8) {
+          tagChipTxt.textContent = 'DİLİM BEKLENİYOR';
+          tagChipTxt.setAttribute('fill', '#94a3b8');
+          tagChipDot.setAttribute('fill', '#64748b');
+          tagChipBg.setAttribute('stroke', '#334155');
+          tagCardBox.setAttribute('stroke', '#22d3ee');
+        } else if (taggedCount < 4) {
+          tagChipTxt.textContent = `BARKOD BASILIYOR (${taggedCount}/4)`;
+          tagChipTxt.setAttribute('fill', '#38bdf8');
+          tagChipDot.setAttribute('fill', '#22d3ee');
+          tagChipBg.setAttribute('stroke', '#22d3ee');
+          tagCardBox.setAttribute('stroke', '#38bdf8');
+        } else {
+          tagChipTxt.textContent = '4/4 BARKOD VERİLDİ ✓';
+          tagChipTxt.setAttribute('fill', '#6ee7b7');
+          tagChipDot.setAttribute('fill', '#10b981');
+          tagChipBg.setAttribute('stroke', '#10b981');
+          tagCardBox.setAttribute('stroke', '#10b981');
+        }
+
+        // 4 · Slit Coils Choreography:
+        //   13.6..15.1s: Emerge from Slitter -> 02B Labeling Cradles (TAG_X, TAG_Y[i])
+        //   15.2..17.1s: Receive individual industrial barcode sticker (DIL-01..DIL-04)
+        //   17.6..19.3s: Move to 4 Lane Scan Cradles (DIL-01 & DIL-02 arrive swapped on 03B & 03A!)
+        //   19.3..20.6s: Scanned against each lane's Work Order
+        //   20.6..22.9s: 03C & 03D confirmed ✓; 03A & 03B lock in red & swap DIL-01 <-> DIL-02 (21.3..22.9s)
+        //   22.9..24.0s: 03A & 03B re-scan swapped coils -> confirmed at 24.0s ✓
+        //   24.3..25.6s: All 4 confirmed slit coils feed into machines (MCX) & dissolve as production starts!
+        const isSwapActive = t >= 20.8 && t < 23.0;
+        swapArcUp.setAttribute('opacity', isSwapActive ? '.92' : '0');
+        swapArcDown.setAttribute('opacity', isSwapActive ? '.92' : '0');
+        setO(swapPill, fade(t, 20.8, 21.1, 22.7, 23.0));
+
+        slits.forEach((sc, i) => {
+          const tAppear = 13.5 + i * 0.16;
+          const app = clamp((t - tAppear) / 0.35);
+          const pToTag = win(t, 13.6 + i * 0.16, 15.0 + i * 0.14);
+          const tStamp = 15.22 + i * 0.46;
+          const pStamp = clamp((t - tStamp) / 0.25);
+
+          tagPads[i].poly.setAttribute('stroke', pStamp >= 1 ? LANES[i].color : (t >= 14.8 ? '#38bdf8' : '#334155'));
+          tagPads[i].glow.setAttribute('opacity', pStamp >= 1 ? '.26' : '.10');
+
+          // Initial target lane at 17.6..19.3s: coil 0 (DIL-01) -> Lane 1 (03B), coil 1 (DIL-02) -> Lane 0 (03A)
+          const initLane = i === 0 ? 1 : (i === 1 ? 0 : i);
+          const initY = LY[initLane] + 15;
+          const rightY = LY[i] + 15;
+
+          let sx = lerp(SLIT_START[i][0], TAG_X, pToTag);
+          let sy = lerp(SLIT_START[i][1], TAG_Y[i] - 4, pToTag);
+          let ss = lerp(0.84, 0.94, pToTag);
+
+          const pToLane = win(t, 17.6 + i * 0.1, 19.25 + i * 0.08);
+          if (pToLane > 0) {
+            const [bx, by] = bez([TAG_X, TAG_Y[i] - 4], [1475, initY], [SCAN_X, initY], pToLane);
+            sx = bx; sy = by; ss = lerp(0.94, 0.80, pToLane);
+          }
+
+          // Swap arc for coil 0 (DIL-01: Lane 1 -> Lane 0 via left arc) & coil 1 (DIL-02: Lane 0 -> Lane 1 via right arc)
+          const pSwap = win(t, 21.25, 22.85);
+          if (pSwap > 0 && (i === 0 || i === 1)) {
+            const ctrlX = i === 0 ? SCAN_X - 74 : SCAN_X + 74;
+            const [swx, swy] = bez([SCAN_X, initY], [ctrlX, (LY[0] + LY[1]) / 2 + 15], [SCAN_X, rightY], pSwap);
+            sx = swx; sy = swy;
+          }
+
+          // Feed into production machine after all 4 lanes confirmed (24.3..25.6s)
+          const pFeedMach = win(t, 24.35, 25.55);
+          if (pFeedMach > 0) {
+            sx = lerp(SCAN_X, MCX - 25, pFeedMach);
+            sy = lerp(rightY, LY[i], pFeedMach);
+            ss = lerp(0.80, 0.56, pFeedMach);
+          }
+
+          setT(sc.g, sx, sy, ss);
+          setO(sc.g, app * clamp((25.75 - t) / 0.35));
+          setO(sc.sticker, pStamp);
+          setO(sc.badge, pStamp);
+
+          // Smart pill state on each slit coil
+          const coilMismatch = (i === 0 || i === 1) && t >= 20.6 && t < 22.85;
+          const coilConfirmed = (i >= 2 && t >= 20.6) || ((i === 0 || i === 1) && t >= 24.0);
+          const bStr = coilMismatch ? `${sc.code} ✕` : coilConfirmed ? `${sc.code} ✓` : sc.code;
+          const bCol = coilMismatch ? '#ef4444' : coilConfirmed ? '#10b981' : sc.baseCol;
+          if (sc._bs !== bStr) {
+            sc._bs = bStr;
+            sc.badgeTxt.textContent = bStr;
+            sc.badgeBg.setAttribute('stroke', bCol);
+            sc.badgeBg.setAttribute('fill', coilMismatch ? 'rgba(127,29,29,.96)' : coilConfirmed ? 'rgba(6,78,59,.96)' : 'rgba(5,15,30,.95)');
+          }
         });
 
-        // 3 · lanes
+        // Downstream timeline shifted by T_SHIFT2 = 16.0s (ts = 9.6 corresponds to t = 25.6s when all 4 machines start!)
+        const ts = t - T_SHIFT2;
+
+        // Per-Lane Scan Station + Machine + Packaging States
         LANES.forEach((L, i) => {
-          const run = t >= 9.6 && t < 12.6;
-          L.chip.set(t < 9.6 ? 'wait' : run ? 'run' : 'done');
-          L.glow.setAttribute('opacity', run ? (.25 + .35 * Math.abs(Math.sin(t * 6 + i))).toFixed(2) : .1);
-          if (i === 0 && L.machine) L.machine.setAttribute('transform', run ? `translate(0 ${(Math.max(0, Math.sin(t * 9)) * 4).toFixed(1)})` : '');
-          setO(L.ready, clamp((t - 12.4) / .3) * clamp((15.2 - t) / .3));
+          const isSwapLane = i === 0 || i === 1;
+          const wrongParti = i === 0 ? 'DIL-02' : 'DIL-01';
+          const lScan1 = t >= 19.3 && t < 20.6;
+          const lMismatch = isSwapLane && t >= 20.6 && t < 21.3;
+          const lSwapping = isSwapLane && t >= 21.3 && t < 22.9;
+          const lScan2 = isSwapLane && t >= 22.9 && t < 24.0;
+          const lConfirmed = isSwapLane ? t >= 24.0 : t >= 20.6;
+          const lGateOpen = lConfirmed && t < 43.4;
+
+          // Laser beam visuals per lane
+          if (lScan1 || lScan2) {
+            const ly = LY[i] + 12 + Math.sin(t * 24 + i) * 11;
+            L.scanLine.setAttribute('y1', ly.toFixed(1));
+            L.scanLine.setAttribute('y2', ly.toFixed(1));
+            L.scanCone.setAttribute('fill', 'url(#laserCyan)');
+            L.scanLine.setAttribute('stroke', '#22d3ee');
+            setO(L.scanBeam, .9);
+          } else if (lMismatch) {
+            L.scanCone.setAttribute('fill', 'url(#laserRed)');
+            L.scanLine.setAttribute('stroke', '#ef4444');
+            setO(L.scanBeam, .75);
+          } else if (lConfirmed && t < (isSwapLane ? 24.8 : 21.8)) {
+            L.scanCone.setAttribute('fill', 'url(#laserGreen)');
+            L.scanLine.setAttribute('stroke', '#10b981');
+            setO(L.scanBeam, .72);
+          } else {
+            setO(L.scanBeam, 0);
+          }
+
+          // Bay & Verdict Pill states per lane
+          if (t < 19.3) {
+            setLaneScanState(L, 'BARKOD BEKLİYOR', '#94a3b8', '#081426', '#334155', '#1e3a58', false);
+          } else if (lScan1) {
+            setLaneScanState(L, '📡 ERP KONTROL...', '#38bdf8', '#082f49', '#22d3ee', '#22d3ee', false);
+          } else if (lMismatch) {
+            setLaneScanState(L, `⛔ RED: ${wrongParti}!`, '#fecaca', '#7f1d1d', '#ef4444', '#ef4444', false);
+          } else if (lSwapping) {
+            setLaneScanState(L, '🔄 DİLİM TAKASI', '#fde68a', '#451a03', '#f59e0b', '#f59e0b', false);
+          } else if (lScan2) {
+            setLaneScanState(L, '📡 YENİDEN TEYİT...', '#38bdf8', '#082f49', '#22d3ee', '#22d3ee', false);
+          } else {
+            setLaneScanState(L, `✅ ${L.parti} · EŞLEŞTİ`, '#6ee7b7', '#064e3b', '#10b981', '#10b981', lGateOpen);
+          }
+
+          const run = ts >= 9.6 && ts < 12.6;
+          L.chip.set(
+            (lMismatch || lSwapping) ? 'lock'
+            : (lConfirmed && ts < 9.6) ? 'ok'
+            : ts < 9.6 ? 'wait'
+            : run ? 'run'
+            : 'done'
+          );
+          L.glow.setAttribute('opacity', run ? (.25 + .35 * Math.abs(Math.sin(ts * 6 + i))).toFixed(2) : .1);
+          if (i === 0 && L.machine) L.machine.setAttribute('transform', run ? `translate(0 ${(Math.max(0, Math.sin(ts * 9)) * 4).toFixed(1)})` : '');
+          setO(L.ready, clamp((ts - 12.4) / .3) * clamp((15.2 - ts) / .3));
 
           const p = prods[i];
-          const pIn = win(t, 10.6, 12.2);
-          const pOut = win(t, 13.3 + i * .15, 15.1 + i * .15);
-          let x = lerp(1700, OPX, pIn), y = LY[i] + 8, s = lerp(.7, 1, pIn);
+          const pIn = win(ts, 10.6, 12.2);
+          const pOut = win(ts, 13.3 + i * .15, 15.1 + i * .15);
+          let x = lerp(2100, OPX, pIn), y = LY[i] + 8, s = lerp(.7, 1, pIn);
           if (pOut > 0) {
-            const [bx, by] = bez([OPX, LY[i] + 8], [2330, LY[i]], PAL, pOut);
+            const [bx, by] = bez([OPX, LY[i] + 8], [2730, LY[i]], PAL, pOut);
             x = bx; y = by; s = lerp(1, .55, pOut);
           }
           setT(p, x, y, s);
-          setO(p, clamp((t - 10.5) / .3) * clamp((15.5 + i * .15 - t) / .3));
+          setO(p, clamp((ts - 10.5) / .3) * clamp((15.5 + i * .15 - ts) / .3));
         });
 
-        // 4 · pallet
-        chipPal.set(t < 15 ? 'wait' : t < 18 ? 'run' : 'done');
-        setO(laser, t > 15.6 && t < 17.8 ? .35 + .65 * Math.abs(Math.sin(t * 14)) : 0);
-        setO(lot, fade(t, 16.2, 16.7, 19.6, 20.1));
+        chipPal.set(ts < 15 ? 'wait' : ts < 18 ? 'run' : 'done');
+        setO(laser, ts > 15.6 && ts < 17.8 ? .45 + .55 * Math.abs(Math.sin(ts * 14)) : 0);
+        setO(lot, fade(ts, 16.2, 16.7, 19.6, 20.1));
 
-        const pl = win(t, 19.6, 21.4);
-        setT(pallet, lerp(PAL[0], 3140, pl), lerp(PAL[1], 500, pl), lerp(1, .55, pl));
-        setO(pallet, clamp((t - 15.1) / .5) * clamp((21.7 - t) / .3));
+        const pl = win(ts, 19.6, 21.4);
+        setT(pallet, lerp(PAL[0], 3530, pl), lerp(PAL[1], 525, pl), lerp(1, .52, pl));
+        setO(pallet, clamp((ts - 15.1) / .5) * clamp((21.7 - ts) / .3));
 
-        // 5 · truck
-        const isLoaded = t >= 21.5;
-        const pdrv = win(t, 22.4, 26.8);
-        const tdx = pdrv * pdrv * 1650, tdy = -tdx * .085;
-        truck.setAttribute('transform', `translate(${tdx.toFixed(1)} ${tdy.toFixed(1)})`);
-        setO(truck, clamp((27.6 - t) / .5));
-        setO(loaded, isLoaded ? clamp((24 - t) / .6) : 0);
-        setO(lights, isLoaded ? .7 + .3 * Math.abs(Math.sin(t * 8)) : 0);
+        const isLoaded = ts >= 21.5;
+        const pdrv = win(ts, 22.4, 26.8);
+        const tdx = pdrv * pdrv * 1650;
+        truck.setAttribute('transform', `translate(${tdx.toFixed(1)} 0)`);
+        setO(truck, clamp((27.6 - ts) / .5));
+        setO(loaded, isLoaded ? clamp((24 - ts) / .6) : 0);
+        setO(lights, isLoaded ? .7 + .3 * Math.abs(Math.sin(ts * 8)) : 0);
         setO(beams, isLoaded ? .9 : 0);
-        chipTruck.set(t < 19.6 ? 'wait' : t < 22.4 ? 'run' : 'done');
-        setO(success, clamp((t - 22.6) / .5) * clamp((27.8 - t) / .4));
+        chipTruck.set(ts < 19.6 ? 'wait' : ts < 22.4 ? 'run' : 'done');
+        setO(success, clamp((ts - 22.6) / .5) * clamp((27.8 - ts) / .4));
 
-        // camera
         if (autoCam && !overview) {
           camTarget = STEPS[step].cam;
-          if (step === 4) camTarget = Math.min(3700, 2950 + tdx * .85);
+          if (step === 6) camTarget = Math.min(4100, 3350 + tdx * .85);
         }
         camX = lerp(camX, camTarget, clamp(dt * 2.6));
-        const cx = clamp(camX - VW / 2, 0, STAGE_W - VW);
-        svg.setAttribute('viewBox', overview ? `0 0 ${STAGE_W} ${VH}` : `${cx.toFixed(1)} 0 ${VW} ${VH}`);
+        const cx = clamp(camX - VW / 2, MIN_X, STAGE_W - VW);
+        svg.setAttribute('viewBox', overview ? `${MIN_X} 0 ${STAGE_W - MIN_X} ${VH}` : `${cx.toFixed(1)} 0 ${VW} ${VH}`);
 
         tl.value = (t / TOTAL * 1000).toFixed(0);
         timeEl.textContent = `00:${String(Math.floor(t)).padStart(2, '0')} / 00:${TOTAL}`;
       }
 
-      // ═══════════ CONTROLS ═══════════
       const tl = document.getElementById('timeline'), timeEl = document.getElementById('time');
       const playBtn = document.getElementById('playBtn'), speedBtn = document.getElementById('speedBtn');
       const camBtn = document.getElementById('camBtn'), camTxt = document.getElementById('camTxt');
       const ovBtn = document.getElementById('overviewBtn');
 
+      function setPlaying(v) {
+        playing = v;
+        playBtn.textContent = playing ? '⏸' : '▶';
+        if (playing) hideStartOverlay();
+      }
       function setAutoCam(v) { autoCam = v; camBtn.classList.toggle('manual', !v); camTxt.textContent = v ? 'Kamera: Takip' : 'Kamera: Manuel'; }
-      function jump(i) { t = STEPS[i].a + .05; overview = false; ovBtn.classList.remove('active'); setAutoCam(true); render(t, 1); }
+      function jump(i) {
+        hideStartOverlay();
+        t = STEPS[i].a + .05;
+        overview = false;
+        ovBtn.classList.remove('active');
+        setAutoCam(true);
+        render(t, 1);
+      }
 
-      playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? '⏸' : '▶'; };
-      tl.oninput = e => { t = e.target.value / 1000 * TOTAL; render(t, 1); };
+      playBtn.onclick = () => setPlaying(!playing);
+      tl.oninput = e => { hideStartOverlay(); t = e.target.value / 1000 * TOTAL; render(t, 1); };
       const speeds = [1, 1.5, 2, .5]; let sp = 0;
       speedBtn.onclick = () => { sp = (sp + 1) % speeds.length; speed = speeds[sp]; speedBtn.textContent = speed + 'x'; };
       camBtn.onclick = () => setAutoCam(!autoCam);
-      ovBtn.onclick = () => { overview = !overview; ovBtn.classList.toggle('active', overview); };
+      ovBtn.onclick = () => { hideStartOverlay(); overview = !overview; ovBtn.classList.toggle('active', overview); };
 
-      // drag to pan
       const stage = document.getElementById('stage');
       let drag = null;
       stage.addEventListener('mousedown', e => { if (overview) return; drag = { x: e.clientX, cam: camX }; setAutoCam(false); });
       addEventListener('mousemove', e => {
         if (!drag) return;
         const k = VW / stage.clientWidth;
-        camTarget = camX = clamp(drag.cam - (e.clientX - drag.x) * k, VW / 2, STAGE_W - VW / 2);
+        camTarget = camX = clamp(drag.cam - (e.clientX - drag.x) * k, MIN_X + VW / 2, STAGE_W - VW / 2);
       });
       addEventListener('mouseup', () => drag = null);
 
-      // fullscreen
       const toggleFS = () => document.fullscreenElement ? document.exitFullscreen().catch(() => { }) : document.documentElement.requestFullscreen().catch(() => { });
       document.getElementById('fsBtn').onclick = toggleFS;
       addEventListener('keydown', e => {
@@ -616,22 +1239,53 @@
       }
       camX = STEPS[0].cam;
       render(0, 1);
-      // Export modu (?freeze=SN[&overview=1]): animasyonu belirli bir saniyede
-      // dondurur — LinkedIn carousel ekran görüntüleri için.
       const qs = new URLSearchParams(location.search);
       if (qs.has('freeze')) {
+        hideStartOverlay();
         t = Math.min(TOTAL - 0.01, Math.max(0, parseFloat(qs.get('freeze')) || 0));
-        playing = false;
-        playBtn.textContent = '▶';
+        setPlaying(false);
         if (qs.has('overview')) { overview = true; ovBtn.classList.add('active'); }
         render(t, 1);
       }
-      // Video kaydı için kare-kare deterministik ilerletme kancası
       window.setVideoTime = (sec, dt = 1 / 24) => {
-        playing = false;
+        hideStartOverlay();
+        setPlaying(false);
         t = Math.min(TOTAL - 0.01, Math.max(0, sec));
         render(t, dt);
       };
+
+      // Two-way Presenter Remote Sync
+      const isTop = window.self === window.top;
+      function handleSyncMsg(msg) {
+        if (!msg || !msg.type) return;
+        if (msg.type === 'SLIDE_INACTIVE') {
+          setPlaying(false);
+          return;
+        }
+        if (msg.type === 'SLIDE_ACTIVE') {
+          t = 0;
+          camX = STEPS[0].cam;
+          render(0, 1);
+          return;
+        }
+        if (msg.type === 'slide' && isTop && typeof msg.idx === 'number' && msg.idx !== 9) {
+          window.location.href = `sunum.html#s${msg.idx + 1}`;
+        } else if (msg.type === 'action') {
+          if (msg.kind === 'flowStep') jump(Number(msg.val));
+          else if (msg.kind === 'flowPlay') playBtn.click();
+          else if (msg.kind === 'flowOverview') ovBtn.click();
+          else if (msg.kind === 'flowBack' && isTop) window.location.href = 'sunum.html#s10';
+        }
+      }
+      const syncCh = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('ie-deck-sync') : null;
+      if (syncCh) syncCh.onmessage = e => handleSyncMsg(e.data);
+      window.addEventListener('message', e => handleSyncMsg(e.data));
+      window.addEventListener('storage', e => {
+        if ((e.key === 'ie-deck-action' || e.key === 'ie-deck-slide') && e.newValue) {
+          try { handleSyncMsg(JSON.parse(e.newValue)); } catch (err) {}
+        }
+      });
+
       requestAnimationFrame(tick);
     })();
   </script>

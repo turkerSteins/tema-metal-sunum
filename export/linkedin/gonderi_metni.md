@@ -27,13 +27,13 @@ Sonuç?
 📈 +%15 OEE ve kapasite artışı
 ⚡ -%40 duruş müdahale süresi
 🔗 %100 uçtan uca izlenebilirlik
-🌱 -%10 enerji tasarrufu (ISO 50001)
+🌱 -%10 enerji tasarrufu
 
 Mimariyi ve sahadaki akışı 9 sayfada özetledik 👇
 
 Bu projeye inanan Tema Metal yönetimine, sahadaki tüm mühendis ve operatör arkadaşlarıma ve MCS / CodeMaster ekibimize teşekkür ederim.
 
-#Endüstri40 #MES #DijitalDönüşüm #AkıllıFabrika #EnerjiYönetimi #ISO50001 #OEE #Dijitalİkiz
+#Endüstri40 #MES #DijitalDönüşüm #AkıllıFabrika #EnerjiYönetimi #OEE #Dijitalİkiz
 
 ---
 
@@ -41,7 +41,7 @@ Bu projeye inanan Tema Metal yönetimine, sahadaki tüm mühendis ve operatör a
 
 56 PLC hattı. 3 üretim bloğu. 25 terazi & barkod istasyonu. 6 inverterli çatı GES.
 
-Tema Metal'de hammadde girişinden sevkiyat tırına kadar tek bir kör nokta bırakmayan uçtan uca MES ve 360° Enerji Yönetimi kurduk:
+Tema Metal'de hammadde girişinden sevkiyat tırına kadar tek bir kör nokta bırakmayan uçtan uca MES ve Enerji İzleme altyapısı kurduk:
 
 • Giriş Kalite (IQC) onayı olmayan rulo üretime giremez.
 • Dilmede reçete ve stok doğrulaması geçmeden bıçaklar dönmez.
@@ -74,7 +74,7 @@ Tema Metal için geliştirdiğimiz CodeMaster MES & 3D Dijital İkiz altyapısı
 
 ---
 
-## Tekli Görsel Gönderisi Metni (3. Hafta — Yönetim Kokpiti & 360° Enerji)
+## Tekli Görsel Gönderisi Metni (3. Hafta — Yönetim Kokpiti & Enerji Takibi)
 
 Dosya: `export/linkedin/pages/sayfa_07.png`
 
@@ -87,7 +87,7 @@ Tema Metal'de kurduğumuz **Stratejik Yönetim Kokpiti** ile üretimi ve enerjiy
 💨 **Blok Bazlı Basınçlı Hava Sayaçları:** Mesai dışı hava kaçakları ve basınç düşüşleri anında tespit edilir.
 ☀️ **6 İnverterli Çatı GES (185 kW):** Güneş enerjisi üretimi, makinelerin tüketimiyle anlık mahsuplaştırılır.
 
-Sonuç: **ISO 50001 uyumlu -%10 enerji tasarrufu** ve tek tuşla sıfır kâğıt vardiya devir karnesi.
+Sonuç: **-%10 enerji tasarrufu** ve tek tuşla sıfır kâğıt vardiya devir karnesi.
 
-#EnerjiYönetimi #ISO50001 #MES #OEE #YeşilDönüşüm #GES #Endüstri40
+#EnerjiYönetimi #MES #OEE #YeşilDönüşüm #GES #Endüstri40
 

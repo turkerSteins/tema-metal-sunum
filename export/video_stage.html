@@ -103,7 +103,7 @@
 
     /* Step pills */
     .step-pills {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
       margin: 22px 0 18px;
     }
     .sp {
@@ -209,16 +209,17 @@
     </div>
 
     <div class="step-pills" id="stepPills">
-      <div class="sp active"><b>ADIM 01</b>ERP &amp; Rulo</div>
-      <div class="sp"><b>ADIM 02</b>A Blok Dilme</div>
-      <div class="sp"><b>ADIM 03</b>4 Kollu Üretim</div>
-      <div class="sp"><b>ADIM 04</b>Paletleme</div>
-      <div class="sp"><b>ADIM 05</b>Sevkiyat</div>
+      <div class="sp active"><b>ADIM 01</b>ERP İş Emri</div>
+      <div class="sp"><b>ADIM 02</b>Barkod Teyit</div>
+      <div class="sp"><b>ADIM 03</b>Dilme</div>
+      <div class="sp"><b>ADIM 04</b>4 Kol Üretim</div>
+      <div class="sp"><b>ADIM 05</b>Paletleme</div>
+      <div class="sp"><b>ADIM 06</b>Sevkiyat</div>
     </div>
 
     <div class="subcard">
-      <div class="st" id="subTitle">ADIM 1 / 5 · ERP PLANLAMA &amp; GİRİŞ KALİTE</div>
-      <div class="sd" id="subDesc">24,8 tonluk ana rulo barkodlanır, IQC onayı alır ve WO-DIL-1048 iş emriyle A Blok Dilme hattına sevk edilir.</div>
+      <div class="st" id="subTitle">ADIM 1 / 6 · ERP PLANLAMA &amp; RULO SEVK</div>
+      <div class="sd" id="subDesc">ERP’de WO-DIL-1048 iş emri açılır; sahaya gelen rulo el terminali barkod kontrol noktasına yanaşır.</div>
     </div>
 
     <div class="footer">
@@ -270,15 +271,21 @@
 
 <script>
   const CAPTIONS = [
-    { a: 0,    b: 4.5,  t: 'ADIM 1 / 5 · ERP PLANLAMA & GİRİŞ KALİTE',
-      d: '24,8 tonluk ana rulo barkodlanır, IQC onayı alır ve WO-DIL-1048 iş emriyle A Blok Dilme hattına sevk edilir.' },
-    { a: 4.5,  b: 9.2,  t: 'ADIM 2 / 5 · A BLOK DİLME & 2 SETUP KONTROLÜ',
-      d: 'Reçete ve stok onayı geçince ana rulo 4 alt partiye dilinir; her dilime bağımsız yarı mamul barkodu basılır.' },
-    { a: 9.2,  b: 15.4, t: 'ADIM 3 / 5 · 4 KOLLU PARALEL ÜRETİM & TARTIM',
-      d: 'C Blok Pres · D Blok Boy Kesim · C Blok Toroid Sarım · A Blok Unicore hatlarında eşzamanlı üretim ve terazi doğrulaması.' },
-    { a: 15.4, b: 19.5, t: 'ADIM 4 / 5 · PALETLEME & LAZER DOĞRULAMA',
-      d: '4 hattın çıktıları tek palette birleşir, lazerle kontrol edilir ve ortak nihai parti numarası (TEMA-PRT-2026-88) alır.' },
-    { a: 19.5, b: 28.0, t: 'ADIM 5 / 5 · ÇIKIŞ KALİTE & SEVKİYAT',
+    { a: 0,    b: 3.5,  p: 0, t: 'ADIM 1 / 7 · ERP PLANLAMA & RULO GELİŞİ',
+      d: 'ERP’de WO-DIL-1048 iş emri açılır; sahaya gelen rulo el terminali barkod kontrol noktasına yanaşır.' },
+    { a: 3.5,  b: 8.0,  p: 1, t: 'ADIM 2A / 7 · ANA RULO OKUMA ➔ UYUMSUZ RULO İADESİ',
+      d: 'El terminali barkodu okur; ERP iş emri – rulo eşleşmesini reddedince hat kilitlenir, uyumsuz rulo değiştirilir.' },
+    { a: 8.0,  b: 12.2, p: 1, t: 'ADIM 2B / 7 · DOĞRU RULO OKUMA ➔ ERP TEYİT ONAYI',
+      d: 'Yeni rulonun (ANA-784512) barkodu okutulur; ERP eşleşme teyidi gelince kilit açılır ve dilmeye girer.' },
+    { a: 12.2, b: 17.6, p: 2, t: 'ADIM 3 / 7 · A BLOK DİLME & YARI MAMUL BARKODLAMA',
+      d: 'Onaylı 24,8 T ana rulo 4 dilime ayrılır; her dilinmiş ruloya kendi tekil barkodu (DIL-01 .. DIL-04) basılır.' },
+    { a: 17.6, b: 25.6, p: 3, t: 'ADIM 4 / 7 · DİLİNMİŞ RULO – İŞ EMRİ BARKOD TEYİDİ',
+      d: '4 hatta gelen dilim barkodları iş emirleriyle kontrol edilir; uyumsuz dilim kilitlenip doğru hatla takas edilir.' },
+    { a: 25.6, b: 31.2, p: 3, t: 'ADIM 5 / 7 · İŞ EMRİ ONAYLI 4 KOLLU ÜRETİM & TARTIM',
+      d: 'C Blok Pres · D Blok Boy Kesim · C Blok Toroid Sarım · A Blok Unicore hatlarında eşzamanlı üretim.' },
+    { a: 31.2, b: 35.5, p: 4, t: 'ADIM 6 / 7 · PALETLEME & LAZER DOĞRULAMA',
+      d: '4 hattın çıktıları tek palette birleşir ve ortak nihai parti numarası (TEMA-PRT-2026-88) alır.' },
+    { a: 35.5, b: 44.0, p: 5, t: 'ADIM 7 / 7 · ÇIKIŞ KALİTE & SEVKİYAT',
       d: 'Palet tıra yüklenir, ERP üzerinden otomatik irsaliye (IRS-2026-9042) kesilir ve sevkiyat tırı yola çıkar.' },
   ];
 
@@ -308,9 +315,10 @@
       }
       let idx = CAPTIONS.findIndex(c => sec >= c.a && sec < c.b);
       if (idx < 0) idx = CAPTIONS.length - 1;
+      const pIdx = CAPTIONS[idx].p;
       pills.forEach((p, i) => {
-        p.classList.toggle('active', i === idx);
-        p.classList.toggle('done', i < idx);
+        p.classList.toggle('active', i === pIdx);
+        p.classList.toggle('done', i < pIdx);
       });
       subTitle.textContent = CAPTIONS[idx].t;
       subDesc.textContent = CAPTIONS[idx].d;

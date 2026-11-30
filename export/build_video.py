@@ -114,11 +114,11 @@ async def capture_stage_frames():
                         "expression": "window.renderStage('flow', 0, 0)",
                     }); mid += 1
 
-                # 1) İZOMETRİK AKIŞ: 21 sn (504 kare) boyunca 0 -> 28 sn
-                n_flow = 21 * FPS
+                # 1) İZOMETRİK AKIŞ: 26 sn (624 kare) boyunca 0 -> 44 sn
+                n_flow = 26 * FPS
                 print(f"İzometrik akış yakalanıyor ({n_flow} kare)...")
                 for i in range(n_flow):
-                    sim_t = (i / (n_flow - 1)) * 27.6
+                    sim_t = (i / (n_flow - 1)) * 43.6
                     prog = 0.06 + 0.58 * (i / n_flow)
                     await cdp_call(ws, mid, "Runtime.evaluate", {
                         "expression": f"window.renderStage('flow', {sim_t:.4f}, {prog:.4f})",

@@ -30,7 +30,7 @@ PDF_PATH = OUT / "Tema_Metal_LinkedIn_Carousel.pdf"
 # (çıktı adı, slayt id, ek URL parametresi, genişlik, yükseklik)
 SLIDES = [
     ("s0", "s0", "", 1920, 1080),
-    ("s2", "s2", "&freeze=12", 1920, 1080),   # akış 12. saniyede: 4 kollu üretim
+    ("s2", "s2", "&freeze=28.0", 1920, 1080),   # akış 28.0. saniyede: iş emri onaylı 4 kollu üretim
     ("s7", "s7", "", 1920, 1080),
 ]
 PAGE_COUNT = 9
