@@ -3523,9 +3523,17 @@ html.fonts-loading .counter {
   color: #38bdf8;
 }
 
-.cems-green .cems-val { color: #34d399; }
-.cems-purple .cems-val { color: #c084fc; }
-.cems-gold .cems-val { color: #fbbf24; }
+.cems-green .cems-val {
+  color: #34d399;
+}
+
+.cems-purple .cems-val {
+  color: #c084fc;
+}
+
+.cems-gold .cems-val {
+  color: #fbbf24;
+}
 
 .cems-val small {
   font-size: 0.68em;
@@ -4262,6 +4270,7 @@ body>svg {
   background: var(--c-card2);
   border-radius: 2px;
 }
+
 /* ── EXPORT MODU (LinkedIn carousel ekran görüntüleri için) ── */
 body.export-mode .nav-dots,
 body.export-mode .arr,
@@ -4284,56 +4293,199 @@ body.export-mode *::after {
   .slide {
     padding: 10px clamp(26px, 3.4vw, 56px);
   }
+
   .cover-inner,
   .closing-inner {
     gap: 11px;
   }
+
   .clogo,
   .cl-logo {
     height: 58px;
   }
+
   .ct-line1 {
     font-size: clamp(50px, 5.8vw, 80px);
   }
+
   .ct-line2 {
     font-size: clamp(21px, 2.1vw, 30px);
   }
+
   .mc {
     padding: 11px 14px;
     gap: 3px;
   }
+
   .mc-num {
     font-size: clamp(1.75rem, 2.1vw, 2.3rem);
   }
+
   .cockpit-screen-img {
     max-height: 43vh;
   }
+
   .glass-info-card {
     padding: 8px 14px;
     gap: 2px;
   }
+
   .croi-card {
     padding: 11px 14px;
     min-height: 104px;
   }
+
   .powered-img {
     height: 62px;
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   STOPO — TAM EKRAN 60FPS ANİMASYONLU MİMARİ & ENERJİ TOPOLOJİSİ SAHNESİ
+═══════════════════════════════════════════════════════════════════════════ */
+.s-topo-slide {
+  gap: clamp(6px, 0.9vh, 10px);
+}
+
+.topo-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.topo-view-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(6, 13, 27, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.52);
+}
+
+.topo-vtab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--c-text3);
+  font-family: var(--font-display);
+  font-size: clamp(12.5px, 0.94vw, 14.5px);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s var(--ease);
+  white-space: nowrap;
+}
+
+.topo-vtab svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.topo-vtab:hover {
+  color: #fff;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.topo-vtab.active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.52), rgba(16, 185, 129, 0.28));
+  border-color: rgba(0, 242, 254, 0.72);
+  box-shadow: 0 0 22px rgba(0, 242, 254, 0.28);
+}
+
+.topo-sim-shell {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 75% 65% at 50% 45%, #0b1e39 0%, #040915 82%);
+  border: 1.5px solid rgba(56, 189, 248, 0.34);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.68), inset 0 0 40px rgba(14, 165, 233, 0.08);
+}
+
+.topo-sim-svg {
+  width: 100%;
+  height: 100%;
+  display: none;
+  user-select: none;
+}
+
+.topo-sim-svg.active {
+  display: block;
+  animation: topoStageReveal 0.42s var(--ease-spring);
+}
+
+@keyframes topoStageReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.topo-sim-svg text {
+  font-family: var(--font-sans);
+}
+
+.topo-sim-svg .tf-display {
+  font-family: var(--font-display);
+}
+
+.topo-sim-svg .tf-mono {
+  font-family: var(--font-tech);
+}
+
+.topo-bay-hit {
+  cursor: pointer;
+}
+
 /* ── MOBİL DİKEY EKRAN İPUCU (Canlı demo paylaşımları için) ── */
-.rotate-hint { display: none; }
+.rotate-hint {
+  display: none;
+}
+
 @media (max-width: 900px) and (orientation: portrait) {
   body:not(.export-mode):not(.rotate-dismissed) .rotate-hint {
-    position: fixed; left: 12px; right: 12px; bottom: 14px; z-index: 9999;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 12px 16px; border-radius: 14px;
-    background: rgba(13, 22, 41, 0.95); border: 1px solid rgba(56, 189, 248, 0.5);
-    color: #e2e8f0; font-size: 13px; font-weight: 600;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65); backdrop-filter: blur(12px);
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(13, 22, 41, 0.95);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(12px);
   }
+
   .rotate-hint button {
-    background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.5);
-    color: #fff; font-weight: 700; font-size: 12px; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+    background: rgba(56, 189, 248, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
   }
 }

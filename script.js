@@ -23,8 +23,11 @@ function go(to, dir = 'next') {
   if (old && old.id === 's2') {
     const isoIframe = document.getElementById('isoEmbedIframe');
     if (isoIframe && isoIframe.contentWindow) {
-      try { isoIframe.contentWindow.postMessage({ type: 'SLIDE_INACTIVE' }, '*'); } catch (e) {}
+      try { isoIframe.contentWindow.postMessage({ type: 'SLIDE_INACTIVE' }, '*'); } catch (e) { }
     }
+  }
+  if (old && old.id === 'sTopo' && typeof window.setTopologyActive === 'function') {
+    window.setTopologyActive(false);
   }
 
   cur = to;
@@ -77,6 +80,8 @@ function onEnter(idx) {
     animateCounters('#s0');
   } else if (id === 's1') {
     animateMetricCards();
+  } else if (id === 'sTopo') {
+    animateTopologySlide();
   } else if (id === 's2') {
     animateFlowDiagramV2();
   } else if (id === 's3') {
@@ -155,6 +160,13 @@ function animateMetricCards() {
   });
 }
 
+/* ─── SYSTEM & ENERGY TOPOLOGY (STOPO) ──────────────── */
+function animateTopologySlide() {
+  if (typeof window.setTopologyActive === 'function') {
+    window.setTopologyActive(true);
+  }
+}
+
 /* ─── ISOMETRIC FACTORY FLOW LOOP (S2) ──────────────── */
 let isoS2Running = false;
 let isoS2StartTime = 0;
@@ -190,7 +202,7 @@ function animateFlowDiagramV2() {
     try {
       // Focus or reset if supported
       iframe.contentWindow.postMessage({ type: 'SLIDE_ACTIVE' }, '*');
-    } catch (e) {}
+    } catch (e) { }
   }
 }
 
