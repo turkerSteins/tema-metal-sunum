@@ -3990,30 +3990,92 @@ html.fonts-loading .counter {
   opacity: 1;
 }
 
-.croi-num {
-  font-family: var(--font-display);
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(36px, 2.7vw, 46px);
-  font-weight: 900;
+.croi-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.croi-icon-wrap {
+  width: clamp(42px, 3.1vw, 50px);
+  height: clamp(42px, 3.1vw, 50px);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 242, 254, 0.12);
+  border: 1px solid rgba(0, 242, 254, 0.42);
   color: var(--c-cyan);
-  text-shadow: 0 0 18px rgba(0, 242, 254, 0.55);
-  line-height: 1;
-  margin-bottom: 2px;
+  box-shadow: 0 0 20px rgba(0, 242, 254, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-.croi-card:nth-child(2) .croi-num {
+.croi-icon-wrap svg {
+  width: clamp(20px, 1.5vw, 24px);
+  height: clamp(20px, 1.5vw, 24px);
+}
+
+.croi-pill {
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 0.68vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 242, 254, 0.1);
+  border: 1px solid rgba(0, 242, 254, 0.28);
+  color: #67e8f9;
+}
+
+.croi-blue .croi-icon-wrap {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.44);
   color: #38bdf8;
-  text-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.croi-blue .croi-pill {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
 }
 
-.croi-card:nth-child(3) .croi-num {
+.croi-emerald .croi-icon-wrap {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.44);
   color: #10b981;
-  text-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.croi-emerald .croi-pill {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #6ee7b7;
+}
+.croi-emerald::before {
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.7), transparent);
+}
+.croi-emerald:hover {
+  border-color: #10b981;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 28px rgba(16, 185, 129, 0.28);
 }
 
-.croi-card:nth-child(4) .croi-num {
+.croi-amber .croi-icon-wrap {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.44);
   color: #f59e0b;
-  text-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.croi-amber .croi-pill {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: #fcd34d;
+}
+.croi-amber::before {
+  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.7), transparent);
+}
+.croi-amber:hover {
+  border-color: #f59e0b;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 28px rgba(245, 158, 11, 0.28);
 }
 
 .croi-lbl {
