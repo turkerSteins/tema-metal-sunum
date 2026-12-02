@@ -369,12 +369,21 @@
           <div class="flow-header-right" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <button id="fullscreenToggleBtn" class="flow-iso-launch-btn" style="cursor:pointer;"
               title="Tam Ekran Modunu Aç/Kapat (F10 / F11)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#71dbc9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#71dbc9" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3">
+                </path>
+              </svg>
               <span>Tam Ekran (F10)</span>
             </button>
             <a href="izometrik_akis.html" target="_blank" class="flow-iso-launch-btn"
               title="İzometrik Akış Simülasyonunu Bağımsız Sekmede Aç">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#71dbc9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#71dbc9" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
               <span>Ayrı Pencere</span>
             </a>
             <div class="flow-header-badge">
@@ -872,12 +881,14 @@
       <div class="hero-hud-strip">
         <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>56 / 56 Hat:</strong> Çevrimiçi PLC Ağı
         </div>
-        <div class="hhs-card"><span class="hhs-dot dot-cyan"></span> <strong>BEDAŞ API:</strong> Ana Tüketim İzleme</div>
+        <div class="hhs-card"><span class="hhs-dot dot-cyan"></span> <strong>BEDAŞ API:</strong> Ana Tüketim İzleme
+        </div>
         <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>6 İnverter GES:</strong> Modbus TCP Canlı
         </div>
         <div class="hhs-card"><span class="hhs-dot dot-gold"></span> <strong>WhatsApp Bakım:</strong> Anlık Bildirim
         </div>
-        <div class="hhs-card"><span class="hhs-dot dot-cyan"></span> <strong>Canlı OEE:</strong> Vardiya &amp; Hat Takibi</div>
+        <div class="hhs-card"><span class="hhs-dot dot-cyan"></span> <strong>Canlı OEE:</strong> Vardiya &amp; Hat
+          Takibi</div>
       </div>
 
       <div class="twin-grid-container">
@@ -964,7 +975,7 @@
               </div>
               <div class="gic-main-stat" style="color:#34d399;text-shadow:0 0 14px rgba(52,211,153,0.45);">ANLIK</div>
             </div>
-            <p class="gic-desc">Operatör el terminalinden arıza tipini seçtiği anda bildirim doğrudan bakım ekibinin
+            <p class="gic-desc">Operatör el terminalinden arıza bilgisini girdiği anda bildirim doğrudan bakım ekibinin
               WhatsApp grubuna düşer:</p>
             <div class="wa-mini-preview">
               <span class="wa-badge">CANLI MESAJ</span>
@@ -983,15 +994,15 @@
                 </svg>
               </div>
               <div class="gic-title-group">
-                <span class="gic-tag" style="color:#fbbf24;">KÖK NEDEN · PARETO ANALİTİĞİ</span>
-                <h4 class="gic-title">Kronik Arıza &amp; Kalıp Performans Takibi</h4>
+                <span class="gic-tag" style="color:#fbbf24;">KÖK NEDEN </span>
+                <h4 class="gic-title">Kronik Duruş &amp; Bakım Performans Takibi </h4>
               </div>
-              <div class="gic-main-stat">PARETO</div>
+              <div class="gic-main-stat">GÖRÜNÜRLÜK</div>
             </div>
-            <p class="gic-desc">Sahada bakımcı arama kaybı ortadan kalkar; tüm duruşlar Pareto grafikleriyle kök
+            <p class="gic-desc">Sahada bakımcı arama kaybı ortadan kalkar; tüm duruşlar grafiklerle kök
               nedenine göre raporlanır.</p>
             <ul class="gic-list">
-              <li><span class="gchk">✓</span> <strong>MTTR / MTBF</strong> ve kalıp bazlı kronik duruş analizi</li>
+              <li><span class="gchk">✓</span> <strong>MTTR / MTBF / MTTA</strong> ve kronik duruş analizi</li>
             </ul>
           </div>
 
@@ -1068,7 +1079,7 @@
                 <span class="cems-lbl">BASINÇLI HAVA AĞI</span>
                 <span class="cems-val">A · C · D <small>Blok</small></span>
               </div>
-              <p>Debimetre ile basınç düşüşü ve mesai dışı kaçak tespiti</p>
+              <p>VA-525 anlık tespit</p>
             </div>
           </div>
         </div>
@@ -1097,9 +1108,8 @@
             <ul class="gic-list">
               <li><span class="gchk">✓</span> <strong>Mikroduruşlar</strong> ve planlı/plansız arıza kök neden analitiği
               </li>
-              <li><span class="gchk">✓</span> <strong>Operatör, kalıp ve vardiya</strong> bazlı verimlilik kıyaslamaları
-              </li>
-              <li><span class="gchk">✓</span> <strong>Yapay zekâ destekli</strong> darboğaz ve kapasite kaybı tespiti
+              <li><span class="gchk">✓</span> <strong>Operatör, iş emri ve vardiya</strong> bazlı verimlilik
+                kıyaslamaları
               </li>
             </ul>
           </div>
@@ -1126,9 +1136,8 @@
             <ul class="gic-list">
               <li><span class="gchk">✓</span> <strong>25 hassas terazi</strong> ile koli ve rulo bazlı net tartım onayı
               </li>
-              <li><span class="gchk">✓</span> <strong>Hedeflenen vs. gerçekleşen</strong> tonaj sapma ve gecikme
-                alarmları</li>
-              <li><span class="gchk">✓</span> <strong>Dijital vardiya karnesi</strong> ve otomatik devir özeti</li>
+              <li><span class="gchk">✓</span> <strong>Hedeflenen vs. gerçekleşen</strong> bazlı kapasite hesaplamaları
+              </li>
             </ul>
           </div>
 
@@ -1148,14 +1157,13 @@
               </div>
               <div class="gic-main-stat">312 kWh</div>
             </div>
-            <p class="gic-desc">Makine ve ürün başına harcanan elektrik ve basınçlı havanın anlık maliyetlendirilmesi
+            <p class="gic-desc">Makine ve ürün başına harcanan enerji maliyetlendirmesi
             </p>
             <ul class="gic-list">
               <li><span class="gchk">✓</span> <strong>BEDAŞ API + 6 İnverter GES</strong> mahsuplaşması ile kârlılık
               </li>
-              <li><span class="gchk">✓</span> <strong>Duruşların finansal kaybı:</strong> TL / $ bazında canlı sayaç
+              <li><span class="gchk">✓</span> <strong>Ürün bazlı</strong> kilogram başına fiyatlandırma
               </li>
-              <li><span class="gchk">✓</span> <strong>Hava kaçakları</strong> ve rölanti israfının anında tespiti</li>
             </ul>
           </div>
 
@@ -1326,7 +1334,7 @@
                 <ul class="gic-list">
                   <li><span class="gchk">✓</span> <strong>Sıfır bulut riski:</strong> Üretim, maliyet ve sipariş
                     verileri fabrika dışına çıkmaz</li>
-                  <li><span class="gchk">✓</span> <strong>Doğrudan SQL &amp; MES bağlantısı:</strong> Canlı veritabanı
+                  <li><span class="gchk">✓</span> <strong>Doğrudan SQL &amp; MES bağlantısı:</strong> Mirror veritabanı
                     üzerinde güvenli salt-okunur sorgulama</li>
                 </ul>
               </div>
@@ -1375,8 +1383,8 @@
                 <p class="gic-desc">İstenen veri tipine göre en uygun görsel veya indirilebilir rapor formatını otomatik
                   üretir</p>
                 <ul class="gic-list">
-                  <li><span class="gchk">✓</span> Binlerce satırlık sorgu sonucunu <strong>tek tıkla indirilebilir .xlsx
-                      Excel</strong> dosyasına dönüştürme</li>
+                  <li><span class="gchk">✓</span> Binlerce satırlık sorgu sonucunu <strong>tek tıkla indirilebilir
+                    </strong> dosya türüne dönüştürme</li>
                   <li><span class="gchk">✓</span> Karşılaştırmalı <strong>sütun grafikleri</strong> ve vardiya kırılımlı
                     <strong>performans tabloları</strong>
                   </li>
@@ -1677,7 +1685,8 @@
               <div class="hero-frame p2-vision-frame p2-testing-frame">
                 <div class="hf-chrome">
                   <div class="hf-dots"><span></span><span></span><span></span></div>
-                  <div class="hf-title">Toroid &amp; Unicore Nüve Kayıp-Kaçak Test Masası · Bakır Kontak Pimi &amp; Canlı Veri Çıkışı</div>
+                  <div class="hf-title">Toroid &amp; Unicore Nüve Kayıp-Kaçak Test Masası · Bakır Kontak Pimi &amp;
+                    Canlı Veri Çıkışı</div>
                   <div class="hf-status">
                     <span class="hfs-dot"></span>
                     <span>CANLI VERİ ÇIKIŞI AKTİF</span>
