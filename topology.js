@@ -98,14 +98,14 @@
   function addNarrBar(svg, pfx, x, w, badgeStr, descStr) {
     const g = el('g', { class: 'topo-card-shadow' }, svg);
     el('rect', {
-      x, y: 14, width: w, height: 44, rx: 16,
+      x, y: 12, width: w, height: 40, rx: 15,
       fill: 'rgba(5,14,28,0.94)', stroke: '#22d3ee', 'stroke-opacity': '0.6', 'stroke-width': 1.5
     }, g);
-    el('circle', { cx: x + 24, cy: 36, r: 5.5, fill: '#22d3ee' }, g);
-    txt(g, x + 40, 41, 13.5, '#22d3ee', badgeStr, { class: 'tf-mono', 'font-weight': 800, 'letter-spacing': '.06em' });
-    const sepX = x + 46 + badgeStr.length * 8.6;
-    el('line', { x1: sepX, x2: sepX, y1: 24, y2: 48, stroke: 'rgba(255,255,255,0.22)', 'stroke-width': 1.5 }, g);
-    const dNode = txt(g, sepX + 16, 41, 14, '#f1f5f9', descStr, { 'font-weight': 600 });
+    el('circle', { cx: x + 22, cy: 32, r: 5.5, fill: '#22d3ee' }, g);
+    txt(g, x + 38, 37, 13, '#22d3ee', badgeStr, { class: 'tf-mono', 'font-weight': 800, 'letter-spacing': '.06em' });
+    const sepX = x + 44 + badgeStr.length * 8.4;
+    el('line', { x1: sepX, x2: sepX, y1: 21, y2: 43, stroke: 'rgba(255,255,255,0.22)', 'stroke-width': 1.5 }, g);
+    const dNode = txt(g, sepX + 15, 37, 13.5, '#f1f5f9', descStr, { 'font-weight': 600 });
     return dNode;
   }
 
@@ -225,7 +225,7 @@
 
     isoCard(
       stageLayer, 'a', 485, 628, 350, '#f59e0b',
-      '02 · CODEBOX EDGE & OT AĞI', '1 Gbps İZOLE FİBER',
+      '02 · CODEBOX EDGE & OT AĞI', 'TCP/IP',
       'MCS CodeBox Edge + Tema Metal Endüstriyel OT Ağı', 'KÖPRÜ'
     );
 
@@ -282,10 +282,11 @@
     { code: '03C', block: 'D BLOK', name: 'BOY KESİM HATTI', mach: 'KSM-02', img: 'assets/flow/shear.png', kw: 46.8, amp: 76, pf: '0.93', spec: 11.8, col: '#10b981', iw: 146, ih: 98 },
     { code: '03D', block: 'A/C BLOK', name: 'UNICORE & SARIM', mach: 'UNC-01', img: 'assets/flow/unicore.png', kw: 28.5, amp: 47, pf: '0.96', spec: 9.4, col: '#a855f7', iw: 134, ih: 102 }
   ];
-  const LY = [176, 336, 496, 656];
+  const LY = [184, 338, 492, 646];
 
   const engAnim = {
     orbs: [],
+    pathOrbs: [],
     laneCards: [],
     selectedLane: 0,
     manualUntil: 0,
@@ -299,68 +300,104 @@
 
   {
     setupIsoStage(svgEnergy, 'e', [
-      [48, 'ŞEBEKE & GES'],
-      [445, 'AKIM TRAFOSU & ANALİZÖR'],
-      [935, '56 MAKİNEDE ÖLÇÜM'],
+      [34, 'BEDAŞ API & GES'],
+      [422, 'MAKİNE PANOSU (56×)'],
+      [930, '56 ÜRETİM MAKİNESİ'],
       [1420, 'CODEMASTER EMS']
     ]);
 
     engAnim.narrDesc = addNarrBar(
-      svgEnergy, 'e', 175, 1450,
-      '3B ENERJİ TOPOLOJİSİ',
-      'Ana Trafo & 6 İnverterli Çatı GES  ➔  3× Akım Trafosu (CT) & Dijital Analizör  ➔  56 Üretim Makinesi  ➔  CodeMaster EMS'
+      svgEnergy, 'e', 70, 1660,
+      'ENERJİ MİMARİSİ',
+      'Ana Harcama: BEDAŞ API  |  Çatı GES: 6× İnverter Doğrudan Modbus TCP  |  56 Makine: Her Makinede 3× CT & Enerji Analizörü'
     );
 
     const flowLayer = el('g', {}, svgEnergy);
     const stageLayer = el('g', {}, svgEnergy);
     const orbLayer = el('g', {}, svgEnergy);
+    const topHudLayer = el('g', {}, svgEnergy);
 
-    // 1. Power Conduits: Station 01 (Trafo & GES) -> Station 02A (3D 3-Phase CT Assembly)
-    [
-      [[325, 378], [390, 345], [415, 240], [472, 232], '#ef4444', 2, 0.38],
-      [[330, 396], [395, 365], [420, 256], [478, 248], '#f59e0b', 2, 0.38],
-      [[335, 414], [400, 385], [425, 272], [484, 264], '#38bdf8', 2, 0.38]
-    ].forEach(([p0, p1, p2, p3, col, n, spd]) => {
-      engAnim.orbs.push(...addBezierFlow(flowLayer, orbLayer, 'e', p0, p1, p2, p3, col, n, spd).orbs);
-    });
+    function addPathBus(dStr, glowCol, lineCol, orbFill, count, speed) {
+      el('path', { d: dStr, fill: 'none', stroke: glowCol, 'stroke-opacity': '0.24', 'stroke-width': 7, 'stroke-linecap': 'round' }, flowLayer);
+      const p = el('path', { d: dStr, fill: 'none', stroke: lineCol, 'stroke-opacity': '0.9', 'stroke-width': 2.5, class: 'topo-flowline' }, flowLayer);
+      for (let k = 0; k < count; k++) {
+        const og = el('g', {}, orbLayer);
+        el('circle', { r: 9.5, fill: glowCol, opacity: 0.35, filter: 'url(#eGlow)' }, og);
+        el('circle', { r: 4.5, fill: orbFill }, og);
+        engAnim.pathOrbs.push({ g: og, path: p, offset: k / count, speed });
+      }
+    }
 
-    // Secondary S1/S2 Measurement Signal: 3D CT Assembly (595, 286) -> 3D Digital Energy Analyzer (595, 396)
-    engAnim.orbs.push(...addBezierFlow(flowLayer, orbLayer, 'e', [595, 286], [595, 322], [595, 355], [595, 396], '#00f2fe', 2, 0.52).orbs);
+    // A. BEDAŞ API (Ana Harcama) -> Direct HTTPS/REST API along top corridor -> CodeMaster EMS Cockpit (NO CT / NO Trafo!)
+    addPathBus(
+      'M 356 172 C 388 78, 430 78, 520 78 L 1640 78 C 1732 78, 1748 118, 1748 356',
+      '#0ea5e9', '#38bdf8', '#e0f2fe', 4, 0.22
+    );
+    const bedasPill = el('g', { transform: 'translate(832 61)', class: 'topo-card-shadow' }, topHudLayer);
+    el('rect', { width: 492, height: 34, rx: 17, fill: 'rgba(7,34,62,0.96)', stroke: '#38bdf8', 'stroke-width': 1.8 }, bedasPill);
+    el('circle', { cx: 20, cy: 17, r: 5, fill: '#38bdf8' }, bedasPill);
+    txt(bedasPill, 34, 22, 12, '#bae6fd', 'ANA HARCAMA: BEDAŞ API  ➔  DOĞRUDAN WEB SERVİS (SAHA CT YOK)', { class: 'tf-mono', 'font-weight': 800 });
 
-    // 3-Phase Power Distribution from 3D CT Assembly (706, 248) -> 4 Parallel 3D Machine Swimlanes
+    // B. Çatı GES (6× İnverter) -> Direct Modbus TCP along bottom corridor -> CodeBox Edge (NO CT / NO Analyzer!)
+    addPathBus(
+      'M 372 684 C 404 762, 445 762, 525 762 L 1315 762 C 1368 762, 1378 292, 1474 268',
+      '#10b981', '#34d399', '#ecfdf5', 4, 0.23
+    );
+    const gesPill = el('g', { transform: 'translate(822 745)', class: 'topo-card-shadow' }, topHudLayer);
+    el('rect', { width: 502, height: 34, rx: 17, fill: 'rgba(6,48,38,0.96)', stroke: '#10b981', 'stroke-width': 1.8 }, gesPill);
+    el('circle', { cx: 20, cy: 17, r: 5, fill: '#34d399' }, gesPill);
+    txt(gesPill, 34, 22, 12, '#a7f3d0', '6× ÇATI GES İNVERTER  ➔  DOĞRUDAN MODBUS TCP (ANALİZÖRSÜZ)', { class: 'tf-mono', 'font-weight': 800 });
+
+    // C. Per-Machine Panel Zoom: 3D CT Assembly (595, 298) -> S1/S2 -> 3D Digital Energy Analyzer (595, 404)
+    engAnim.orbs.push(...addBezierFlow(flowLayer, orbLayer, 'e', [595, 298], [595, 332], [595, 364], [595, 404], '#00f2fe', 2, 0.52).orbs);
+
+    // Per-Machine Analyzer Kit coupled to all 56 Production Machines (4 Representative Swimlanes) -> Modbus to CodeBox Edge
     LANES.forEach((L, i) => {
       const y = LY[i];
-      engAnim.orbs.push(...addBezierFlow(flowLayer, orbLayer, 'e', [702, 248], [768, 248], [770, y], [826, y], L.col, 2, 0.34 + i * 0.02).orbs);
-      // Clean non-overlapping Modbus TCP routes into Station 04
-      const dst = i < 2 ? [1472, 240 + i * 28] : [1396, 460 + (i - 2) * 90];
-      const c2 = i < 2 ? [1410, 240 + i * 28] : [1365, y];
+      engAnim.orbs.push(...addBezierFlow(flowLayer, orbLayer, 'e', [688, 456], [762, 456], [768, y], [826, y], L.col, 2, 0.34 + i * 0.02).orbs);
+      const dst = i < 2 ? [1472, 224 + i * 24] : [1396, 462 + (i - 2) * 86];
+      const c2 = i < 2 ? [1412, 224 + i * 24] : [1365, y];
       engAnim.orbs.push(...addBezierFlow(flowLayer, orbLayer, 'e', [1332, y], [1372, y], c2, dst, L.col, 2, 0.36 + i * 0.02).orbs);
     });
     // Vertical Edge -> EMS Cockpit internal link
-    engAnim.orbs.push(...addBezierFlow(flowLayer, orbLayer, 'e', [1580, 316], [1580, 330], [1580, 342], [1580, 356], '#00f2fe', 1, 0.55).orbs);
+    engAnim.orbs.push(...addBezierFlow(flowLayer, orbLayer, 'e', [1580, 314], [1580, 328], [1580, 342], [1580, 356], '#00f2fe', 1, 0.55).orbs);
 
-    // ── STATION 01: 3D FACTORY SUBSTATION + 6 INVERTER ROOFTOP SOLAR GES ──
-    isoPlatform(stageLayer, 'e', 206, 434, 152, 64, '#10b981', 'Emerald', 16);
-    isoImg(stageLayer, 'assets/energy/power_ges_trafo.png', 58, 192, 296, 260);
+    // ── STATION 01A (TOP-LEFT): BEDAŞ API — FABRİKA ANA HARCAMA VERİSİ ──
+    const bedasCard = el('g', { transform: 'translate(34 104)', class: 'topo-card-shadow' }, stageLayer);
+    el('rect', { width: 326, height: 174, rx: 16, fill: 'url(#eGlass)', stroke: '#38bdf8', 'stroke-width': 2 }, bedasCard);
+    el('rect', { width: 326, height: 38, rx: 16, fill: 'rgba(14,165,233,0.22)' }, bedasCard);
+    el('circle', { cx: 304, cy: 19, r: 5.5, fill: '#38bdf8' }, bedasCard);
+    txt(bedasCard, 18, 25, 14.5, '#ffffff', '01A · BEDAŞ API ENTEGRASYONU', { class: 'tf-display', 'font-weight': 800 });
+
+    el('rect', { x: 18, y: 50, width: 290, height: 42, rx: 10, fill: '#061326', stroke: '#0284c7', 'stroke-width': 1.4 }, bedasCard);
+    txt(bedasCard, 30, 76, 11, '#7dd3fc', 'KAYNAK', { class: 'tf-mono' });
+    txt(bedasCard, 92, 77, 17.5, '#38bdf8', 'ANA HARCAMA VERİSİ', { class: 'tf-mono', 'font-weight': 900 });
+
+    txt(bedasCard, 18, 114, 12, '#cbd5e1', '• Fabrika toplam şebeke tüketimi API’den çekilir', { 'font-weight': 600 });
+    txt(bedasCard, 18, 136, 12, '#cbd5e1', '• Ana trafoda akım trafosu / saha analizörü yoktur', { 'font-weight': 600 });
+    txt(bedasCard, 18, 158, 11.5, '#7dd3fc', 'Protokol: HTTPS / REST API ➔ CodeMaster EMS', { class: 'tf-mono', 'font-weight': 700 });
+
+    // ── STATION 01B (BOTTOM-LEFT): 6× ÇATI GES İNVERTER (NO TRANSFORMER!) ──
+    isoPlatform(stageLayer, 'e', 198, 566, 138, 52, '#10b981', 'Emerald', 14);
+    isoImg(stageLayer, 'assets/energy/solar_ges_inverter.png', 108, 344, 182, 242);
 
     isoCard(
-      stageLayer, 'e', 38, 620, 336, '#10b981',
-      '01 · ANA TRAFO & ÇATI GES', '400V · 3 FAZ',
-      'BEDAŞ API + 6 GES İnverter Canlı Mahsup', 'BESLEME'
+      stageLayer, 'e', 28, 622, 344, '#10b981',
+      '01B · ÇATI GES (6× İNVERTER)', 'MODBUS TCP',
+      'CT & Analizör Yok · Doğrudan İnverterden Veri', 'ÜRETİM'
     );
 
-    // ── STATION 02: 3D 3-PHASE CURRENT TRANSFORMERS (CT) + 3D ENERGY ANALYZER ──
-    // Upper 3D Platform: 3-Phase CT Assembly (Red, Yellow, Blue cables passing through 3 CTs!)
-    isoPlatform(stageLayer, 'e', 595, 252, 146, 56, '#f59e0b', 'Amber', 14);
-    isoImg(stageLayer, 'assets/energy/ct_3phase.png', 452, 120, 286, 170);
+    // ── STATION 02: PER-MACHINE 3× CURRENT TRANSFORMERS (CT) + ENERGY ANALYZER ──
+    isoPlatform(stageLayer, 'e', 595, 268, 146, 54, '#f59e0b', 'Amber', 14);
+    isoImg(stageLayer, 'assets/energy/ct_3phase.png', 452, 138, 286, 168);
 
-    const ctPill = el('g', { transform: 'translate(458 76)', class: 'topo-card-shadow' }, stageLayer);
-    el('rect', { width: 274, height: 36, rx: 18, fill: 'url(#eGlass)', stroke: '#f59e0b', 'stroke-width': 1.8 }, ctPill);
-    txt(ctPill, 137, 23, 12, '#fde68a', '02A · 3× AKIM TRAFOSU (L1 · L2 · L3)', { 'text-anchor': 'middle', class: 'tf-mono', 'font-weight': 800 });
+    const ctPill = el('g', { transform: 'translate(442 100)', class: 'topo-card-shadow' }, stageLayer);
+    el('rect', { width: 306, height: 34, rx: 17, fill: 'url(#eGlass)', stroke: '#f59e0b', 'stroke-width': 1.8 }, ctPill);
+    txt(ctPill, 153, 22, 11.8, '#fde68a', '02A · MAKİNE PANOSU 3× AKIM TRAFOSU', { 'text-anchor': 'middle', class: 'tf-mono', 'font-weight': 800 });
 
-    // Lower 3D Platform: 3D Siemens SENTRON PAC Digital Energy Analyzer
-    isoPlatform(stageLayer, 'e', 595, 512, 128, 52, '#38bdf8', 'Cyan', 14);
-    isoImg(stageLayer, 'assets/energy/energy_analyzer.png', 504, 336, 182, 212);
+    // Lower 3D Platform: 3D Digital Energy Analyzer
+    isoPlatform(stageLayer, 'e', 595, 516, 128, 52, '#38bdf8', 'Cyan', 14);
+    isoImg(stageLayer, 'assets/energy/energy_analyzer.png', 504, 344, 182, 208);
 
     engAnim.anCard = isoCard(
       stageLayer, 'e', 425, 620, 340, '#38bdf8',
@@ -413,8 +450,8 @@
     });
 
     // ── STATION 04: 3D CODEBOX EDGE + CODEMASTER EMS ANALYTICS CARD ──
-    isoPlatform(stageLayer, 'e', 1580, 266, 146, 56, '#00f2fe', 'Cyan', 14);
-    isoImg(stageLayer, 'assets/energy/edge_gateway.png', 1472, 112, 216, 204);
+    isoPlatform(stageLayer, 'e', 1580, 270, 146, 56, '#00f2fe', 'Cyan', 14);
+    isoImg(stageLayer, 'assets/energy/edge_gateway.png', 1472, 116, 216, 204);
 
     const emsCard = el('g', { transform: 'translate(1396 356)', class: 'topo-card-shadow' }, stageLayer);
     el('rect', { width: 368, height: 392, rx: 18, fill: 'url(#eGlass)', stroke: '#00f2fe', 'stroke-width': 2 }, emsCard);
@@ -429,22 +466,22 @@
 
     // Live Factory Balance Summary Rows
     const summaryRows = [
-      ['56 Hat Anlık Tüketim', 'totalKwTxt', '642.4 kW', '#38bdf8'],
-      ['6 İnverter Çatı GES', 'gesKwTxt', '-218.6 kW', '#10b981'],
-      ['BEDAŞ Net Şebeke', 'netKwTxt', '423.8 kW', '#f59e0b']
+      ['BEDAŞ API Ana Harcama', 'netKwTxt', '642.4 kW', '#38bdf8'],
+      ['6 İnverter Çatı GES', 'gesKwTxt', '218.6 kW', '#10b981'],
+      ['56 Makine Analizör Toplamı', 'totalKwTxt', '614.2 kW', '#f59e0b']
     ];
     summaryRows.forEach(([lbl, key, initVal, col], si) => {
       const ry = 114 + si * 38;
       el('rect', { x: 22, y: ry, width: 326, height: 32, rx: 8, fill: 'rgba(4,11,22,0.8)', stroke: '#1e3a5f' }, emsCard);
-      txt(emsCard, 34, ry + 21, 12.5, '#cbd5e1', lbl, { 'font-weight': 600 });
-      engAnim[key] = txt(emsCard, 334, ry + 21, 14, col, initVal, { 'text-anchor': 'end', class: 'tf-mono', 'font-weight': 800 });
+      txt(emsCard, 34, ry + 21, 12.2, '#cbd5e1', lbl, { 'font-weight': 600 });
+      engAnim[key] = txt(emsCard, 334, ry + 21, 13.8, col, initVal, { 'text-anchor': 'end', class: 'tf-mono', 'font-weight': 800 });
     });
 
     // 3 Crisp Takeaways
     const bullets = [
-      ['İş Emri Bazlı kWh / Ton', 'Her bobin ve partinin gerçek elektrik maliyeti'],
-      ['Boşta Çalışma & Pik Uyarı', 'Duruşta açık kalan motor ve aşırı akım alarmı'],
-      ['Modbus TCP Canlı Köprü', 'Saniyelik saha verisiyle net enerji dengesi']
+      ['Ana Tüketim: BEDAŞ API', 'Saha sayacı/trafo CT olmadan doğrudan API verisi'],
+      ['Çatı GES: İnverter Modbus TCP', '6 solar inverterden doğrudan üretim telemetrisi'],
+      ['Makine Bazlı: 56× CT & Analizör', 'Her üretim makinesinin tekil kW ve kWh takibi']
     ];
     bullets.forEach(([b1, b2], bi) => {
       const by = 238 + bi * 48;
@@ -491,6 +528,18 @@
 
   function renderEnergy(sec) {
     stepOrbs(engAnim.orbs, sec);
+    engAnim.pathOrbs.forEach(o => {
+      if (!o.len && o.path && typeof o.path.getTotalLength === 'function') {
+        o.len = o.path.getTotalLength();
+      }
+      if (o.len) {
+        const u = (sec * o.speed + o.offset) % 1;
+        const pt = o.path.getPointAtLength(u * o.len);
+        o.g.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+        const op = u < 0.06 ? u / 0.06 : u > 0.94 ? (1 - u) / 0.06 : 0.96;
+        o.g.setAttribute('opacity', op.toFixed(2));
+      }
+    });
 
     if (sec > engAnim.manualUntil && sec - engAnim.lastCycleSec > 4.8) {
       engAnim.lastCycleSec = sec;
@@ -509,12 +558,12 @@
       }
     });
 
-    const totalKw = 450 + sampleSum;
+    const machKw = 420 + sampleSum;
     const gesKw = 218.6 + Math.sin(sec * 1.4) * 3.2;
-    const netKw = totalKw - gesKw;
-    engAnim.totalKwTxt.textContent = `${totalKw.toFixed(1)} kW`;
-    engAnim.gesKwTxt.textContent = `-${gesKw.toFixed(1)} kW`;
-    engAnim.netKwTxt.textContent = `${netKw.toFixed(1)} kW`;
+    const bedasKw = machKw + 38.4;
+    engAnim.totalKwTxt.textContent = `${machKw.toFixed(1)} kW`;
+    engAnim.gesKwTxt.textContent = `${gesKw.toFixed(1)} kW`;
+    engAnim.netKwTxt.textContent = `${bedasKw.toFixed(1)} kW`;
   }
 
   function loop(now) {

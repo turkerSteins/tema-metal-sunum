@@ -1194,6 +1194,7 @@
 
       function setPlaying(v) {
         playing = v;
+        if (playing) last = performance.now();
         playBtn.textContent = playing ? '⏸' : '▶';
         if (playing) hideStartOverlay();
       }
@@ -1264,7 +1265,9 @@
         }
         if (msg.type === 'SLIDE_ACTIVE') {
           t = 0;
+          last = performance.now();
           camX = STEPS[0].cam;
+          setPlaying(true);
           render(0, 1);
           return;
         }
@@ -1277,8 +1280,13 @@
           else if (msg.kind === 'flowBack' && isTop) window.location.href = 'sunum.html#s10';
         }
       }
-      const syncCh = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('ie-deck-sync') : null;
-      if (syncCh) syncCh.onmessage = e => handleSyncMsg(e.data);
+      let syncCh = null;
+      try {
+        if (typeof BroadcastChannel !== 'undefined' && location.protocol !== 'file:') {
+          syncCh = new BroadcastChannel('ie-deck-sync');
+          syncCh.onmessage = e => handleSyncMsg(e.data);
+        }
+      } catch (err) {}
       window.addEventListener('message', e => handleSyncMsg(e.data));
       window.addEventListener('storage', e => {
         if ((e.key === 'ie-deck-action' || e.key === 'ie-deck-slide') && e.newValue) {

@@ -37,7 +37,7 @@
     })();
   </script>
   <link rel="stylesheet" href="style.css?v=p2_4" />
-  <link rel="stylesheet" href="style.css?v=p2_7" />
+  <link rel="stylesheet" href="style.css?v=s2_fix" />
 </head>
 
 <body>
@@ -112,14 +112,6 @@
             fabrikanın <strong>tam entegre dijital ikizi.</strong></p>
         </div>
 
-        <!-- Hızlı Kapsam Metrik Şeridi -->
-        <div class="cover-kpi-strip">
-          <div class="ckpi-pill"><strong>56</strong><span>Endüstriyel PLC Hattı</span></div>
-          <div class="ckpi-pill"><strong>A · C · D</strong><span>3 Stratejik Üretim Bloğu</span></div>
-          <div class="ckpi-pill"><strong>25 + 25</strong><span>Terazi &amp; Barkod İstasyonu</span></div>
-          <div class="ckpi-pill"><strong>6 İnverter</strong><span>Çatı GES &amp; BEDAŞ API</span></div>
-        </div>
-
         <!-- CTA -->
         <button class="cover-cta" id="coverCta">Sunuma Başla <span>→</span></button>
       </div>
@@ -172,10 +164,8 @@
 
           <div class="mc-super-list">
             <div class="msl-item"><span class="mchk">✓</span> <strong>OPC-UA Endüstriyel Haberleşme</strong></div>
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Anlık Çevrim, Vuruş &amp; Tonaj Takibi</strong>
-            </div>
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Otomatik Duruş &amp; Arıza Kodu Algılama</strong>
-            </div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>Anlık Çevrim &amp; Tonaj Takibi</strong></div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>Otomatik Duruş Takibi</strong></div>
           </div>
 
           <div class="mc-bar">
@@ -204,10 +194,8 @@
           <p class="mc-desc">25 hassas endüstriyel terazi ve barkod okuyucu ile gramaj ve adet doğrulamalı kolileme.</p>
 
           <div class="mc-super-list">
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Birim Ağırlık &amp; Tolerans Doğrulama</strong>
-            </div>
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Otomatik 2D Karekod &amp; Lot Basımı</strong>
-            </div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>Birim Ağırlık Doğrulama</strong></div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>2D Karekod &amp; Lot Basımı</strong></div>
             <div class="msl-item"><span class="mchk">✓</span> <strong>Koli Onayında Anlık ERP Stok Kaydı</strong></div>
           </div>
 
@@ -240,9 +228,7 @@
           <div class="mc-super-list">
             <div class="msl-item"><span class="mchk">✓</span> <strong>IQC Onaysız Rulo Bloke &amp; Setup Kilidi</strong>
             </div>
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Backflush Otomatik Hammadde Düşüşü</strong></div>
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Sıfır Kâğıt &amp; Sıfır Manuel Veri
-                Girişi</strong></div>
+            <div class="msl-item"><span class="mchk">✓</span> <strong>Otomatik Hammadde Düşüşü</strong></div>
           </div>
 
           <div class="mc-bar">
@@ -272,8 +258,6 @@
             <div class="msl-item"><span class="mchk">✓</span> <strong>BEDAŞ API &amp; 56 Bağımsız Analizör</strong>
             </div>
             <div class="msl-item"><span class="mchk">✓</span> <strong>6 İnverterli Çatı GES Anlık Mahsup</strong></div>
-            <div class="msl-item"><span class="mchk">✓</span> <strong>Ürün Bazlı kWh/Ton &amp; Hava Kaçak
-                Analizi</strong></div>
           </div>
 
           <div class="mc-bar">
@@ -309,26 +293,11 @@
         <div class="bms-card bms-d">
           <div class="bms-head">
             <span class="bms-badge badge-emerald">D BLOK</span>
-            <h4>Boy Kesim, Dizim &amp; Sevkiyat</h4>
+            <h4>Boy Kesim &amp; Dizim</h4>
           </div>
-          <p>Boy kesim ve çemberli paketleme operasyonları, palet konsolidasyonu, çıkış kalite (OQC) ve otomatik
-            irsaliye.</p>
+          <p>Boy kesim, dizim ve çemberli paketleme operasyonları ile nihai parti izlenebilirliği.</p>
           <div class="bms-stats"><strong>13</strong> İstasyon · <strong>Ortak</strong> Nihai Parti İzlenebilirliği</div>
         </div>
-      </div>
-
-      <!-- Hızlı Geçiş Butonu: S1 -> S2 Canlı İzometrik Akış -->
-      <div class="flow-jump-container">
-        <button id="btnJumpToIsoFlow" class="btn-flow-jump" type="button">
-          <span class="bfj-glow"></span>
-          <span class="bfj-icon">⬡</span>
-          <span class="bfj-content">
-            <span class="bfj-title">Canlı İzometrik Üretim &amp; İzlenebilirlik Akışına Geç</span>
-            <span class="bfj-sub">ERP İş Emri ➔ Ana Rulo Barkod Teyidi ➔ Dilme &amp; Dilim Barkodlama ➔ 4 Hatta İş Emri
-              Teyitli Üretim ➔ Sevkiyat</span>
-          </span>
-          <span class="bfj-arr">➔</span>
-        </button>
       </div>
     </section>
 
@@ -419,7 +388,7 @@
 
       <!-- ═══ CANLI İZOMETRİK FABRİKA SÜREÇ SİMÜLASYONU (4 KOLLU AKIŞ & TIRA SEVKİYAT) ═══ -->
       <div class="iso-slide-container">
-        <iframe id="isoEmbedIframe" src="izometrik_akis.html?embed=1" scrolling="no"
+        <iframe id="isoEmbedIframe" src="izometrik_akis.html?embed=1&amp;v=iso2" scrolling="no"
           title="Tema Metal Uçtan Uca İzometrik Üretim ve Sevkiyat Akışı" allow="fullscreen"></iframe>
       </div>
 
@@ -1999,7 +1968,7 @@
 
   </div><!-- /deck -->
 
-  <script src="topology.js?v=p2_5"></script>
+  <script src="topology.js?v=bedas_ges2"></script>
   <script src="script.js?v=p2_5"></script>
 </body>
 
