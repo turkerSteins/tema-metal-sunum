@@ -29,6 +29,9 @@ function go(to, dir = 'next') {
   if (old && old.id === 'sTopo' && typeof window.setTopologyActive === 'function') {
     window.setTopologyActive(false);
   }
+  if (old && old.id === 'sPhase2') {
+    pausePhase2Video();
+  }
 
   cur = to;
   updateUI();
@@ -92,6 +95,8 @@ function onEnter(idx) {
     animateHeroLayout();
   } else if (id === 's6') {
     animateCockpitSlide();
+  } else if (id === 'sPhase2') {
+    animatePhase2Slide();
   } else if (id === 's7') {
     initCanvas('closingCanvas');
     animateClosingSlide();
@@ -274,6 +279,95 @@ function animateCockpitSlide() {
   cards.forEach((c, i) => {
     setTimeout(() => c.classList.add('card-visible'), 60 + i * 90);
   });
+}
+
+/* ─── PHASE 2 SLIDE (LOKAL AI & CODEVISION) ─────────── */
+const p2MainTitle = document.getElementById('p2MainTitle');
+const p2LivePill = document.getElementById('p2LivePill');
+const p2VisionVideo = document.getElementById('p2VisionVideo');
+
+function pausePhase2Video() {
+  if (p2VisionVideo && !p2VisionVideo.paused) {
+    try { p2VisionVideo.pause(); } catch (e) { }
+  }
+}
+
+function syncPhase2VideoPlayback() {
+  if (!p2VisionVideo) return;
+  const sPhase2 = document.getElementById('sPhase2');
+  const visionPanel = document.querySelector('.p2-panel[data-p2-panel="vision"]');
+  if (sPhase2?.classList.contains('active') && visionPanel?.classList.contains('active')) {
+    p2VisionVideo.play().catch(() => { });
+  } else {
+    pausePhase2Video();
+  }
+}
+
+const P2_TAB_META = {
+  'local-ai': {
+    title: 'Lokal Yapay Zekâ Asistanı (CodeMaster AI)',
+    pill: 'FAZ 2 · %100 ON-PREMISE YAPAY ZEKÂ',
+  },
+  vision: {
+    title: 'CodeVision Görüntü İşleme & Operasyonel Verimlilik',
+    pill: 'FAZ 2 · KAMERA TABANLI VERİMLİLİK',
+  },
+  robotics: {
+    title: 'Dizim İstasyonlarının Robotikleşmesi',
+    pill: 'FAZ 2 · OTONOM ROBOTİK DİZİM HÜCRESİ',
+  },
+  testing: {
+    title: 'Nüve Kayıp-Kaçak Test İstasyonu & Dış Veri Çıkışı',
+    pill: 'FAZ 2 · KAYIP-KAÇAK KONTROLÜ & VERİ ÇIKIŞI',
+  },
+};
+
+function setPhase2Tab(tabKey) {
+  const meta = P2_TAB_META[tabKey] || P2_TAB_META['local-ai'];
+  document.querySelectorAll('.p2-vtab').forEach(btn => {
+    const active = btn.dataset.p2Tab === tabKey;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  document.querySelectorAll('.p2-panel').forEach(panel => {
+    const active = panel.dataset.p2Panel === tabKey;
+    panel.classList.toggle('active', active);
+    if (active) {
+      const cards = panel.querySelectorAll('.glass-info-card');
+      cards.forEach(c => c.classList.remove('card-visible'));
+      cards.forEach((c, i) => setTimeout(() => c.classList.add('card-visible'), 50 + i * 85));
+    }
+  });
+  if (p2MainTitle) p2MainTitle.textContent = meta.title;
+  if (p2LivePill) p2LivePill.textContent = meta.pill;
+  syncPhase2VideoPlayback();
+}
+
+function setPhase2AiShot(idx) {
+  document.querySelectorAll('.p2-ai-shot').forEach(img => {
+    img.classList.toggle('active', Number(img.dataset.aiShot) === idx);
+  });
+  document.querySelectorAll('.p2-shot-btn').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.aiIdx) === idx);
+  });
+}
+
+document.querySelectorAll('.p2-vtab').forEach(btn => {
+  btn.addEventListener('click', () => setPhase2Tab(btn.dataset.p2Tab));
+});
+
+document.querySelectorAll('.p2-shot-btn').forEach(btn => {
+  btn.addEventListener('click', () => setPhase2AiShot(Number(btn.dataset.aiIdx)));
+});
+
+function animatePhase2Slide() {
+  const activePanel = document.querySelector('#sPhase2 .p2-panel.active');
+  if (activePanel) {
+    const cards = activePanel.querySelectorAll('.glass-info-card');
+    cards.forEach(c => c.classList.remove('card-visible'));
+    cards.forEach((c, i) => setTimeout(() => c.classList.add('card-visible'), 60 + i * 90));
+  }
+  syncPhase2VideoPlayback();
 }
 
 /* ─── CLOSING SLIDE ANIMATION (S7) ───────────────────── */
@@ -477,6 +571,9 @@ if (exportParams.has('export')) {
 }
 
 const initialHash = window.location.hash.replace('#', '');
+if (exportParams.has('phase2') && P2_TAB_META[exportParams.get('phase2')]) {
+  setPhase2Tab(exportParams.get('phase2'));
+}
 if (initialHash) {
   const hashIdx = slides.findIndex(s => s.id === initialHash);
   if (hashIdx >= 0) {

@@ -242,7 +242,7 @@
     isoCard(
       stageLayer, 'a', 915, 628, 360, '#10b981',
       '03 · LOKAL SQL & WEB SUNUCU', '%100 ON-PREMISE',
-      'CodeMaster 7/24 DAQ + Tema Metal Lokal Sunucular', 'GÜVENLİK'
+      'Tema Metal Lokal Sunucular, MSSQL', 'GÜVENLİK'
     );
 
     // ── ZONE 04: CODEMASTER MES / EMS MULTI-DEVICE SHOWCASE ──
@@ -269,7 +269,7 @@
     isoCard(
       z4, 'a', 1368, 628, 388, '#00f2fe',
       '04 · CODEMASTER MES & EMS', 'WEB · TABLET · MOBİL',
-      '3D Dijital İkiz · OEE · Lot Kilidi · Enerji & GES', 'PLATFORM'
+      'OEE · Enerji & GES', 'PLATFORM'
     );
   }
 

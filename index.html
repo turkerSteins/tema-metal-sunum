@@ -36,7 +36,8 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=3d5" />
+  <link rel="stylesheet" href="style.css?v=p2_4" />
+  <link rel="stylesheet" href="style.css?v=p2_7" />
 </head>
 
 <body>
@@ -51,6 +52,7 @@
     <button class="ndot slide-hidden" data-slide="4" title="Enerji Yönetimi"></button>
     <button class="ndot" data-slide="5" title="Fabrika Dijital İkizi"></button>
     <button class="ndot" data-slide="6" title="Yönetim Kokpiti"></button>
+    <button class="ndot" data-slide="phase2" title="Faz 2 · Yapay Zekâ, Robotik &amp; Test Otomasyonu"></button>
     <button class="ndot" data-slide="7" title="Teşekkür"></button>
   </nav>
 
@@ -59,7 +61,7 @@
   <button class="arr arr-next" id="nextBtn" aria-label="Sonraki Slayt">&#8250;</button>
 
   <!-- ── COUNTER ── -->
-  <div class="counter" id="counter">1 / 7</div>
+  <div class="counter" id="counter">1 / 8</div>
 
   <!-- ══════════════════════════════════════════════════════
      SLIDES DECK
@@ -374,8 +376,10 @@
 
       <!-- ═══ TAM EKRAN 60FPS ANİMASYONLU TOPOLOJİ SAHNESİ ═══ -->
       <div class="topo-sim-shell">
-        <svg id="topoSvgArch" class="topo-sim-svg active" viewBox="0 0 1800 840" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"></svg>
-        <svg id="topoSvgEnergy" class="topo-sim-svg" viewBox="0 0 1800 840" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"></svg>
+        <svg id="topoSvgArch" class="topo-sim-svg active" viewBox="0 0 1800 840" preserveAspectRatio="xMidYMid meet"
+          xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"></svg>
+        <svg id="topoSvgEnergy" class="topo-sim-svg" viewBox="0 0 1800 840" preserveAspectRatio="xMidYMid meet"
+          xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"></svg>
       </div>
     </section>
 
@@ -1231,6 +1235,636 @@
     </section>
 
     <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     SPHASE2 — FAZ 2 · LOKAL YAPAY ZEKÂ & GÖRÜNTÜ İŞLEME VİZYONU
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+    <section class="slide s-dark s-phase2-slide" id="sPhase2">
+      <div class="slide-bg-orb orb-tl"></div>
+      <div class="slide-bg-orb orb-br"></div>
+
+      <header class="sh sh-compact">
+        <div class="sh-row">
+          <div>
+            <span class="stag">07 · Faz 2 · Gelecek Vizyonu &amp; İleri Otomasyon</span>
+            <h2 class="stitle stitle-sm" id="p2MainTitle">Lokal Yapay Zekâ Asistanı (CodeMaster AI)</h2>
+          </div>
+
+          <div class="topo-header-controls">
+            <div class="topo-view-tabs p2-view-tabs" role="tablist" aria-label="Faz 2 Modülleri">
+              <button type="button" class="topo-vtab p2-vtab active" data-p2-tab="local-ai" role="tab"
+                aria-selected="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                </svg>
+                <span>1 · Lokal Yapay Zekâ</span>
+              </button>
+              <button type="button" class="topo-vtab p2-vtab" data-p2-tab="vision" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>2 · Görüntü İşleme</span>
+              </button>
+              <button type="button" class="topo-vtab p2-vtab" data-p2-tab="robotics" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 8V4H8"></path>
+                  <rect x="4" y="8" width="16" height="12" rx="2"></rect>
+                  <path d="M2 14h2M20 14h2M9 13v2M15 13v2"></path>
+                </svg>
+                <span>3 · Robotik Dizim</span>
+              </button>
+              <button type="button" class="topo-vtab p2-vtab" data-p2-tab="testing" role="tab" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                <span>4 · Kayıp-Kaçak Test Otomasyonu</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="p2-stage-shell">
+
+        <!-- ═══ PANEL 1: LOKAL YAPAY ZEKÂ ASİSTANI (CODEMASTER AI) ═══ -->
+        <div class="p2-panel active" data-p2-panel="local-ai">
+          <div class="p2-grid">
+
+            <!-- Sol: CodeMaster AI Ekran Gösterimi + 3 Senaryo Seçici -->
+            <div class="p2-media-col">
+              <div class="hero-frame p2-ai-frame">
+                <div class="hf-chrome">
+                  <div class="hf-dots"><span></span><span></span><span></span></div>
+                  <div class="hf-title">CodeMaster® AI · Local Agent @ 8000 — Fabrika İçi Doğal Dil Veri Asistanı</div>
+                  <div class="hf-status p2-status-violet">
+                    <span class="hfs-dot"></span>
+                    <span>İNTERNETE KAPALI · LOKAL SUNUCU</span>
+                  </div>
+                </div>
+
+                <div class="p2-ai-viewport">
+                  <img src="assets/phase2/CodeMaster_AI-1.jpeg" alt="CodeMaster AI Doğal Dilde Excel Çıktısı"
+                    class="p2-ai-shot active" data-ai-shot="0" />
+                  <img src="assets/phase2/CodeMaster_AI_2.jpeg" alt="CodeMaster AI Bakım Süresi Grafik Analizi"
+                    class="p2-ai-shot" data-ai-shot="1" />
+                  <img src="assets/phase2/CodeMaster_AI_3.jpeg" alt="CodeMaster AI Vardiya OEE Tablosu"
+                    class="p2-ai-shot" data-ai-shot="2" />
+                </div>
+              </div>
+
+              <!-- 3 Gerçek Senaryo Sekmesi -->
+              <div class="p2-ai-thumbs" role="tablist" aria-label="Lokal Yapay Zekâ Örnek Sorguları">
+                <button type="button" class="p2-shot-btn active" data-ai-idx="0">
+                  <span class="p2-shot-num">SENARYO 01 · EXCEL İHRACI</span>
+                  <strong>OEE &lt; 60 Kayıtlarını Excel'e Aktar</strong>
+                  <small>2.648 satırlık üretim kaydını tek komutla indirilebilir Excel olarak hazırlar</small>
+                </button>
+                <button type="button" class="p2-shot-btn" data-ai-idx="1">
+                  <span class="p2-shot-num">SENARYO 02 · GRAFİK ANALİZİ</span>
+                  <strong>En Yüksek Bakım Süreli 5 Makine</strong>
+                  <small>Bakım taleplerini tarayıp ortalama müdahale süresi grafiğini anında çizer</small>
+                </button>
+                <button type="button" class="p2-shot-btn" data-ai-idx="2">
+                  <span class="p2-shot-num">SENARYO 03 · VARDİYA TABLOSU</span>
+                  <strong>İstasyon &amp; Vardiya Bazlı OEE Sorgusu</strong>
+                  <small>Seçilen ay ve istasyon için tüm vardiyaların OEE kırılım tablosunu listeler</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sağ: Lokal Yapay Zekâ Mimari & Kazanım Kartları -->
+            <div class="p2-cards-col">
+              <div class="glass-info-card p2-card" data-delay="0">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap p2-icon-violet">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">VERİ GÜVENLİĞİ · ON-PREMISE LLM</span>
+                    <h4 class="gic-title">%100 Lokal &amp; Kapalı Devre Yapay Zekâ</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">Tema Metal'in kendi sunucu altyapısında çalışan, dış internete kapalı kurumsal yapay
+                  zekâ motoru</p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> <strong>Sıfır bulut riski:</strong> Üretim, maliyet ve sipariş
+                    verileri fabrika dışına çıkmaz</li>
+                  <li><span class="gchk">✓</span> <strong>Doğrudan SQL &amp; MES bağlantısı:</strong> Canlı veritabanı
+                    üzerinde güvenli salt-okunur sorgulama</li>
+                </ul>
+              </div>
+
+              <div class="glass-info-card p2-card" data-delay="1">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap gic-icon-cyan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">DOĞAL DİL · TÜRKÇE SORGULAMA</span>
+                    <h4 class="gic-title">Rapor Aramak Yerine Soru Sorun</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">Karmaşık filtreler veya SQL bilgisi gerektirmeden günlük Türkçe cümlelerle anlık
+                  veri analizi</p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> <strong>Üretim, kalite, bakım ve enerji</strong> verilerini tek sohbet
+                    ekranından sorgulama</li>
+                  <li><span class="gchk">✓</span> Yöneticiler ve mühendisler için <strong>saniyeler içinde karar
+                      destek</strong> çıktısı</li>
+                </ul>
+              </div>
+
+              <div class="glass-info-card p2-card" data-delay="2">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap gic-icon-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="8" y1="13" x2="16" y2="13"></line>
+                      <line x1="8" y1="17" x2="16" y2="17"></line>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">OTOMATİK ÇIKTI · EXCEL &amp; GÖRSELLEŞTİRME</span>
+                    <h4 class="gic-title">Tek Komutla Excel, Tablo &amp; Grafik</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">İstenen veri tipine göre en uygun görsel veya indirilebilir rapor formatını otomatik
+                  üretir</p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> Binlerce satırlık sorgu sonucunu <strong>tek tıkla indirilebilir .xlsx
+                      Excel</strong> dosyasına dönüştürme</li>
+                  <li><span class="gchk">✓</span> Karşılaştırmalı <strong>sütun grafikleri</strong> ve vardiya kırılımlı
+                    <strong>performans tabloları</strong>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═══ PANEL 2: GÖRÜNTÜ İŞLEME İLE OPERASYONEL VERİMLİLİK (CODEVISION) ═══ -->
+        <div class="p2-panel" data-p2-panel="vision">
+          <div class="p2-grid">
+
+            <!-- Sol: CodeVision Canlı Saha Videosu + İstasyon Telemetri Barı -->
+            <div class="p2-media-col">
+              <div class="hero-frame neon-glow-cyan p2-vision-frame">
+                <div class="hf-chrome">
+                  <div class="hf-dots"><span></span><span></span><span></span></div>
+                  <div class="hf-title">CodeVision® AI · Kamera 60 — A Blok Dizim Köşe Genel · Operasyonel Verimlilik
+                    Analizi</div>
+                  <div class="hf-status">
+                    <span class="hfs-dot"></span>
+                    <span>CANLI GÖRÜNTÜ İŞLEME</span>
+                  </div>
+                </div>
+
+                <div class="p2-video-viewport">
+                  <video id="p2VisionVideo" class="p2-vision-video" src="assets/phase2/CodeVision.mp4" muted loop
+                    playsinline preload="metadata"></video>
+                </div>
+              </div>
+
+              <div class="p2-vision-strip">
+                <div class="cems-tile cems-green">
+                  <div class="cems-top">
+                    <span class="cems-lbl">SANAL BÖLGE (ROI)</span>
+                    <span class="cems-val">Masa 1 · 2</span>
+                  </div>
+                  <p>Her dizim ve montaj masası için bağımsız çalışma alanı tanımı</p>
+                </div>
+                <div class="cems-tile">
+                  <div class="cems-top">
+                    <span class="cems-lbl">DURUM TESPİTİ</span>
+                    <span class="cems-val">Aktif / Bekleme</span>
+                  </div>
+                  <p>Operatör varlığı ve fiili çalışma hareketinin anlık ayrıştırılması</p>
+                </div>
+                <div class="cems-tile cems-purple">
+                  <div class="cems-top">
+                    <span class="cems-lbl">MES ENTEGRASYONU</span>
+                    <span class="cems-val">Canlı Skor</span>
+                  </div>
+                  <p>İstasyon bazlı net çalışma süresi ve kayıp zamanların otomatik kaydı</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sağ: CodeVision Görüntü İşleme Kazanım Kartları -->
+            <div class="p2-cards-col">
+              <div class="glass-info-card p2-card" data-delay="0">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap gic-icon-cyan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">MANUEL OPERASYONLAR · SAYISALLAŞTIRMA</span>
+                    <h4 class="gic-title">PLC Olmayan İstasyonlarda Verimlilik Ölçümü</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">Makine sinyali üretmeyen emek-yoğun dizim, gruplama ve montaj masalarının dijital
+                  takibi</p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> <strong>A Blok trafo çekirdek dizim</strong> masalarında gerçek
+                    zamanlı operasyonel izleme</li>
+                  <li><span class="gchk">✓</span> Manuel süreçlerdeki <strong>görünmeyen bekleme ve malzeme
+                      arama</strong> kayıplarının tespiti</li>
+                </ul>
+              </div>
+
+              <div class="glass-info-card p2-card" data-delay="1">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap gic-icon-gold">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <rect x="3" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="14" width="7" height="7"></rect>
+                      <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">AKILLI ROI · NESNE &amp; HAREKET ANALİZİ</span>
+                    <h4 class="gic-title">Masa Bazlı Aktif Çalışma Analitiği</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">Mevcut IP kamera görüntüleri üzerinden her istasyon için bağımsız çalışma / duruş
+                  ayrımı</p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> <strong>Working / Not Working</strong> durum geçişlerinin saniye
+                    bazında zaman damgalı takibi</li>
+                  <li><span class="gchk">✓</span> Vardiya ve istasyon bazında <strong>objektif operasyonel
+                      verimlilik</strong> trendleri</li>
+                </ul>
+              </div>
+
+              <div class="glass-info-card p2-card" data-delay="2">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap p2-icon-violet">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">EDGE AI · GÜVENLİ &amp; LOKAL MİMARİ</span>
+                    <h4 class="gic-title">Mevcut Kameralarla Lokal Görüntü İşleme</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">Ek sensör kablolaması gerektirmeden fabrika içi GPU sunucusu üzerinde gerçek zamanlı
+                  analiz</p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> <strong>Görüntüler dışarı aktarılmaz:</strong> Tüm model çıkarımı
+                    fabrika lokal ağında yapılır</li>
+                  <li><span class="gchk">✓</span> <strong>Kimlik tanıma içermez;</strong> yalnızca istasyon doluluk ve
+                    süreç verimliliğini raporlar</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═══ PANEL 3: DİZİM İSTASYONLARININ ROBOTİKLEŞMESİ ═══ -->
+        <div class="p2-panel" data-p2-panel="robotics">
+          <div class="p2-grid">
+
+            <!-- Sol: 3B Robotik Dizim Hücresi + Canlı HUD Katmanı -->
+            <div class="p2-media-col">
+              <div class="hero-frame p2-vision-frame p2-robotics-frame">
+                <div class="hf-chrome">
+                  <div class="hf-dots"><span></span><span></span><span></span></div>
+                  <div class="hf-title">Robotik Trafo Çekirdek Dizim Hücresi · Çift 6-Eksen Robot &amp; Lazer Step-Lap
+                    Hizalama</div>
+                  <div class="hf-status">
+                    <span class="hfs-dot"></span>
+                    <span>OTONOM DİZİM HÜCRESİ</span>
+                  </div>
+                </div>
+
+                <div class="p2-iso-stage">
+                  <img src="assets/phase2/robotic_stacking.jpg" alt="Robotik Trafo Çekirdek Dizim İstasyonu"
+                    class="p2-iso-img" />
+
+                  <!-- Köşe Canlı Telemetri HUD Etiketleri (Görseli Kapatmadan Köşe Alanlarda) -->
+                  <div class="p2-hud-chip p2-hud-tl">
+                    <span class="p2-hud-kicker"><i class="p2-dot-cyan"></i> ROBOT-01 · BESLEME KOLU</span>
+                    <strong>İndeksli Sac Magazini &amp; Vakum/Manyetik Gripper</strong>
+                  </div>
+
+                  <div class="p2-hud-chip p2-hud-tr">
+                    <span class="p2-hud-kicker"><i class="p2-dot-emerald"></i> ROBOT-02 · HASSAS DİZİM</span>
+                    <strong>Lazer Kılavuzlu Step-Lap Katman Yerleştirme</strong>
+                  </div>
+
+                  <div class="p2-hud-chip p2-hud-bl">
+                    <span class="p2-hud-kicker"><i class="p2-dot-amber"></i> İSG &amp; GÜVENLİK KAFESİ</span>
+                    <strong>Optik Işık Perdesi &amp; Sıfır Keskin Sac Teması</strong>
+                  </div>
+
+                  <div class="p2-hud-chip p2-hud-br">
+                    <span class="p2-hud-kicker"><i class="p2-dot-violet"></i> PLC ↔ CODEMASTER MES</span>
+                    <strong>Otomatik İş Emri Reçetesi &amp; Katman Sayacı</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p2-vision-strip">
+                <div class="cems-tile">
+                  <div class="cems-top">
+                    <span class="cems-lbl">6-EKSEN ÇİFT ROBOT</span>
+                    <span class="cems-val">Senkron</span>
+                  </div>
+                  <p>Sac alma ve nüve dizim kollarının eşzamanlı kesintisiz çevrimi</p>
+                </div>
+                <div class="cems-tile cems-green">
+                  <div class="cems-top">
+                    <span class="cems-lbl">HİZALAMA HASSASİYETİ</span>
+                    <span class="cems-val">Step-Lap</span>
+                  </div>
+                  <p>Optik/lazer referanslama ile milimetrik köşe ve hava aralığı kontrolü</p>
+                </div>
+                <div class="cems-tile cems-gold">
+                  <div class="cems-top">
+                    <span class="cems-lbl">REÇETE YÖNETİMİ</span>
+                    <span class="cems-val">ERP / MES</span>
+                  </div>
+                  <p>Nüve tipine göre PLC yörünge ve katman paketinin otomatik yüklenmesi</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sağ: Robotik Dizim Kazanım Kartları -->
+            <div class="p2-cards-col">
+              <div class="glass-info-card p2-card" data-delay="0">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap gic-icon-cyan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M12 8V4H8"></path>
+                      <rect x="4" y="8" width="16" height="12" rx="2"></rect>
+                      <path d="M2 14h2M20 14h2M9 13v2M15 13v2"></path>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">OTONOM ÜRETİM · STANDART ÇEVRİM</span>
+                    <h4 class="gic-title">Manuel Dizimden Otonom Robotik Hücreye</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">Emek-yoğun trafo çekirdek dizim sürecinin yüksek hızlı robot kollarıyla
+                  standartlaştırılması</p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> <strong>Lineer manyetik/vakum tutucularla</strong> ince silisli
+                    saclarda bükülmesiz taşıma</li>
+                  <li><span class="gchk">✓</span> Vardiya yorgunluğundan bağımsız <strong>sabit ve öngörülebilir çevrim
+                      süresi</strong></li>
+                </ul>
+              </div>
+
+              <div class="glass-info-card p2-card" data-delay="1">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap gic-icon-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                      <polyline points="2 17 12 22 22 17"></polyline>
+                      <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">MANYETİK KALİTE · LAZER REFERANS</span>
+                    <h4 class="gic-title">Kusursuz Step-Lap &amp; Düşük Boşta Kayıp</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">Sacların birleşim noktalarındaki üst üste binme ve hava boşluğu hatalarının ortadan
+                  kaldırılması</p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> <strong>Lazer hizalama</strong> ile köşe birleşimlerinde minimum
+                    manyetik direnç ve gürültü</li>
+                  <li><span class="gchk">✓</span> İş emri barkodu okutulduğunda <strong>otomatik nüve reçetesi ve kalıp
+                      pozisyonlama</strong></li>
+                </ul>
+              </div>
+
+              <div class="glass-info-card p2-card" data-delay="2">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap gic-icon-gold">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">İSG &amp; DİJİTAL İZLENEBİLİRLİK</span>
+                    <h4 class="gic-title">Tam İş Güvenliği &amp; Canlı Katman Telemetrisi</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">Keskin kenarlı saclarla doğrudan operatör temasını bitiren kapalı güvenlik mimarisi
+                </p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> <strong>Optik ışık bariyerleri</strong> ve güvenli hücre tasarımıyla
+                    ergonomi ve kesi risklerinin önlenmesi</li>
+                  <li><span class="gchk">✓</span> Dizilen her sac paketinin, katman adedinin ve tonajın <strong>PLC'den
+                      anlık MES'e aktarımı</strong></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═══ PANEL 4: NÜVE KAYIP-KAÇAK TEST İSTASYONU OTOMASYONU & DIŞARIYA VERİ ÇIKARMASI ═══ -->
+        <div class="p2-panel" data-p2-panel="testing">
+          <div class="p2-grid">
+
+            <!-- Sol: 3B Otomatik Kayıp-Kaçak Test İstasyonu + Canlı Dış Veri Akışı HUD -->
+            <div class="p2-media-col">
+              <div class="hero-frame p2-vision-frame p2-testing-frame">
+                <div class="hf-chrome">
+                  <div class="hf-dots"><span></span><span></span><span></span></div>
+                  <div class="hf-title">Toroid &amp; Unicore Nüve Kayıp-Kaçak Test Masası · Bakır Kontak Pimi &amp; Canlı Veri Çıkışı</div>
+                  <div class="hf-status">
+                    <span class="hfs-dot"></span>
+                    <span>CANLI VERİ ÇIKIŞI AKTİF</span>
+                  </div>
+                </div>
+
+                <div class="p2-iso-stage">
+                  <img src="assets/phase2/automated_test_station.jpg?v=p2_7"
+                    alt="Toroid ve Unicore Nüve Kayıp-Kaçak Test Masası" class="p2-iso-img" />
+
+                  <!-- Sol Üst: Barkod & Pnömatik Bakır Kontak Pimi -->
+                  <div class="p2-hud-chip p2-hud-tl">
+                    <span class="p2-hud-kicker"><i class="p2-dot-cyan"></i> GÖBEKTEN BAKIR KONTAK PİMİ</span>
+                    <strong>Toroid / Unicore Göbek Deliğinden Pnömatik Uyartım &amp; Barkod Okuma</strong>
+                  </div>
+
+                  <!-- Sağ Üst: Dışarıya Canlı Veri Çıkışı (Cihaz -> Edge -> MES / ERP / PLC) -->
+                  <div class="p2-export-stack">
+                    <div class="p2-export-header">
+                      <span class="f-pulse-dot"></span>
+                      <span>DIŞARIYA CANLI VERİ ÇIKIŞI (TCP/IP · MODBUS · OPC-UA)</span>
+                    </div>
+                    <div class="p2-export-node">
+                      <span class="p2-en-tag">MES · SQL</span>
+                      <span><strong>CodeMaster Kayıt:</strong> Nüve Kayıp (W) &amp; Kaçak Akım Değerleri</span>
+                    </div>
+                    <div class="p2-export-node">
+                      <span class="p2-en-tag p2-en-emerald">ERP · LOT</span>
+                      <span><strong>Lot Eşleşmesi:</strong> Hammadde Rulo – Kayıp Performans Bağlantısı</span>
+                    </div>
+                    <div class="p2-export-node">
+                      <span class="p2-en-tag p2-en-violet">PLC · KİLİT</span>
+                      <span><strong>Otomatik Blokaj:</strong> Limit Dışı (NOK) Nüve Ayırma &amp; Uyarı</span>
+                    </div>
+                  </div>
+
+                  <!-- Sol Alt: Otomatik OK/NOK Karar -->
+                  <div class="p2-hud-chip p2-hud-bl">
+                    <span class="p2-hud-kicker"><i class="p2-dot-emerald"></i> OTOMATİK OK / NOK AYIRMA</span>
+                    <strong>Tolerans Karşılaştırması &amp; Hatalı Nüveyi Otomatik Ayırma</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p2-vision-strip">
+                <div class="cems-tile">
+                  <div class="cems-top">
+                    <span class="cems-lbl">KAYIP-KAÇAK ÖLÇÜMÜ</span>
+                    <span class="cems-val">Kayıp · Akım</span>
+                  </div>
+                  <p>Nüvenin boşta kayıp, kaçak akım ve manyetik geçirgenlik kontrolü</p>
+                </div>
+                <div class="cems-tile cems-green">
+                  <div class="cems-top">
+                    <span class="cems-lbl">DIŞARIYA VERİ ÇIKIŞI</span>
+                    <span class="cems-val">Edge / TCP-IP</span>
+                  </div>
+                  <p>Kapalı test cihazındaki ölçüm değerlerinin dışarı alınıp SQL &amp; ERP'ye yazılması</p>
+                </div>
+                <div class="cems-tile cems-purple">
+                  <div class="cems-top">
+                    <span class="cems-lbl">KALİTE KAPISI</span>
+                    <span class="cems-val">OK / NOK Kilidi</span>
+                  </div>
+                  <p>Tolerans dışı kayıp-kaçak değerinde ürün sevkiyat barkodunun kilitlenmesi</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sağ: Kayıp-Kaçak Test Otomasyonu & Veri Çıkışı Kazanım Kartları -->
+            <div class="p2-cards-col">
+              <div class="glass-info-card p2-card" data-delay="0">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap gic-icon-cyan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">TEST OTOMASYONU · TOROID &amp; UNICORE</span>
+                    <h4 class="gic-title">Pnömatik Bakır Pimli Kayıp-Kaçak Masası</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">Toroid ve Unicore nüvelerde manuel kablo geçirme yerine göbekten inen pnömatik bakır
+                  kontak pimiyle hızlı ölçüm</p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> Barkod okutulduğunda <strong>nüve tipine ait kayıp-kaçak limitlerinin
+                      analizöre otomatik gelmesi</strong></li>
+                  <li><span class="gchk">✓</span> Ölçüm sonunda <strong>OK / NOK yönlendirme kapısıyla</strong> uygunsuz
+                    nüvenin fiziksel ve dijital ayrılması</li>
+                </ul>
+              </div>
+
+              <div class="glass-info-card p2-card" data-delay="1">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap gic-icon-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">AÇIK TELEMETRİ · DIŞARIYA VERİ ÇIKARMA</span>
+                    <h4 class="gic-title">Kapalı Test Cihazından Dışarıya Veri Çıkışı</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">Yalnızca cihaz ekranında kalıp kaybolan kayıp-kaçak ölçümlerinin CodeBox Edge ile
+                  dış sistemlere aktarılması</p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> Ölçülen <strong>kayıp (W), kaçak akım ve gerilim</strong> değerlerinin
+                    anlık olarak lokal <strong>SQL'e</strong> yazılması</li>
+                  <li><span class="gchk">✓</span> Kağıt form tutma ve <strong>sonradan manuel veri geçirme
+                      hatalarının</strong> tamamen ortadan kaldırılması</li>
+                </ul>
+              </div>
+
+              <div class="glass-info-card p2-card" data-delay="2">
+                <div class="gic-glow"></div>
+                <div class="gic-header">
+                  <div class="gic-icon-wrap p2-icon-violet">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                  </div>
+                  <div class="gic-title-group">
+                    <span class="gic-tag">KALİTE KİLİDİ · LOT KORELASYONU</span>
+                    <h4 class="gic-title">Hammadde Lot Analizi &amp; Otomatik NOK Blokajı</h4>
+                  </div>
+                </div>
+                <p class="gic-desc">Kayıp-kaçak sonuçlarının üretim ve hammadde geçmişiyle doğrudan ilişkilendirilmesi
+                </p>
+                <ul class="gic-list">
+                  <li><span class="gchk">✓</span> Hangi <strong>ana sac rulosunun (Lot)</strong> veya dizim
+                    parametresinin kayıp-kaçağı etkilediğinin izlenmesi</li>
+                  <li><span class="gchk">✓</span> Limit dışı (<strong>NOK</strong>) kayıp-kaçak değerinde sistemin
+                    sevkiyat etiketini kilitleyip uyarı vermesi</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
      S7 — TEŞEKKÜR / ROI & GELECEK VİZYONU
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
     <section class="slide s-cover s-closing" id="s7">
@@ -1268,7 +1902,8 @@
             <div class="croi-glow"></div>
             <div class="croi-top">
               <div class="croi-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                  stroke-linejoin="round">
                   <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
                   <polyline points="16 7 22 7 22 13"></polyline>
                 </svg>
@@ -1276,13 +1911,15 @@
               <span class="croi-pill">ÜRETİM VERİMLİLİĞİ</span>
             </div>
             <span class="croi-lbl">OEE &amp; Kapasite Kazanımı</span>
-            <span class="croi-sub">Darboğaz, rölanti ve mikroduruş kayıplarının anlık tespiti ve kök neden analiziyle</span>
+            <span class="croi-sub">Darboğaz, rölanti ve mikroduruş kayıplarının anlık tespiti ve kök neden
+              analiziyle</span>
           </div>
           <div class="croi-card croi-blue" data-delay="1">
             <div class="croi-glow"></div>
             <div class="croi-top">
               <div class="croi-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                  stroke-linejoin="round">
                   <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                   <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                 </svg>
@@ -1296,7 +1933,8 @@
             <div class="croi-glow"></div>
             <div class="croi-top">
               <div class="croi-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                  stroke-linejoin="round">
                   <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
                   <polyline points="2 17 12 22 22 17"></polyline>
                   <polyline points="2 12 12 17 22 12"></polyline>
@@ -1305,20 +1943,23 @@
               <span class="croi-pill">TAM İZLENEBİLİRLİK</span>
             </div>
             <span class="croi-lbl">Uçtan Uca Entegrasyon</span>
-            <span class="croi-sub">Barkod kontrolüyle saha, kalite ve ERP arasında kesintisiz ve doğrulanmış veri akışıyla</span>
+            <span class="croi-sub">Barkod kontrolüyle saha, kalite ve ERP arasında kesintisiz ve doğrulanmış veri
+              akışıyla</span>
           </div>
           <div class="croi-card croi-amber" data-delay="3">
             <div class="croi-glow"></div>
             <div class="croi-top">
               <div class="croi-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                  stroke-linejoin="round">
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                 </svg>
               </div>
               <span class="croi-pill">MALİYET ŞEFFAFLIĞI</span>
             </div>
             <span class="croi-lbl">Enerji &amp; Maliyet Kontrolü</span>
-            <span class="croi-sub">Makine bazlı akım trafosu, enerji analizörü ve GES mahsuplaşmasıyla anlık izlemeyle</span>
+            <span class="croi-sub">Makine bazlı akım trafosu, enerji analizörü ve GES mahsuplaşmasıyla anlık
+              izlemeyle</span>
           </div>
         </div>
 
@@ -1358,8 +1999,8 @@
 
   </div><!-- /deck -->
 
-  <script src="topology.js?v=3d4"></script>
-  <script src="script.js?v=3d4"></script>
+  <script src="topology.js?v=p2_5"></script>
+  <script src="script.js?v=p2_5"></script>
 </body>
 
 </html>
