@@ -84,7 +84,7 @@ html.fonts-loading .counter {
   z-index: 0;
   display: flex;
   flex-direction: column;
-  padding: clamp(14px, 2vh, 24px) clamp(28px, 3.8vw, 68px);
+  padding: clamp(14px, 2vh, 24px) clamp(82px, 4.6vw, 96px) clamp(14px, 2vh, 24px) clamp(54px, 3.4vw, 68px);
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
@@ -185,31 +185,33 @@ html.fonts-loading .counter {
   position: fixed;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid var(--c-border2);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.34);
   color: var(--c-text2);
-  font-size: 36px;
-  width: 48px;
-  height: 48px;
+  font-size: 28px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   cursor: pointer;
   z-index: 200;
   display: flex;
   align-items: center;
   justify-content: center;
+  opacity: 0.55;
   transition: all .25s var(--ease-spring);
   backdrop-filter: blur(14px);
 }
 
 .arr-prev {
-  left: 12px;
+  left: 8px;
 }
 
 .arr-next {
-  right: 44px;
+  right: 38px;
 }
 
 .arr:hover {
+  opacity: 1;
   background: var(--c-blue);
   border-color: var(--c-cyan);
   color: #fff;
@@ -1100,17 +1102,17 @@ html.fonts-loading .counter {
   line-height: 1.35;
 }
 
-.s-flow-v2 .flow-header-badge {
+.flow-header-badge {
   font-family: var(--font-tech);
-  font-size: clamp(13px, 0.85vw, 14.5px);
+  font-size: clamp(12px, 0.82vw, 13.8px);
   font-weight: 800;
   letter-spacing: .09em;
   color: #00f2fe;
   background: rgba(0, 242, 254, 0.12);
   border: 1px solid rgba(0, 242, 254, 0.45);
-  padding: 5px 16px;
+  padding: 5px 15px;
   border-radius: 20px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   box-shadow: 0 0 16px rgba(0, 242, 254, 0.2);
@@ -1288,7 +1290,7 @@ html.fonts-loading .counter {
 
 /* ─── ISOMETRIC SLIDE FLOW EMBED ───────────────────── */
 .s-flow-v2 {
-  padding: clamp(12px, 1.8vh, 20px) clamp(28px, 3.4vw, 56px) !important;
+  padding: clamp(12px, 1.8vh, 20px) clamp(82px, 4.6vw, 96px) clamp(12px, 1.8vh, 20px) clamp(54px, 3.4vw, 68px) !important;
   overflow: hidden !important;
 }
 
@@ -3318,6 +3320,16 @@ html.fonts-loading .counter {
   box-shadow: 0 0 8px #10b981;
 }
 
+.dot-cyan {
+  background: #00f2fe;
+  box-shadow: 0 0 8px #00f2fe;
+}
+
+.dot-gold {
+  background: #fbbf24;
+  box-shadow: 0 0 8px #fbbf24;
+}
+
 .dot-red {
   background: #ef4444;
   box-shadow: 0 0 8px #ef4444;
@@ -3377,7 +3389,7 @@ html.fonts-loading .counter {
    SLIDE 6 — YÖNETİM KOKPİTİ (S6)
 ══════════════════════════════════════════════════════════ */
 .s-cockpit-slide {
-  padding: clamp(14px, 1.9vh, 22px) clamp(28px, 3.6vw, 64px) !important;
+  padding: clamp(14px, 1.9vh, 22px) clamp(82px, 4.6vw, 96px) clamp(14px, 1.9vh, 22px) clamp(54px, 3.4vw, 68px) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
@@ -3436,7 +3448,7 @@ html.fonts-loading .counter {
   display: block;
 }
 
-/* Sol Alt: 4 Katmanlı 360° Enerji Kartları */
+/* Sol Alt: 4 Katmanlı Enerji & Kaynak Kartları */
 .cockpit-ems-strip {
   flex: 1;
   min-height: 0;
@@ -3450,11 +3462,11 @@ html.fonts-loading .counter {
   border: 1px solid rgba(56, 189, 248, 0.3);
   border-left: 3px solid #38bdf8;
   border-radius: 14px;
-  padding: clamp(8px, 1.1vh, 13px) clamp(12px, 1.1vw, 16px);
+  padding: clamp(10px, 1.3vh, 15px) clamp(14px, 1.25vw, 18px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 3px;
+  gap: 5px;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
 }
 
@@ -3482,7 +3494,7 @@ html.fonts-loading .counter {
 
 .cems-lbl {
   font-family: var(--font-tech);
-  font-size: clamp(10.5px, 0.72vw, 12px);
+  font-size: clamp(11.5px, 0.8vw, 13.2px);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #94a3b8;
@@ -3494,6 +3506,7 @@ html.fonts-loading .counter {
   font-size: clamp(17px, 1.25vw, 22px);
   font-weight: 800;
   color: #38bdf8;
+  white-space: nowrap;
 }
 
 .cems-green .cems-val {
@@ -3515,15 +3528,15 @@ html.fonts-loading .counter {
 }
 
 .cems-tile p {
-  font-size: clamp(11.5px, 0.78vw, 13px);
-  color: var(--c-text2);
-  line-height: 1.32;
+  font-size: clamp(12.8px, 0.88vw, 14.5px);
+  color: #cbd5e1;
+  line-height: 1.38;
 }
 
 .cockpit-cards-column {
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 1vh, 12px);
+  gap: clamp(9px, 1.1vh, 14px);
   justify-content: space-between;
   min-height: 0;
 }
@@ -3532,12 +3545,12 @@ html.fonts-loading .counter {
   flex: 1;
   background: linear-gradient(155deg, rgba(15, 25, 46, 0.94), rgba(10, 17, 32, 0.94));
   border: 1px solid rgba(56, 189, 248, 0.28);
-  border-radius: 16px;
-  padding: clamp(10px, 1.3vh, 15px) clamp(14px, 1.3vw, 20px);
+  border-radius: 18px;
+  padding: clamp(12px, 1.6vh, 18px) clamp(16px, 1.45vw, 24px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(3px, 0.55vh, 6px);
+  gap: clamp(5px, 0.75vh, 9px);
   position: relative;
   overflow: hidden;
   backdrop-filter: blur(16px);
@@ -3620,7 +3633,7 @@ html.fonts-loading .counter {
 
 .gic-tag {
   font-family: var(--font-tech);
-  font-size: clamp(10.5px, 0.72vw, 12px);
+  font-size: clamp(11px, 0.78vw, 13px);
   font-weight: 700;
   letter-spacing: 0.09em;
   color: #38bdf8;
@@ -3628,17 +3641,17 @@ html.fonts-loading .counter {
 
 .gic-title {
   font-family: var(--font-display);
-  font-size: clamp(16.5px, 1.18vw, 20.5px);
+  font-size: clamp(18px, 1.3vw, 22px);
   font-weight: 700;
   color: #fff;
-  line-height: 1.2;
+  line-height: 1.22;
   letter-spacing: -0.01em;
 }
 
 .gic-main-stat {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(21px, 1.55vw, 27px);
+  font-size: clamp(20px, 1.5vw, 26px);
   font-weight: 800;
   color: #00f2fe;
   text-shadow: 0 0 14px rgba(0, 242, 254, 0.45);
@@ -3656,9 +3669,9 @@ html.fonts-loading .counter {
 }
 
 .gic-desc {
-  font-size: clamp(12px, 0.85vw, 14px);
-  color: var(--c-text2);
-  line-height: 1.4;
+  font-size: clamp(13.5px, 0.96vw, 15.8px);
+  color: #cbd5e1;
+  line-height: 1.44;
 }
 
 .gic-list {
@@ -3667,24 +3680,26 @@ html.fonts-loading .counter {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
 }
 
 .gic-list li {
-  font-size: clamp(12px, 0.83vw, 13.8px);
-  line-height: 1.36;
+  font-size: clamp(13.2px, 0.94vw, 15.2px);
+  line-height: 1.42;
   color: #f8fafc;
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
+  display: block;
+  position: relative;
+  padding-left: 22px;
   font-weight: 500;
 }
 
 .gchk {
+  position: absolute;
+  left: 0;
+  top: 0;
   color: #34d399;
   font-weight: 800;
-  font-size: 13px;
-  flex-shrink: 0;
+  font-size: 14px;
 }
 
 .cockpit-bottom-bar {
@@ -3744,14 +3759,14 @@ html.fonts-loading .counter {
 .s-closing {
   position: absolute;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: clamp(20px, 3vh, 36px) clamp(36px, 4vw, 80px);
+  padding: clamp(20px, 3vh, 36px) clamp(56px, 4.4vw, 90px) !important;
   background:
     radial-gradient(ellipse 90% 70% at 50% 15%, rgba(14, 165, 233, 0.18) 0%, transparent 65%),
     radial-gradient(ellipse 70% 60% at 85% 85%, rgba(0, 242, 254, 0.1) 0%, transparent 55%),
@@ -3991,10 +4006,10 @@ html.fonts-loading .counter {
 
 .croi-pill {
   font-family: var(--font-mono);
-  font-size: clamp(9.5px, 0.68vw, 11px);
+  font-size: clamp(10.5px, 0.74vw, 12px);
   font-weight: 700;
   letter-spacing: 0.12em;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: rgba(0, 242, 254, 0.1);
   border: 1px solid rgba(0, 242, 254, 0.28);
@@ -4060,7 +4075,7 @@ html.fonts-loading .counter {
 
 .croi-lbl {
   font-family: var(--font-display);
-  font-size: clamp(15.5px, 1.15vw, 19.5px);
+  font-size: clamp(17.5px, 1.28vw, 21.5px);
   font-weight: 700;
   color: #ffffff;
   text-align: center;
@@ -4068,11 +4083,11 @@ html.fonts-loading .counter {
 }
 
 .croi-sub {
-  font-size: clamp(12px, 0.85vw, 13.8px);
-  color: var(--c-text2);
+  font-size: clamp(13.2px, 0.94vw, 15.2px);
+  color: #cbd5e1;
   text-align: center;
-  line-height: 1.38;
-  max-width: 280px;
+  line-height: 1.42;
+  max-width: 310px;
 }
 
 /* ── BÜYÜK VE ETKİLEYİCİ MOTTO (EXECUTIVE QUOTE) ─────────── */
@@ -4698,10 +4713,10 @@ body.export-mode *::after {
   background: linear-gradient(155deg, rgba(15, 23, 42, 0.92), rgba(9, 14, 28, 0.92));
   border: 1px solid rgba(148, 163, 184, 0.24);
   border-radius: 14px;
-  padding: clamp(9px, 1.1vh, 13px) clamp(11px, 1vw, 15px);
+  padding: clamp(11px, 1.35vh, 16px) clamp(13px, 1.15vw, 18px);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   cursor: pointer;
   color: #e2e8f0;
   transition: all 0.22s var(--ease);
@@ -4720,7 +4735,7 @@ body.export-mode *::after {
 
 .p2-shot-num {
   font-family: var(--font-mono);
-  font-size: clamp(9.5px, 0.66vw, 11px);
+  font-size: clamp(10px, 0.7vw, 11.5px);
   font-weight: 700;
   letter-spacing: 0.09em;
   color: #c084fc;
@@ -4728,15 +4743,15 @@ body.export-mode *::after {
 
 .p2-shot-btn strong {
   font-family: var(--font-display);
-  font-size: clamp(12.5px, 0.9vw, 14.5px);
+  font-size: clamp(13.5px, 0.98vw, 15.8px);
   font-weight: 700;
   color: #ffffff;
 }
 
 .p2-shot-btn small {
-  font-size: clamp(10.8px, 0.75vw, 12.2px);
-  color: var(--c-text2);
-  line-height: 1.32;
+  font-size: clamp(11.8px, 0.82vw, 13.4px);
+  color: #cbd5e1;
+  line-height: 1.36;
 }
 
 .p2-vision-strip {

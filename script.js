@@ -396,8 +396,8 @@ function initCanvas(id) {
   let W, H, particles;
 
   function resize() {
-    W = canvas.width = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
+    W = canvas.width = canvas.clientWidth || window.innerWidth;
+    H = canvas.height = canvas.clientHeight || window.innerHeight;
   }
   resize();
   new ResizeObserver(resize).observe(canvas.parentElement);
@@ -578,8 +578,10 @@ if (initialHash) {
   const hashIdx = slides.findIndex(s => s.id === initialHash);
   if (hashIdx >= 0) {
     slides[0].classList.remove('active');
+    slides[hashIdx].style.transition = 'none';
     slides[hashIdx].classList.add('active');
     cur = hashIdx;
+    requestAnimationFrame(() => { slides[hashIdx].style.transition = ''; });
   }
 }
 

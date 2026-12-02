@@ -234,7 +234,7 @@
     const erpBox = el('g', { transform: 'translate(935 84)', class: 'topo-card-shadow' }, stageLayer);
     el('rect', { width: 320, height: 58, rx: 14, fill: 'url(#aGlass)', stroke: '#a855f7', 'stroke-width': 2 }, erpBox);
     txt(erpBox, 160, 26, 13.5, '#e9d5ff', 'TEMA METAL ERP ⟷ MES KÖPRÜSÜ', { 'text-anchor': 'middle', class: 'tf-mono', 'font-weight': 800 });
-    txt(erpBox, 160, 45, 11.5, '#cbd5e1', 'İş Emri · Barkod Eşleşme Kilidi · Otomatik İrsaliye', { 'text-anchor': 'middle' });
+    txt(erpBox, 160, 45, 11.5, '#cbd5e1', 'İş Emri · Barkod Eşleşme Kilidi · Üretim Teyidi', { 'text-anchor': 'middle' });
 
     isoPlatform(stageLayer, 'a', 1095, 426, 158, 66, '#10b981', 'Emerald', 16);
     isoImg(stageLayer, 'assets/energy/server_rack.png', 980, 162, 230, 296);

@@ -36,8 +36,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=p2_4" />
-  <link rel="stylesheet" href="style.css?v=s2_fix" />
+  <link rel="stylesheet" href="style.css?v=polish2" />
 </head>
 
 <body>
@@ -370,13 +369,13 @@
           <div class="flow-header-right" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <button id="fullscreenToggleBtn" class="flow-iso-launch-btn" style="cursor:pointer;"
               title="Tam Ekran Modunu Aç/Kapat (F10 / F11)">
-              <span class="iso-icon">⛶</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#71dbc9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
               <span>Tam Ekran (F10)</span>
             </button>
             <a href="izometrik_akis.html" target="_blank" class="flow-iso-launch-btn"
               title="İzometrik Akış Simülasyonunu Bağımsız Sekmede Aç">
-              <span class="iso-icon">⬡</span>
-              <span>Ayrı Pencere ↗</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#71dbc9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              <span>Ayrı Pencere</span>
             </a>
             <div class="flow-header-badge">
               <span class="f-pulse-dot"></span>
@@ -388,7 +387,7 @@
 
       <!-- ═══ CANLI İZOMETRİK FABRİKA SÜREÇ SİMÜLASYONU (4 KOLLU AKIŞ & TIRA SEVKİYAT) ═══ -->
       <div class="iso-slide-container">
-        <iframe id="isoEmbedIframe" src="izometrik_akis.html?embed=1&amp;v=iso2" scrolling="no"
+        <iframe id="isoEmbedIframe" src="izometrik_akis.html?embed=1&amp;v=iso3" scrolling="no"
           title="Tema Metal Uçtan Uca İzometrik Üretim ve Sevkiyat Akışı" allow="fullscreen"></iframe>
       </div>
 
@@ -871,14 +870,14 @@
 
       <!-- Canlı Fabrika Telemetri HUD Şeridi (5 Sütun Dengeli) -->
       <div class="hero-hud-strip">
-        <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>56 / 56 Hat:</strong> %100 Çevrimiçi PLC
+        <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>56 / 56 Hat:</strong> Çevrimiçi PLC Ağı
         </div>
-        <div class="hhs-card"><span class="hhs-dot dot-cyan"></span> <strong>BEDAŞ Şebeke:</strong> 312,4 kW Yük</div>
-        <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>6 İnverter GES:</strong> 185 kW Güneş
+        <div class="hhs-card"><span class="hhs-dot dot-cyan"></span> <strong>BEDAŞ API:</strong> Ana Tüketim İzleme</div>
+        <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>6 İnverter GES:</strong> Modbus TCP Canlı
         </div>
-        <div class="hhs-card"><span class="hhs-dot dot-gold"></span> <strong>WhatsApp Bakım:</strong> 0,4 sn Bildirim
+        <div class="hhs-card"><span class="hhs-dot dot-gold"></span> <strong>WhatsApp Bakım:</strong> Anlık Bildirim
         </div>
-        <div class="hhs-card"><span class="hhs-dot dot-green"></span> <strong>Genel OEE:</strong> %84,6 Performans</div>
+        <div class="hhs-card"><span class="hhs-dot dot-cyan"></span> <strong>Canlı OEE:</strong> Vardiya &amp; Hat Takibi</div>
       </div>
 
       <div class="twin-grid-container">
@@ -941,7 +940,7 @@
             <p class="gic-desc">Fabrika yerleşim planı üzerinde her tezgâhın çalışma, setup ve duruş statüsü saniye
               bazında güncellenir.</p>
             <ul class="gic-list">
-              <li><span class="gchk">✓</span> <strong>Aktif iş emri, operatör ve vuruş hızı</strong> tek tıkla ekranda
+              <li><span class="gchk">✓</span> <strong>Aktif iş emri, operatör ve çevrim hızı</strong> tek tıkla ekranda
               </li>
               <li><span class="gchk">✓</span> <strong>A, C ve D blokları</strong> arasında tam görsel izlenebilirlik
               </li>
@@ -963,7 +962,7 @@
                 <span class="gic-tag" style="color:#34d399;">ÇEVİK BAKIM · OTOMATİK ESKALASYON</span>
                 <h4 class="gic-title">El Terminalinden WhatsApp Arıza Grubu</h4>
               </div>
-              <div class="gic-main-stat" style="color:#34d399;text-shadow:0 0 14px rgba(52,211,153,0.45);">0,4 sn</div>
+              <div class="gic-main-stat" style="color:#34d399;text-shadow:0 0 14px rgba(52,211,153,0.45);">ANLIK</div>
             </div>
             <p class="gic-desc">Operatör el terminalinden arıza tipini seçtiği anda bildirim doğrudan bakım ekibinin
               WhatsApp grubuna düşer:</p>
@@ -987,7 +986,7 @@
                 <span class="gic-tag" style="color:#fbbf24;">KÖK NEDEN · PARETO ANALİTİĞİ</span>
                 <h4 class="gic-title">Kronik Arıza &amp; Kalıp Performans Takibi</h4>
               </div>
-              <div class="gic-main-stat">-%40</div>
+              <div class="gic-main-stat">PARETO</div>
             </div>
             <p class="gic-desc">Sahada bakımcı arama kaybı ortadan kalkar; tüm duruşlar Pareto grafikleriyle kök
               nedenine göre raporlanır.</p>
@@ -1045,17 +1044,17 @@
           <div class="cockpit-ems-strip">
             <div class="cems-tile">
               <div class="cems-top">
-                <span class="cems-lbl">BEDAŞ API ŞEBEKE</span>
-                <span class="cems-val">312,4 <small>kW</small></span>
+                <span class="cems-lbl">BEDAŞ API ANA HARCAMA</span>
+                <span class="cems-val">API <small>Canlı</small></span>
               </div>
-              <p>Canlı trafo yükü, pik tarife ve reaktif sınır izleme</p>
+              <p>Fabrika toplam şebeke tüketimi ve tarife bazlı izleme</p>
             </div>
             <div class="cems-tile cems-green">
               <div class="cems-top">
                 <span class="cems-lbl">6 İNVERTER ÇATI GES</span>
-                <span class="cems-val">185,0 <small>kW</small></span>
+                <span class="cems-val">Modbus <small>TCP</small></span>
               </div>
-              <p>Güneş üretimi ile pres tüketiminin anlık mahsuplaşması</p>
+              <p>İnverterlerden doğrudan güneş üretimi ve şebeke mahsuplaşması</p>
             </div>
             <div class="cems-tile cems-purple">
               <div class="cems-top">
@@ -1093,7 +1092,7 @@
               </div>
               <div class="gic-main-stat">%72,4</div>
             </div>
-            <p class="gic-desc">Kullanılabilirlik, Performans ve Kalite bileşenlerinin PLC vuruşlarından anlık
+            <p class="gic-desc">Kullanılabilirlik, Performans ve Kalite bileşenlerinin PLC sinyallerinden anlık
               hesaplanması</p>
             <ul class="gic-list">
               <li><span class="gchk">✓</span> <strong>Mikroduruşlar</strong> ve planlı/plansız arıza kök neden analitiği
@@ -1129,8 +1128,7 @@
               </li>
               <li><span class="gchk">✓</span> <strong>Hedeflenen vs. gerçekleşen</strong> tonaj sapma ve gecikme
                 alarmları</li>
-              <li><span class="gchk">✓</span> <strong>Sıfır kâğıt</strong> dijital vardiya devir karnesi (Shift
-                Handover)</li>
+              <li><span class="gchk">✓</span> <strong>Dijital vardiya karnesi</strong> ve otomatik devir özeti</li>
             </ul>
           </div>
 
@@ -1968,8 +1966,8 @@
 
   </div><!-- /deck -->
 
-  <script src="topology.js?v=bedas_ges2"></script>
-  <script src="script.js?v=p2_5"></script>
+  <script src="topology.js?v=polish1"></script>
+  <script src="script.js?v=polish1"></script>
 </body>
 
 </html>
