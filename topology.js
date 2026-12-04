@@ -102,10 +102,10 @@
       fill: 'rgba(5,14,28,0.94)', stroke: '#22d3ee', 'stroke-opacity': '0.6', 'stroke-width': 1.5
     }, g);
     el('circle', { cx: x + 22, cy: 32, r: 5.5, fill: '#22d3ee' }, g);
-    txt(g, x + 38, 37, 13, '#22d3ee', badgeStr, { class: 'tf-mono', 'font-weight': 800, 'letter-spacing': '.06em' });
-    const sepX = x + 44 + badgeStr.length * 8.4;
+    txt(g, x + 38, 37, 14, '#22d3ee', badgeStr, { class: 'tf-mono', 'font-weight': 800, 'letter-spacing': '.06em' });
+    const sepX = x + 46 + badgeStr.length * 9;
     el('line', { x1: sepX, x2: sepX, y1: 21, y2: 43, stroke: 'rgba(255,255,255,0.22)', 'stroke-width': 1.5 }, g);
-    const dNode = txt(g, sepX + 15, 37, 13.5, '#f1f5f9', descStr, { 'font-weight': 600 });
+    const dNode = txt(g, sepX + 15, 37, 14.8, '#f1f5f9', descStr, { 'font-weight': 600 });
     return dNode;
   }
 
@@ -138,11 +138,11 @@
     const box = el('rect', { width: w, height: 118, rx: 16, fill: `url(#${pfx}Glass)`, stroke: color, 'stroke-width': 2 }, g);
     el('line', { x1: 18, x2: w - 18, y1: 2, y2: 2, stroke: 'rgba(255,255,255,0.2)', 'stroke-width': 1.2 }, g);
     el('rect', { width: 8, height: 118, rx: 4, fill: color }, g);
-    const tNode = txt(g, 22, 30, 16.5, '#ffffff', title, { class: 'tf-display', 'font-weight': 800 });
+    const tNode = txt(g, 22, 31, 18, '#ffffff', title, { class: 'tf-display', 'font-weight': 800 });
     el('rect', { x: 20, y: 42, width: w - 36, height: 38, rx: 9, fill: 'rgba(3,10,22,0.75)', stroke: color, 'stroke-opacity': '0.5' }, g);
-    txt(g, 32, 65, 11, '#94a3b8', label, { class: 'tf-mono', 'letter-spacing': '.07em' });
-    const cNode = txt(g, 32 + label.length * 8.2 + 12, 67, 21, color, code, { class: 'tf-mono', 'font-weight': 800 });
-    const sNode = txt(g, 22, 102, 13.2, '#cbd5e1', sub, { 'font-weight': 600 });
+    txt(g, 32, 66, 12, '#94a3b8', label, { class: 'tf-mono', 'letter-spacing': '.07em' });
+    const cNode = txt(g, 32 + label.length * 8.8 + 12, 67, 22.5, color, code, { class: 'tf-mono', 'font-weight': 800 });
+    const sNode = txt(g, 22, 103, 14.2, '#e2e8f0', sub, { 'font-weight': 600 });
     return { g, box, tNode, cNode, sNode };
   }
 
@@ -485,9 +485,9 @@
     ];
     bullets.forEach(([b1, b2], bi) => {
       const by = 238 + bi * 48;
-      el('circle', { cx: 34, cy: by + 16, r: 4.5, fill: '#00f2fe' }, emsCard);
-      txt(emsCard, 48, by + 14, 13, '#ffffff', b1, { class: 'tf-display', 'font-weight': 800 });
-      txt(emsCard, 48, by + 31, 11.2, '#94a3b8', b2, { 'font-weight': 600 });
+      el('circle', { cx: 34, cy: by + 16, r: 5, fill: '#00f2fe' }, emsCard);
+      txt(emsCard, 48, by + 14, 14.5, '#ffffff', b1, { class: 'tf-display', 'font-weight': 800 });
+      txt(emsCard, 48, by + 33, 12.5, '#cbd5e1', b2, { 'font-weight': 600 });
     });
   }
 
